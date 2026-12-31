@@ -5,6 +5,25 @@ For user-facing release notes see `release-notes.md` and `fastlane/metadata/andr
 
 ---
 
+## Branding: stitched DeadHat logo
+
+- Launcher icon (default `IconDeadHatPlayDark`, plus `IconDeadHatRed` / `ic_launcher`) now uses the real
+  stitched DeadHat artwork: logo cut out as the adaptive foreground, charcoal radial plate
+  (`ic_bg_deadhat_logo`) as the background, new themed-icon monochrome with the play mark knocked out.
+- Legacy `ic_launcher` / `ic_launcher_round` PNGs, TV banner, fastlane `icon.png` and `Assets/logo.png` regenerated.
+- Platform splash (`splash_icon_deadhat`) shows the actual logo; light-tone splashes use
+  `splash_icon_deadhat_badge` (logo on its charcoal plate) so the white play mark stays visible.
+- `DeadHatSplashOverlay` rewritten around the bitmap logo, big-app style (~2.8s once the first screen
+  is ready): the platform splash shows the hat alone; the hat breathes back with a red glow, the play
+  triangle runs in from off-screen along the brim, rolling with a motion trail, overshoots and springs
+  into place (punch, hat kick, glow flare), a light sweep glints across the logo, then the logo zooms
+  through the screen while the black falls away to reveal the app. No app name on the splash.
+  New `deadhat_logo_hat` / `deadhat_logo_hat_mark` (play mark removed, brim rebuilt underneath).
+- `DeadHatLogo` and `DeadHatLoader` use the new logo bitmap.
+- Removed `drawable-nodpi/logo-stitched-real_0_3u1k.png` (hyphens are illegal in resource names and break aapt).
+
+---
+
 ## Ai Screen Control
 
 ### Stage 3: AI controls screens + permission prompts

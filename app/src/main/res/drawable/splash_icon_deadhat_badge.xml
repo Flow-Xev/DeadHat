@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light splash: the logo on its own charcoal plate (as on the launcher), so the white play mark
+     doesn't vanish into a white window. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="240dp" android:height="240dp">
+        <shape android:shape="rectangle"><solid android:color="@android:color/transparent" /></shape>
+    </item>
+    <item android:width="152dp" android:height="152dp" android:gravity="center">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="76dp"
+                android:centerX="0.5" android:centerY="0.42"
+                android:startColor="#FF2D2D30" android:centerColor="#FF1E1E21" android:endColor="#FF0E0E10" />
+        </shape>
+    </item>
+    <item android:width="132dp" android:height="132dp" android:gravity="center">
+        <bitmap android:src="@drawable/deadhat_logo_hat_mark" android:filter="true" android:antialias="true" />
+    </item>
+</layer-list>

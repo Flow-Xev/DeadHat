@@ -435,7 +435,7 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- DeadHat Play Dark (black background, red video frame + play mark). Default. -->
+        <!-- DeadHat Play Dark (the stitched DeadHat artwork on its charcoal plate). Default. -->
         <activity-alias
             android:name=".IconDeadHatPlayDark"
             android:enabled="true"

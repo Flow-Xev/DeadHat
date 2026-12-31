@@ -90,7 +90,7 @@ fun DeadHatLoader(
             )
         }
         Image(
-            painter = painterResource(R.drawable.ic_deadhat_mark),
+            painter = painterResource(R.drawable.deadhat_splash_logo),
             contentDescription = null,
             modifier =
                 Modifier

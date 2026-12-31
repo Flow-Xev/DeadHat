@@ -225,8 +225,10 @@ class MainActivity : ComponentActivity() {
         val storedTheme = MutableStateFlow<ThemeSettings?>(null)
         lifecycleScope.launch { dataManager.themeSettings(appFontPreferences).collect { storedTheme.value = it } }
 
-        // Branded post-splash: hat tilts in, play triangle draws, wordmark fades. Cold start only.
-        if (savedInstanceState == null) window.decorView.post { showDeadHatSplashOverlay() }
+        // Branded post-splash: play mark runs in and lands, light sweep, zoom-through reveal (no name). Cold start only.
+        if (savedInstanceState == null) {
+            window.decorView.post { showDeadHatSplashOverlay(isReady = { splashController.contentReady }) }
+        }
 
         setContent {
             // Nothing is composed until the theme is known: the splash covers the wait, and the app

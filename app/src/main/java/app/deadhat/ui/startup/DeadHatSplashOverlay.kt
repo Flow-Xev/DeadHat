@@ -7,41 +7,33 @@ package app.deadhat.ui.startup
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.deadhat.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -50,104 +42,208 @@ private val DeadHatRed = Color(0xFFC4121E)
 private val SplashBlack = Color(0xFF000000)
 
 /**
- * Picks up where the platform splash (hat drop + play pulse, `splash_icon_deadhat`) leaves off:
- * the hat tilts in with a spring, the play triangle is drawn stroke-first and then filled, a red
- * glow blooms behind it and the "DeadHat" wordmark fades up. Then the overlay fades out and calls
- * [onFinished]. About 1.3s end to end.
+ * The overlay's images are square crops of the artwork; at this size the hat matches the 156dp
+ * frame `splash_icon_deadhat` draws on the platform splash, so the hand-off doesn't jump.
+ */
+private val LogoSize = 143.dp
+
+/** Centre of the play triangle inside `deadhat_logo_play`, as a fraction of the image. */
+private val PlayPivot = TransformOrigin(0.554f, 0.652f)
+
+/** Where the play mark starts, in logo widths left of its spot (well off a phone screen). */
+private const val RunFrom = -3.4f
+
+/** The brim rises to the right at about this slope, so the mark runs in along it. */
+private const val BrimSlope = 0.39f
+
+/** Degrees the mark rolls per logo width travelled. */
+private const val RollPerWidth = 105f
+
+/** How far the logo zooms through the screen on exit (multiples of its size). */
+private const val ZoomReach = 9f
+
+/** Ghost copies trailing the mark while it runs, and how far apart (seconds of velocity). */
+private const val TrailCopies = 4
+private const val TrailStep = 0.018f
+
+/**
+ * Picks up where the platform splash leaves off. The platform splash (`splash_icon_deadhat`) shows
+ * the hat alone, no name, no play mark; the overlay then plays the full launch, about 2.8s:
+ *  1. Breathe: the hat eases back while a red glow builds behind it.
+ *  2. Run-in: the play triangle comes running from off-screen along the line of the brim, rolling
+ *     as it goes with a motion trail, overshoots its spot and springs back into place.
+ *  3. Impact: the mark punches, the hat kicks and the glow flares.
+ *  4. Shine: a light sweep glints across the whole logo (clipped to the artwork).
+ *  5. Reveal: the logo rushes toward the camera and fades while the black falls away, opening
+ *     straight onto the app underneath.
+ * Then [onFinished].
  */
 @Composable
-fun DeadHatSplashOverlay(onFinished: () -> Unit) {
-    val hat = remember { Animatable(0f) }
-    val play = remember { Animatable(0f) }
+fun DeadHatSplashOverlay(
+    isReady: () -> Boolean = { true },
+    onFinished: () -> Unit,
+) {
+    val settle = remember { Animatable(1f) }
     val glow = remember { Animatable(0f) }
-    val word = remember { Animatable(0f) }
-    val exit = remember { Animatable(1f) }
+    val run = remember { Animatable(RunFrom) }
+    val pulse = remember { Animatable(1f) }
+    val shine = remember { Animatable(0f) }
+    val zoom = remember { Animatable(0f) }
+    val backdrop = remember { Animatable(1f) }
 
     LaunchedEffect(Unit) {
-        launch { glow.animateTo(1f, tween(durationMillis = 700)) }
-        hat.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow))
-        launch { word.animateTo(1f, tween(durationMillis = 380)) }
-        play.animateTo(1f, tween(durationMillis = 420, easing = FastOutSlowInEasing))
-        delay(260)
-        exit.animateTo(0f, tween(durationMillis = 320))
+        // Hold on the still hat while the platform splash is up, so the show plays where it's seen
+        // and the reveal opens onto a drawn first screen. Capped like SplashController's hold.
+        val waitStart = System.currentTimeMillis()
+        while (!isReady() && System.currentTimeMillis() - waitStart < 2_500L) delay(16)
+        delay(120)
+
+        // 1. Breathe (0-450ms)
+        launch { glow.animateTo(0.7f, tween(durationMillis = 450, easing = LinearOutSlowInEasing)) }
+        launch { settle.animateTo(0.94f, tween(durationMillis = 450, easing = FastOutSlowInEasing)) }
+        delay(250)
+
+        // 2. Run-in (~1s, spring overshoot then settle)
+        var landed = false
+        run.animateTo(
+            targetValue = 0f,
+            animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessLow),
+        ) {
+            // 3. Impact the first time the mark reaches its spot.
+            if (!landed && value >= 0f) {
+                landed = true
+                launch {
+                    pulse.animateTo(1.22f, tween(durationMillis = 110, easing = FastOutSlowInEasing))
+                    pulse.animateTo(1f, spring(dampingRatio = 0.35f, stiffness = Spring.StiffnessMedium))
+                }
+                launch {
+                    settle.animateTo(0.99f, tween(durationMillis = 90))
+                    settle.animateTo(0.95f, spring(dampingRatio = 0.4f, stiffness = Spring.StiffnessMediumLow))
+                }
+                launch {
+                    glow.animateTo(1f, tween(durationMillis = 120))
+                    glow.animateTo(0.75f, tween(durationMillis = 500))
+                }
+            }
+        }
+
+        // 4. Shine (~700ms)
+        delay(80)
+        shine.animateTo(1f, tween(durationMillis = 700, easing = LinearOutSlowInEasing))
+        delay(120)
+
+        // 5. Reveal (~550ms)
+        launch { zoom.animateTo(1f, tween(durationMillis = 520, easing = FastOutLinearInEasing)) }
+        delay(130)
+        backdrop.animateTo(0f, tween(durationMillis = 400, easing = FastOutSlowInEasing))
         onFinished()
     }
 
-    Box(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .graphicsLayer { alpha = exit.value }
-                .background(SplashBlack),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        // The black backdrop fades on its own, so the app shows through behind the zooming logo.
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawRect(color = SplashBlack.copy(alpha = backdrop.value))
+        }
+        Box(
+            modifier =
+                Modifier
+                    .size(LogoSize)
+                    .graphicsLayer {
+                        val z = zoom.value
+                        val s = settle.value * (1f + ZoomReach * z * z)
+                        scaleX = s
+                        scaleY = s
+                        alpha = (1f - z * 1.15f).coerceIn(0f, 1f)
+                    },
+            contentAlignment = Alignment.Center,
         ) {
-            Box(modifier = Modifier.size(200.dp), contentAlignment = Alignment.Center) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawCircle(
-                        brush =
-                            Brush.radialGradient(
-                                colors = listOf(DeadHatRed.copy(alpha = 0.45f * glow.value), Color.Transparent),
-                            ),
-                        radius = size.minDimension / 2f,
+            Canvas(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            scaleX = 1.6f
+                            scaleY = 1.6f
+                        },
+            ) {
+                drawCircle(
+                    brush =
+                        Brush.radialGradient(
+                            colors = listOf(DeadHatRed.copy(alpha = 0.42f * glow.value), Color.Transparent),
+                        ),
+                    radius = size.minDimension / 2f,
+                )
+            }
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                        .drawWithContent {
+                            drawContent()
+                            val p = shine.value
+                            if (p > 0f && p < 1f) {
+                                val w = size.width
+                                val x = -0.5f * w + 2f * w * p
+                                drawRect(
+                                    brush =
+                                        Brush.linearGradient(
+                                            colors =
+                                                listOf(
+                                                    Color.Transparent,
+                                                    Color.White.copy(alpha = 0.55f),
+                                                    Color.Transparent,
+                                                ),
+                                            start = Offset(x - 0.22f * w, 0f),
+                                            end = Offset(x + 0.22f * w, size.height),
+                                        ),
+                                    blendMode = BlendMode.SrcAtop,
+                                )
+                            }
+                        },
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.deadhat_logo_hat),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                val playPainter = painterResource(R.drawable.deadhat_logo_play)
+                // Motion trail: fading copies behind the mark, spaced by its current speed.
+                for (i in TrailCopies downTo 1) {
+                    Image(
+                        painter = playPainter,
+                        contentDescription = null,
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    val lag = (run.value - run.velocity * TrailStep * i).coerceAtMost(0f)
+                                    val speed = (kotlin.math.abs(run.velocity) / 6f).coerceIn(0f, 1f)
+                                    transformOrigin = PlayPivot
+                                    translationX = lag * size.width
+                                    translationY = -BrimSlope * lag * size.width
+                                    rotationZ = RollPerWidth * lag
+                                    alpha = speed * 0.32f * (1f - i / (TrailCopies + 1f))
+                                },
                     )
                 }
                 Image(
-                    painter = painterResource(R.drawable.ic_deadhat_hat),
+                    painter = playPainter,
                     contentDescription = null,
                     modifier =
                         Modifier
                             .fillMaxSize()
                             .graphicsLayer {
-                                val p = hat.value
-                                transformOrigin = TransformOrigin(0.5f, 0.62f)
-                                rotationZ = -14f * (1f - p)
-                                translationY = -60.dp.toPx() * (1f - p)
-                                alpha = p.coerceIn(0f, 1f)
+                                val x = run.value
+                                transformOrigin = PlayPivot
+                                translationX = x * size.width
+                                translationY = -BrimSlope * x * size.width
+                                rotationZ = RollPerWidth * x
+                                scaleX = pulse.value
+                                scaleY = pulse.value
                             },
                 )
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    // Same coordinates as the play group in ic_deadhat_mark (108 x 108 viewport).
-                    val s = size.minDimension / 108f
-                    val triangle =
-                        Path().apply {
-                            moveTo(51.5f * s, 64f * s)
-                            lineTo(51.5f * s, 81.5f * s)
-                            lineTo(67f * s, 72.8f * s)
-                            close()
-                        }
-                    val measure = PathMeasure()
-                    measure.setPath(triangle, false)
-                    val drawn = Path()
-                    measure.getSegment(0f, measure.length * play.value, drawn, true)
-                    drawPath(
-                        path = drawn,
-                        color = Color.White,
-                        style = Stroke(width = 1.6f * s, cap = StrokeCap.Round, join = StrokeJoin.Round),
-                    )
-                    if (play.value > 0.85f) {
-                        drawPath(path = triangle, color = Color.White.copy(alpha = ((play.value - 0.85f) / 0.15f).coerceIn(0f, 1f)))
-                    }
-                }
             }
-            Text(
-                text =
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(color = Color(0xFFF2F2F2))) { append("Dead") }
-                        withStyle(SpanStyle(color = DeadHatRed)) { append("Hat") }
-                    },
-                fontSize = 34.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 1.sp,
-                modifier =
-                    Modifier.graphicsLayer {
-                        alpha = word.value
-                        translationY = 24.dp.toPx() * (1f - word.value)
-                    },
-            )
         }
     }
 }
@@ -156,11 +252,11 @@ fun DeadHatSplashOverlay(onFinished: () -> Unit) {
  * Lays [DeadHatSplashOverlay] over the activity's content and removes it when it finishes.
  * Call after `setContent` (MainActivity posts it to the decor view), so the view tree owners exist.
  */
-fun ComponentActivity.showDeadHatSplashOverlay() {
+fun ComponentActivity.showDeadHatSplashOverlay(isReady: () -> Boolean = { true }) {
     val content = findViewById<ViewGroup>(android.R.id.content) ?: return
     val overlay = ComposeView(this)
     overlay.setContent {
-        DeadHatSplashOverlay(onFinished = { content.post { content.removeView(overlay) } })
+        DeadHatSplashOverlay(isReady = isReady, onFinished = { content.post { content.removeView(overlay) } })
     }
     content.addView(
         overlay,
