@@ -39,19 +39,19 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val DEADHAT_RED = Color(0xFFC4121E)
-private val SplashBlack = Color(0xFF000000)
+private val SPLASH_BLACK = Color(0xFF000000)
 
 /**
  * The overlay's images are square crops of the artwork; at this size the hat matches the 156dp
  * frame `splash_icon_deadhat` draws on the platform splash, so the hand-off doesn't jump.
  */
-private val LogoSize = 143.dp
+private val LOGO_SIZE = 143.dp
 
 /** Centre of the play triangle inside `deadhat_logo_play`, as a fraction of the image. */
-private val PlayPivot = TransformOrigin(0.554f, 0.652f)
+private val PLAY_PIVOT = TransformOrigin(0.554f, 0.652f)
 
 /** Where the play mark starts, in logo widths left of its spot (well off a phone screen). */
-private const val RunFrom = -3.4f
+private const val RUN_FROM = -3.4f
 
 /** The brim rises to the right at about this slope, so the mark runs in along it. */
 private const val BrimSlope = 0.39f
@@ -85,7 +85,7 @@ fun DeadHatSplashOverlay(
 ) {
     val settle = remember { Animatable(1f) }
     val glow = remember { Animatable(0f) }
-    val run = remember { Animatable(RunFrom) }
+    val run = remember { Animatable(RUN_FROM) }
     val pulse = remember { Animatable(1f) }
     val shine = remember { Animatable(0f) }
     val zoom = remember { Animatable(0f) }
@@ -142,12 +142,12 @@ fun DeadHatSplashOverlay(
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         // The black backdrop fades on its own, so the app shows through behind the zooming logo.
         Canvas(modifier = Modifier.fillMaxSize()) {
-            drawRect(color = SplashBlack.copy(alpha = backdrop.value))
+            drawRect(color = SPLASH_BLACK.copy(alpha = backdrop.value))
         }
         Box(
             modifier =
                 Modifier
-                    .size(LogoSize)
+                    .size(LOGO_SIZE)
                     .graphicsLayer {
                         val z = zoom.value
                         val s = settle.value * (1f + ZoomReach * z * z)
@@ -219,7 +219,7 @@ fun DeadHatSplashOverlay(
                                 .graphicsLayer {
                                     val lag = (run.value - run.velocity * TrailStep * i).coerceAtMost(0f)
                                     val speed = (kotlin.math.abs(run.velocity) / 6f).coerceIn(0f, 1f)
-                                    transformOrigin = PlayPivot
+                                    transformOrigin = PLAY_PIVOT
                                     translationX = lag * size.width
                                     translationY = -BrimSlope * lag * size.width
                                     rotationZ = RollPerWidth * lag
@@ -235,7 +235,7 @@ fun DeadHatSplashOverlay(
                             .fillMaxSize()
                             .graphicsLayer {
                                 val x = run.value
-                                transformOrigin = PlayPivot
+                                transformOrigin = PLAY_PIVOT
                                 translationX = x * size.width
                                 translationY = -BrimSlope * x * size.width
                                 rotationZ = RollPerWidth * x
