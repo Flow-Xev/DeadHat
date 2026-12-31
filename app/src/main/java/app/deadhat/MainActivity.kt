@@ -1,6 +1,5 @@
 package app.deadhat
 
-import app.deadhat.ui.startup.showDeadHatSplashOverlay
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
@@ -63,6 +62,7 @@ import app.deadhat.ui.screens.update.UPDATE_ROUTE
 import app.deadhat.ui.startup.DeadHatTheme
 import app.deadhat.ui.startup.SplashController
 import app.deadhat.ui.startup.ThemeSettings
+import app.deadhat.ui.startup.showDeadHatSplashOverlay
 import app.deadhat.ui.startup.splashTone
 import app.deadhat.ui.startup.themeSettings
 import app.deadhat.ui.theme.DeadHatFontFamily
