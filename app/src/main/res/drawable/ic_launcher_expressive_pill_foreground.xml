@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- DeadHat mark: blood-red fedora with a torn brim, a bullet hole and the play triangle. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#FFEB0000"
-        android:pathData="M31.02 41.63L41.63 31.02C51.39 21.26 67.22 21.26 76.98 31.02C86.74 40.78 86.74 56.61 76.98 66.37L66.37 76.98C56.61 86.74 40.78 86.74 31.02 76.98C21.26 67.22 21.26 51.39 31.02 41.63Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M48.17 67Q46.02 67 44.71 65.43Q43.39 63.85 43.78 61.64L46.53 45.98Q46.9 43.91 48.64 42.46Q50.37 41 52.46 41H61.16Q63.17 41 64.37 42.42Q65.56 43.84 65.24 45.73Q64.99 47.14 63.77 48.15Q62.56 49.16 61.16 49.16H55.15L54.68 51.82H58.89Q60.61 51.82 61.61 53.03Q62.61 54.24 62.33 55.83Q62.12 57.03 61.1 57.88Q60.07 58.73 58.89 58.73H53.46L52.67 63.2Q52.41 64.72 51.09 65.86Q49.78 67 48.17 67Z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+        <group android:name="hat" android:pivotX="54" android:pivotY="66">
+            <path android:name="crown" android:fillColor="#FFA3121B" android:pathData="M31,61 C33,49 39,38 49,33.5 C55,31 61,37 67,37.5 C71,37.6 73,34.5 76.5,35 C79.5,40 81.5,46 83,52 C70,57 47,60 31,61 Z" />
+            <path android:name="band" android:fillColor="#FF4A070C" android:pathData="M32,57 C49,55.5 67,51.5 81.6,47 L83,52 C70,57 47,60 31,61 Z" />
+            <path android:name="brim" android:fillColor="#FFA3121B" android:pathData="M16,69 C24,61 48,57 77,54.5 C87,53.6 92.5,55 91.5,58.2 L88.6,58.4 L90.2,60.4 C87.5,63 82,66 76,69 C83,63.5 85,60 79.5,60 C60,60.5 40,64.5 26,70.5 C21.5,72.5 23.5,74.5 30,74.5 C23,75.5 14.5,73.5 16,69 Z" />
+            <path android:name="crack" android:strokeColor="#FF0A0000" android:strokeWidth="0.9" android:strokeLineJoin="round" android:pathData="M88.6,58.4 L86.6,60.6 L87.8,61.8 L85.4,64" />
+            <path android:name="hole" android:fillColor="#FF140004" android:pathData="M58.4,43 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z" />
+        </group>
+        <group android:name="play" android:pivotX="58" android:pivotY="72.5">
+            <path android:name="play_shape" android:fillColor="#FFF4F1F0" android:pathData="M51.5,64.5 L51.5,80.5 Q51.5,82 52.8,81.3 L66.2,73.6 Q67.4,72.8 66.2,72 L52.8,64.2 Q51.5,63.4 51.5,64.5 Z" />
+        </group>
 </vector>

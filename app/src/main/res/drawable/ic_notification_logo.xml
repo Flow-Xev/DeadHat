@@ -1,13 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DeadHat mark: blood-red fedora with a torn brim, a bullet hole and the play triangle. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <!-- Monochrome DeadHat Play mark. Android tints notification small icons, so keep this
-         as a white silhouette with a transparent play cut-out; the full dark logo remains
-         the application/launcher icon and is shown by Android in app-info surfaces. -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M5,5.5 H19 C20.93,5.5 22.5,7.07 22.5,9 V15 C22.5,16.93 20.93,18.5 19,18.5 H5 C3.07,18.5 1.5,16.93 1.5,15 V9 C1.5,7.07 3.07,5.5 5,5.5 Z M9.5,8.5 L17,12 L9.5,15.5 Z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+        <group android:name="hat" android:pivotX="54" android:pivotY="66">
+            <path android:name="crown" android:fillColor="#FFFFFFFF" android:pathData="M31,61 C33,49 39,38 49,33.5 C55,31 61,37 67,37.5 C71,37.6 73,34.5 76.5,35 C79.5,40 81.5,46 83,52 C70,57 47,60 31,61 Z" />
+            <path android:name="band" android:fillColor="#FFFFFFFF" android:pathData="M32,57 C49,55.5 67,51.5 81.6,47 L83,52 C70,57 47,60 31,61 Z" />
+            <path android:name="brim" android:fillColor="#FFFFFFFF" android:pathData="M16,69 C24,61 48,57 77,54.5 C87,53.6 92.5,55 91.5,58.2 L88.6,58.4 L90.2,60.4 C87.5,63 82,66 76,69 C83,63.5 85,60 79.5,60 C60,60.5 40,64.5 26,70.5 C21.5,72.5 23.5,74.5 30,74.5 C23,75.5 14.5,73.5 16,69 Z" />
+        </group>
+        <group android:name="play" android:pivotX="58" android:pivotY="72.5">
+            <path android:name="play_shape" android:fillColor="#FFFFFFFF" android:pathData="M51.5,64.5 L51.5,80.5 Q51.5,82 52.8,81.3 L66.2,73.6 Q67.4,72.8 66.2,72 L52.8,64.2 Q51.5,63.4 51.5,64.5 Z" />
+        </group>
 </vector>

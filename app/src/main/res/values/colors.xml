@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#0F0F0F</color>
+    <color name="ic_launcher_background">#FF000000</color>
     <color name="deadhat_primary">#6200EE</color>
     <color name="deadhat_primary_variant">#3700B3</color>
     <color name="deadhat_secondary">#03DAC6</color>
@@ -12,7 +12,7 @@
     <color name="icon_bg_ghost">#121212</color>
     <color name="icon_bg_dynamic">#2D2D2D</color>
     <color name="icon_bg_deadhat_light">#FFFFFF</color>
-    <color name="icon_bg_deadhat_play">#FFFFFF</color>
+    <color name="icon_bg_deadhat_play">#FF000000</color>
     <color name="icon_bg_deadhat_play_dark">#202020</color>
     <color name="icon_bg_material_sky">#D7E3FF</color>
     <color name="icon_bg_material_mint">#C7E8D4</color>
@@ -24,7 +24,7 @@
     <color name="icon_bg_expressive_cookie">#000000</color>
     <color name="icon_bg_expressive_oval">#EB0000</color>
     <color name="icon_bg_expressive_pill">#FFF8F6</color>
-    <color name="splash_background">#0F0F0F</color>
+    <color name="splash_background">#FF000000</color>
     <color name="splash_background_light">#FFFFFF</color>
     <color name="splash_background_dark">#0F0F0F</color>
     <color name="splash_background_black">#000000</color>
