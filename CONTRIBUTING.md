@@ -5,7 +5,7 @@ Thank you for your interest in contributing to DeadHat! We welcome contributions
 DeadHat (`app.deadhat`) is an Android music/video app written in Kotlin with Jetpack Compose,
 Hilt, and Media3/ExoPlayer. It plays YouTube content via a native InnerTube client with a
 NewPipe-based fallback extraction path, and supports local media playback, offline downloads,
-casting, lyrics, device-to-device sync, and an on-device recommendation engine (FlowNeuroEngine).
+casting, lyrics, device-to-device sync, and an on-device recommendation engine (DeadHatNeuroEngine).
 
 **Read this file before opening a pull request.** Most review round-trips on this project come from
 one of the rules below, not from the feature itself. `AGENTS.md` in the repository root carries the
@@ -128,8 +128,8 @@ maintained implementation is on the classpath.
 Before writing any component, effect, animation, formatter, parser, scheduler, or player behaviour:
 
 1. **Check what the app already has.** Read `ui/components/shared/` and `utils/`. The commonest
-   waste is re-implementing something this codebase already exports — `FlowEmptyState`,
-   `FlowErrorState`, `MediaRow`, `MediaThumbnail`, `MediaBadges`, `FlowSearchField`,
+   waste is re-implementing something this codebase already exports — `DeadHatEmptyState`,
+   `DeadHatErrorState`, `MediaRow`, `MediaThumbnail`, `MediaBadges`, `DeadHatSearchField`,
    `ShimmerLoading`, and `FastScrollbar` all exist already.
 2. **Check the version catalog.** `gradle/libs.versions.toml` is the list of what is available.
 3. **Check the actual artifact, not your memory.** The app is on alpha Compose/M3; confirm against
@@ -230,7 +230,7 @@ real shipped regression that had to be found and fixed on-device.
    widen these, never add a new high-frequency position `StateFlow`, and never collect the precise
    tick from a surface that renders whole seconds. New sub-second consumers must use the same
    refcounted acquire/release pattern with a `DisposableEffect`.
-6. **Event-driven over polling.** Prefer player callbacks, DeadHat emissions, and `snapshotFlow`/
+6. **Event-driven over polling.** Prefer player callbacks, Flow emissions, and `snapshotFlow`/
    `collect` chains to timer loops. Any unavoidable polling loop must suspend while paused, never
    busy-wait, and its interval must be justified against what actually changes at that rate.
 7. **Battery/background behaviour is part of every change.** Dynamic `wakeMode` (LOCAL foreground /
@@ -354,8 +354,8 @@ Split by **responsibility**, never by line count:
 
 ### Naming conventions (already in force — match them)
 
-- `shared/` primitives with no domain meaning take the **`DeadHat`** prefix: `FlowFilterChip`,
-  `FlowSearchField`, `FlowEmptyState`, `FlowLoadingIndicator`.
+- `shared/` primitives with no domain meaning take the **`DeadHat`** prefix: `DeadHatFilterChip`,
+  `DeadHatSearchField`, `DeadHatEmptyState`, `DeadHatLoadingIndicator`.
 - `shared/` components in the media vocabulary take the **`Media`** prefix: `MediaRow`,
   `MediaThumbnail`, `MediaBadges`, `MediaKindSelector`.
 - Feature components take the **feature** prefix: `LibraryShelf`, `MusicTrackItem`,

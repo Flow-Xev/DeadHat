@@ -14,7 +14,7 @@ For user-facing release notes see `release-notes.md` and `fastlane/metadata/andr
   (pause / resume / delete).
 - Deleting a download asks first: Allow / Always allow / Don't allow (same prompt as music library,
   watch history and search history). "Always" is stored and cleared by resetPrivateDataPermissions().
-- FlowApp navigates to the route the AI opens (tabs use navigateToTab).
+- DeadHatApp navigates to the route the AI opens (tabs use navigateToTab).
 
 #### Stage 4: in-progress playback fix
 - Preview no longer needs the download to be actively running or a single-file stream. Any unfinished
@@ -144,10 +144,10 @@ UI only. The video player, gestures, playback and stream code are untouched.
 - **Button order is the app's original**: Like, Dislike, Ask AI, Download, Products, Save, Share, Note, Background.
 - **No "..." anywhere**: titles (any max-lines setting), the channel name and the meta line fade out at the end instead.
   The "...more" label is gone; tapping the title or meta line still opens the description.
-- Subscribe is your original button (`FlowSubscribeButton`, Mini size); once subscribed it stays as slim as the Subscribe pill, with no bell (tap it for the notifications / unsubscribe menu).
+- Subscribe is your original button (`DeadHatSubscribeButton`, Mini size); once subscribed it stays as slim as the Subscribe pill, with no bell (tap it for the notifications / unsubscribe menu).
 - New string: `likes_count_short_template` (English only, other languages fall back).
 
-Files: `VideoInfoSection.kt`, `VideoActionRow.kt`, `FlowSubscribeButton.kt`, `values/strings.xml`.
+Files: `VideoInfoSection.kt`, `VideoActionRow.kt`, `DeadHatSubscribeButton.kt`, `values/strings.xml`.
 Base: DeadHat-main-sound-upgrade-v2 + DeadHat-client-updater-overlay-v4.
 
 #### Stage 3 — download finishing feedback
@@ -349,7 +349,7 @@ ZIP structure and Kotlin source edits were checked. Gradle compilation was attem
 #### Stage 3 — AI token use and screen context
 - Shortened the repeated system instructions and capped retained chat context to the latest eight user turns after a completed answer, keeping tool-call exchanges attached to their turn.
 - Added an explicit, bounded screen-summary input (`updateScreenContext(route, visibleContent)` / `updateVisibleScreenContent`) with basic redaction for common secret fields. Screens must opt in and supply only visible, non-sensitive text.
-- FlowApp currently supplies the route label only. This is not yet wired to every screen's visible content, and does not grant unrestricted access to other apps or Android screens.
+- DeadHatApp currently supplies the route label only. This is not yet wired to every screen's visible content, and does not grant unrestricted access to other apps or Android screens.
 - The music-library tool already exists, is read-only, and runs only when its persistent setting and Android media permission are both available.
 
 #### Stage 4 — Permissions and safety

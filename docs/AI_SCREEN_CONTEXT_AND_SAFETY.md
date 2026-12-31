@@ -2,7 +2,7 @@
 
 ## Screen context
 
-`FlowAiController.updateScreenContext(route, visibleContent)` accepts an optional, bounded summary of the visible screen. `updateVisibleScreenContent(visibleContent)` can update that summary when a screen changes its visible state. The controller strips control characters, truncates to 1,200 characters, and redacts common `token`, `password`, `authorization`, and `cookie` assignments.
+`DeadHatAiController.updateScreenContext(route, visibleContent)` accepts an optional, bounded summary of the visible screen. `updateVisibleScreenContent(visibleContent)` can update that summary when a screen changes its visible state. The controller strips control characters, truncates to 1,200 characters, and redacts common `token`, `password`, `authorization`, and `cookie` assignments.
 
 The app shell currently supplies only the navigation route. Individual screens still need to call the visible-content API with a concise summary of what the user can see. Do not pass hidden state, API keys, account secrets, private fields, or entire data repositories. This mechanism does not capture screenshots or read other apps.
 
