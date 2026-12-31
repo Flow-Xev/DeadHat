@@ -1,32 +1,22 @@
+/*
+ * DeadHat logo.
+ */
+
 package app.deadhat.ui.components.shared
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import app.deadhat.R
 
-private const val LOGO_ASPECT = 48f / 36f
-
-/** The app's badge, drawn in theme colours so it follows every palette. Size it by width. */
+/** The DeadHat mark (blood-red fedora + play triangle), drawn in its own colours. Size it by width. */
 @Composable
 fun DeadHatLogo(modifier: Modifier = Modifier) {
-    Box(modifier.aspectRatio(LOGO_ASPECT)) {
-        Icon(
-            painter = painterResource(R.drawable.ic_deadhat_badge_shape),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.fillMaxSize(),
-        )
-        Icon(
-            painter = painterResource(R.drawable.ic_deadhat_badge_glyph),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onPrimary,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
+    Image(
+        painter = painterResource(R.drawable.ic_deadhat_mark),
+        contentDescription = null,
+        modifier = modifier.aspectRatio(1f),
+    )
 }

@@ -256,7 +256,7 @@ internal fun NavGraphBuilder.musicRoutes(
 
         if (uiState.isArtistLoading) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                CircularProgressIndicator()
+                app.deadhat.ui.components.shared.DeadHatLoader()
             }
         } else if (uiState.artistLoadFailed) {
             app.deadhat.ui.screens.music.ArtistPageError(

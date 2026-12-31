@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DeadHat hat only (play triangle is drawn in Compose): blood-red fedora with a torn brim, a bullet hole and the play triangle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+        <group android:name="hat" android:pivotX="54" android:pivotY="66">
+            <path android:name="crown" android:fillColor="#FFA3121B" android:pathData="M31,61 C33,49 39,38 49,33.5 C55,31 61,37 67,37.5 C71,37.6 73,34.5 76.5,35 C79.5,40 81.5,46 83,52 C70,57 47,60 31,61 Z" />
+            <path android:name="band" android:fillColor="#FF4A070C" android:pathData="M32,57 C49,55.5 67,51.5 81.6,47 L83,52 C70,57 47,60 31,61 Z" />
+            <path android:name="brim" android:fillColor="#FFA3121B" android:pathData="M16,69 C24,61 48,57 77,54.5 C87,53.6 92.5,55 91.5,58.2 L88.6,58.4 L90.2,60.4 C87.5,63 82,66 76,69 C83,63.5 85,60 79.5,60 C60,60.5 40,64.5 26,70.5 C21.5,72.5 23.5,74.5 30,74.5 C23,75.5 14.5,73.5 16,69 Z" />
+            <path android:name="crack" android:strokeColor="#FF0A0000" android:strokeWidth="0.9" android:strokeLineJoin="round" android:pathData="M88.6,58.4 L86.6,60.6 L87.8,61.8 L85.4,64" />
+            <path android:name="hole" android:fillColor="#FF140004" android:pathData="M58.4,43 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z" />
+        </group>
+</vector>

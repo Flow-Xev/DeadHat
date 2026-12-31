@@ -215,7 +215,7 @@ fun HistoryScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator()
+                        app.deadhat.ui.components.shared.DeadHatLoader()
                     }
                 }
 

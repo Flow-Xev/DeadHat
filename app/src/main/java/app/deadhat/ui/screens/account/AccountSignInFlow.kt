@@ -270,7 +270,7 @@ private fun TvCodeSignInScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            TvSignInState.Idle, TvSignInState.Requesting -> CircularProgressIndicator()
+            TvSignInState.Idle, TvSignInState.Requesting -> app.deadhat.ui.components.shared.DeadHatLoader()
         }
         Spacer(Modifier.height(24.dp))
         TextButton(onClick = onCancel) { Text(stringResource(android.R.string.cancel)) }

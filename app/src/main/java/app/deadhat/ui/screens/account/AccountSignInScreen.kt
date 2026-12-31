@@ -263,7 +263,7 @@ internal fun GoogleSignInWebScreen(
         }
         if ((loading || processing) && error == null) {
             Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                CircularProgressIndicator()
+                app.deadhat.ui.components.shared.DeadHatLoader()
                 if (processing) Text(stringResource(R.string.account_signing_in))
             }
         }

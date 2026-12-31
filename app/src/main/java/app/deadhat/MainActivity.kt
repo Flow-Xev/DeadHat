@@ -1,5 +1,6 @@
 package app.deadhat
 
+import app.deadhat.ui.startup.showDeadHatSplashOverlay
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
@@ -223,6 +224,9 @@ class MainActivity : ComponentActivity() {
         // Read now, alongside the rest of startup, so the theme is usually known by the first composition.
         val storedTheme = MutableStateFlow<ThemeSettings?>(null)
         lifecycleScope.launch { dataManager.themeSettings(appFontPreferences).collect { storedTheme.value = it } }
+
+        // Branded post-splash: hat tilts in, play triangle draws, wordmark fades. Cold start only.
+        if (savedInstanceState == null) window.decorView.post { showDeadHatSplashOverlay() }
 
         setContent {
             // Nothing is composed until the theme is known: the splash covers the wait, and the app

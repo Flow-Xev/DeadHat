@@ -91,7 +91,7 @@ internal fun ChannelStoreSheet(
             when {
                 isLoading -> {
                     Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
+                        app.deadhat.ui.components.shared.DeadHatLoader()
                     }
                 }
 
