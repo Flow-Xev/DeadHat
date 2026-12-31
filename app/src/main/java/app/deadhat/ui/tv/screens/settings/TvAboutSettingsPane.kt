@@ -23,7 +23,6 @@ import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Tv
-import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -43,7 +42,6 @@ import app.deadhat.ui.tv.focus.ProvideTvColumnPivot
 
 private const val FLOW_WEBSITE_URL = "https://flow.aedev.me"
 private const val FLOW_REDDIT_URL = "https://www.reddit.com/r/DeadHat_Official/"
-private const val FLOW_DONATION_URL = "https://patreon.com/A_EDev"
 private const val FLOW_LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 
 /** TV counterpart of the mobile About screen, adapted for remote focus and scrolling. */
@@ -63,14 +61,6 @@ fun TvAboutSettingsPane(modifier: Modifier = Modifier) {
 
             item(key = "app-header") {
                 TvAboutSectionHeader(stringResource(R.string.section_app))
-            }
-            item(key = "donate") {
-                TvNavRow(
-                    label = stringResource(R.string.donate_item_title),
-                    supportingText = stringResource(R.string.support_dev_subtitle),
-                    leadingIcon = Icons.Outlined.VolunteerActivism,
-                    onClick = { context.openUrl(FLOW_DONATION_URL) },
-                )
             }
 
             item(key = "contact-header") {

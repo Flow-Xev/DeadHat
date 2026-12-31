@@ -2,7 +2,7 @@
 
 **Release date:** 2026-08-28
 
-Enjoying DeadHat? Consider supporting its development on [Patreon](https://patreon.com/A_EDev) to help keep the app free, open source, ad-free, and improving!
+Enjoying DeadHat? Star it on [GitHub](https://github.com/Flow-Xev/DeadHat) and report bugs or ideas in [Issues](https://github.com/Flow-Xev/DeadHat/issues).
 
 ## New features
 

@@ -376,8 +376,6 @@
     <string name="settings_item_time_management">Gerenciamento de Tempo</string>
     <string name="settings_item_about_deadhat">Sobre o DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">Versão, Licença, Colaboradores</string>
-    <string name="settings_item_support">Apoio &amp; Doações</string>
-    <string name="settings_item_support_subtitle">Apoie o desenvolvimento do DeadHat</string>
     <string name="settings_region_dialog_title">Selecione a Região</string>
     <string name="settings_language_dialog_title">Selecione o Idioma do Aplicativo</string>
     <string name="settings_language_system_default">Padrão do sistema</string>
@@ -1224,19 +1222,6 @@
     <string name="location_badge_recommended">Recomendado</string>
     <string name="location_badge_active">Ativo</string>
     <string name="select_threads_count_desc">Selecione a quantidade de núcleos (1-8):</string>
-    <string name="support_donations_title">Apoio e Doações</string>
-    <string name="support_deadhat_dev_title">Apoie o Desenvolvimento do DeadHat</string>
-    <string name="support_deadhat_dev_desc">Se o DeadHat é útil para ti, você pode apoiar seu desenvolvimento no Patreon ou criptomoedas abaixo. Obrigado!</string>
-    <string name="support_deadhat_patreon">Apoie o DeadHat no Patreon</string>
-    <string name="thank_you_support_message">Obrigada pelo seu apoio! ❤️</string>
-    <string name="address_copied_toast">Endereço copiado para a área de transferência</string>
-    <string name="donation_address_clip_label">Endereço para doações</string>
-    <string name="donation_prompt_title">Está Curtindo o DeadHat?</string>
-    <string name="donation_prompt_message">O DeadHat é gratuito, de código aberto e sem anúncios. Se ele conquistou um lugar no seu celular, um pequeno suporte ajuda o a continuar.</string>
-    <string name="donation_prompt_methods">Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
-    <string name="donation_prompt_support">Apoiar o desenvolvimento</string>
-    <string name="donation_prompt_later">Talvez mais tarde</string>
-    <string name="donation_prompt_never">Não mostrar novamente</string>
     <string name="about_creator">Criador</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">Site</string>
@@ -1270,8 +1255,6 @@
     <string name="section_contact">Contato</string>
     <string name="section_legal">Jurídico</string>
     <string name="section_device">Dispositivo</string>
-    <string name="donate_item_title">Doar</string>
-    <string name="support_dev_subtitle">Apoiar o desenvolvimento</string>
     <string name="btn_ok">OK</string>
     <string name="btn_copy">Copiar</string>
     <string name="github_label">GitHub</string>
@@ -2242,7 +2225,6 @@
     <string name="settings_search_no_results">Nenhuma configuração para %1$s foi encontrada</string>
     <string name="settings_lyrics_provider_order_description">Os provedores são contatados em ordem. O primeiro que retorna letras ganha.</string>
     <string name="import_running_background">Você pode navegar para longe — a importação continua em segundo plano.</string>
-    <string name="donations_cryptocurrency">CRIPTOMOEDAS</string>
     <string name="import_no_history_entries">Nenhuma entrada de histórico de visualização encontrada no arquivo</string>
     <string name="import_no_videos">Nenhum vídeo encontrado no arquivo da playlist</string>
     <string name="import_no_content">Nenhum conteúdo importável foi encontrado neste backup</string>

@@ -363,8 +363,6 @@
     <string name="settings_item_import_data_subtitle">從備份還原或從其他應用程式匯入</string>
     <string name="settings_item_about_deadhat">關於 DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">版本、授權、貢獻者</string>
-    <string name="settings_item_support">支援與捐款</string>
-    <string name="settings_item_support_subtitle">協助支持 DeadHat 的開發</string>
     <string name="settings_region_dialog_title">選擇地區</string>
     <string name="settings_language_dialog_title">選擇應用程式語言</string>
     <string name="settings_language_system_default">系統預設</string>

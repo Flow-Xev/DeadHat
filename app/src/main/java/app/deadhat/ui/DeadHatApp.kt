@@ -48,7 +48,6 @@ import app.deadhat.player.GlobalPlayerState
 import app.deadhat.player.SleepTimerManager
 import app.deadhat.ui.components.ai.DeadHatAiChatSheet
 import app.deadhat.ui.components.ai.LocalDeadHatAiLauncher
-import app.deadhat.ui.components.donation.DonationPromptHost
 import app.deadhat.ui.components.equalizer.LocalEqualizerState
 import app.deadhat.ui.components.layout.DeadHatBottomInsets
 import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
@@ -703,10 +702,6 @@ fun DeadHatApp(
 
             UpdateLaunchEffect(needsOnboarding = needsOnboarding, onOpenUpdate = { navController.navigate(UPDATE_ROUTE) })
 
-            DonationPromptHost(
-                enabled = needsOnboarding == false && !isInPipMode && !playerVisible,
-                onNavigateToDonations = { navController.navigate("donations") },
-            )
         }
     }
 }
