@@ -22,7 +22,7 @@ plugins {
 
 spotless {
     // Adopt formatting incrementally from the main commit that introduced linting.
-    ratchetFrom("31e2b737a0b7c300d6f7a1ec8149bbeb98649075")
+    ratchetFrom("19421388b62de1225f528f3831362d010fd5d228")
     lineEndings = LineEnding.UNIX
 
     val ktlintConfig =
