@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="Assets/logo.png" width="220" alt="DeadHat logo">
+<img src="Assets/logo.svg" width="240" alt="DeadHat — red hat and play button on grey-black">
 
 # DeadHat
 
-### YouTube and YouTube Music, without ads or tracking.
+### YouTube + YouTube Music. No ads. No tracking. No account needed.
 
-Recommendations that learn from you and never leave your phone.
+**Recommendations that learn from you — and never leave your phone.**
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-c4121e?style=for-the-badge)](License)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#-requirements)
@@ -26,6 +26,15 @@ Most open-source YouTube clients play videos but can’t help you find new ones.
 | No ads or analytics | No Google account needed | Yours to inspect |
 | :---: | :---: | :---: |
 | Nothing to sell, nothing to track | Sign-in is optional | Export or delete everything |
+
+
+## ✨ Highlights
+
+| 🎬 Video | 🎵 Music | 🧠 Neuro Engine | 🔒 Private by design |
+|---|---|---|---|
+| SponsorBlock, DeArrow, PiP, background play, casting, downloads | Queue, lyrics, visualizer, persistent mini-player | On-device learning, boredom detection, anti-filter-bubble, full transparency dashboard | No ads, no analytics, no account, export/delete everything |
+
+> **DeadHat in one line:** a full YouTube + Music client whose recommendation brain lives on your device, shows its work, and can be wiped in one tap.
 
 ## Screenshots
 
@@ -156,6 +165,22 @@ cd DeadHat
 - JDK 17 and the Android SDK are required; open the project in a recent Android Studio for the easiest setup.
 - Always use flavour-prefixed tasks (`assembleGithubRelease`, `testFossDebugUnitTest`, …) — bare `assembleDebug` is not configured.
 - Release signing reads a keystore from environment variables in CI (see `.github/workflows/build.yml`); local release builds fall back to unsigned outputs.
+
+
+## 🔐 Release signing
+
+Release APKs are signed with DeadHat's release key. Verify any download against the signer fingerprint published with the release and `checksums.txt` (SHA-256 of every APK).
+
+Maintainers: signing secrets live **only** in GitHub Actions secrets — never in this repo:
+
+| Secret | Value |
+|---|---|
+| `RELEASE_KEYSTORE_BASE64` | base64 of `release.keystore` |
+| `STORE_PASSWORD` | keystore password |
+| `KEY_ALIAS` | release key alias |
+| `KEY_PASSWORD` | same as store password (PKCS#12) |
+
+CI decodes the keystore at build time, signs, then verifies the APK certificate fingerprint before publishing. Losing this key means existing installs can no longer update — back it up offline in two places.
 
 ## Tech stack
 
