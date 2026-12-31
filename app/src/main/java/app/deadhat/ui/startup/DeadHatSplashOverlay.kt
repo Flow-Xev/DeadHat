@@ -54,17 +54,17 @@ private val PLAY_PIVOT = TransformOrigin(0.554f, 0.652f)
 private const val RUN_FROM = -3.4f
 
 /** The brim rises to the right at about this slope, so the mark runs in along it. */
-private const val BrimSlope = 0.39f
+private const val BRIM_SLOPE = 0.39f
 
 /** Degrees the mark rolls per logo width travelled. */
-private const val RollPerWidth = 105f
+private const val ROLL_PER_WIDTH = 105f
 
 /** How far the logo zooms through the screen on exit (multiples of its size). */
-private const val ZoomReach = 9f
+private const val ZOOM_REACH = 9f
 
 /** Ghost copies trailing the mark while it runs, and how far apart (seconds of velocity). */
-private const val TrailCopies = 4
-private const val TrailStep = 0.018f
+private const val TRAIL_COPIES = 4
+private const val TRAIL_STEP = 0.018f
 
 /**
  * Picks up where the platform splash leaves off. The platform splash (`splash_icon_deadhat`) shows
@@ -150,7 +150,7 @@ fun DeadHatSplashOverlay(
                     .size(LOGO_SIZE)
                     .graphicsLayer {
                         val z = zoom.value
-                        val s = settle.value * (1f + ZoomReach * z * z)
+                        val s = settle.value * (1f + ZOOM_REACH * z * z)
                         scaleX = s
                         scaleY = s
                         alpha = (1f - z * 1.15f).coerceIn(0f, 1f)
@@ -209,7 +209,7 @@ fun DeadHatSplashOverlay(
                 )
                 val playPainter = painterResource(R.drawable.deadhat_logo_play)
                 // Motion trail: fading copies behind the mark, spaced by its current speed.
-                for (i in TrailCopies downTo 1) {
+                for (i in TRAIL_COPIES downTo 1) {
                     Image(
                         painter = playPainter,
                         contentDescription = null,
@@ -217,13 +217,13 @@ fun DeadHatSplashOverlay(
                             Modifier
                                 .fillMaxSize()
                                 .graphicsLayer {
-                                    val lag = (run.value - run.velocity * TrailStep * i).coerceAtMost(0f)
+                                    val lag = (run.value - run.velocity * TRAIL_STEP * i).coerceAtMost(0f)
                                     val speed = (kotlin.math.abs(run.velocity) / 6f).coerceIn(0f, 1f)
                                     transformOrigin = PLAY_PIVOT
                                     translationX = lag * size.width
-                                    translationY = -BrimSlope * lag * size.width
-                                    rotationZ = RollPerWidth * lag
-                                    alpha = speed * 0.32f * (1f - i / (TrailCopies + 1f))
+                                    translationY = -BRIM_SLOPE * lag * size.width
+                                    rotationZ = ROLL_PER_WIDTH * lag
+                                    alpha = speed * 0.32f * (1f - i / (TRAIL_COPIES + 1f))
                                 },
                     )
                 }
@@ -237,8 +237,8 @@ fun DeadHatSplashOverlay(
                                 val x = run.value
                                 transformOrigin = PLAY_PIVOT
                                 translationX = x * size.width
-                                translationY = -BrimSlope * x * size.width
-                                rotationZ = RollPerWidth * x
+                                translationY = -BRIM_SLOPE * x * size.width
+                                rotationZ = ROLL_PER_WIDTH * x
                                 scaleX = pulse.value
                                 scaleY = pulse.value
                             },
