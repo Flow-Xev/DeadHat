@@ -527,7 +527,7 @@ class ShortsViewModel
                 runCatching {
                     DeadHatNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
                     DeadHatNeuroEngine.recordSeenShorts(listOf(video.id))
-                }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in FlowNeuro", e) }
+                }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in DeadHatNeuro", e) }
             }
         }
 
@@ -546,7 +546,7 @@ class ShortsViewModel
                 runCatching {
                     DeadHatNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
                     DeadHatNeuroEngine.recordSeenShorts(listOf(video.id))
-                }.onFailure { e -> Log.w(TAG, "Failed to record watched short in FlowNeuro", e) }
+                }.onFailure { e -> Log.w(TAG, "Failed to record watched short in DeadHatNeuro", e) }
             }
         }
 

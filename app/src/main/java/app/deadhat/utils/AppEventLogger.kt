@@ -13,7 +13,7 @@ import android.util.Log
  * Everything goes through [Log], so [DeadHatLogger] records it with the rest.
  */
 object AppEventLogger {
-    private const val TAG = "FlowEvents"
+    private const val TAG = "DeadHatEvents"
 
     fun install(app: Application) {
         app.registerActivityLifecycleCallbacks(

@@ -38,7 +38,7 @@ fun DeadHatAiIcon(
 val DeadHatAiSparkleVector: ImageVector by lazy {
     ImageVector
         .Builder(
-            name = "FlowAiSparkle",
+            name = "DeadHatAiSparkle",
             defaultWidth = 24.dp,
             defaultHeight = 24.dp,
             viewportWidth = 24f,

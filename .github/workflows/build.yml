@@ -205,8 +205,8 @@ jobs:
             echo "OK nightly -> $actual"
           fi
           mkdir -p dist-nightly
-          cp "$src" "dist-nightly/flow-nightly-${GITHUB_RUN_NUMBER}.apk"
-          (cd dist-nightly && sha256sum flow-nightly-*.apk | tee checksums.txt)
+          cp "$src" "dist-nightly/deadhat-nightly-${GITHUB_RUN_NUMBER}.apk"
+          (cd dist-nightly && sha256sum deadhat-nightly-*.apk | tee checksums.txt)
 
       - name: Report individual APK sizes
         shell: bash
@@ -245,7 +245,7 @@ jobs:
       - name: Upload GitHub universal APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-universal-release-apk
+          name: deadhat-github-universal-release-apk
           path: app/build/outputs/apk/github/release/app-github-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -254,7 +254,7 @@ jobs:
       - name: Upload GitHub ARM64 APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-arm64-release-apk
+          name: deadhat-github-arm64-release-apk
           path: app/build/outputs/apk/github/release/app-github-arm64-v8a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -263,7 +263,7 @@ jobs:
       - name: Upload GitHub ARMv7 APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-armeabi-v7a-release-apk
+          name: deadhat-github-armeabi-v7a-release-apk
           path: app/build/outputs/apk/github/release/app-github-armeabi-v7a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -273,7 +273,7 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-nightly-apk
+          name: deadhat-nightly-apk
           path: dist-nightly/*
           if-no-files-found: error
           retention-days: 14
@@ -281,7 +281,7 @@ jobs:
       - name: Upload FOSS universal APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-universal-release-apk
+          name: deadhat-foss-universal-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -290,7 +290,7 @@ jobs:
       - name: Upload FOSS ARM64 APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-arm64-release-apk
+          name: deadhat-foss-arm64-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -299,7 +299,7 @@ jobs:
       - name: Upload FOSS ARMv7 APK
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-armeabi-v7a-release-apk
+          name: deadhat-foss-armeabi-v7a-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-armeabi-v7a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -324,7 +324,7 @@ jobs:
       - name: Download nightly APK
         uses: actions/download-artifact@v8
         with:
-          name: flow-nightly-apk
+          name: deadhat-nightly-apk
           path: dist-nightly/
 
       - name: Move the nightly tag and replace its assets
@@ -333,7 +333,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          apk="flow-nightly-${GITHUB_RUN_NUMBER}.apk"
+          apk="deadhat-nightly-${GITHUB_RUN_NUMBER}.apk"
           test -f "dist-nightly/$apk"
           if gh release view nightly >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true >/dev/null
@@ -367,23 +367,23 @@ jobs:
       - name: Download release APKs
         uses: actions/download-artifact@v8
         with:
-          pattern: flow-*-release-apk
+          pattern: deadhat-*-release-apk
           path: dist/
           merge-multiple: true
 
-      # flow.apk and flow-foss.apk are the universal builds and are a public
+      # deadhat.apk and deadhat-foss.apk are the universal builds and are a public
       # contract: IzzyOnDroid matches release assets by file name, and the
       # README links to them directly. Do not rename or drop them without
       # first updating the IzzyOnDroid entry for io.github.aedev.flow.
       - name: Rename APKs for release
         run: |
           set -euo pipefail
-          mv dist/app-github-universal-release.apk   dist/flow.apk
-          mv dist/app-foss-universal-release.apk     dist/flow-foss.apk
-          mv dist/app-github-arm64-v8a-release.apk   dist/flow-arm64-v8a.apk
-          mv dist/app-github-armeabi-v7a-release.apk dist/flow-armeabi-v7a.apk
-          mv dist/app-foss-arm64-v8a-release.apk     dist/flow-foss-arm64-v8a.apk
-          mv dist/app-foss-armeabi-v7a-release.apk   dist/flow-foss-armeabi-v7a.apk
+          mv dist/app-github-universal-release.apk   dist/deadhat.apk
+          mv dist/app-foss-universal-release.apk     dist/deadhat-foss.apk
+          mv dist/app-github-arm64-v8a-release.apk   dist/deadhat-arm64-v8a.apk
+          mv dist/app-github-armeabi-v7a-release.apk dist/deadhat-armeabi-v7a.apk
+          mv dist/app-foss-arm64-v8a-release.apk     dist/deadhat-foss-arm64-v8a.apk
+          mv dist/app-foss-armeabi-v7a-release.apk   dist/deadhat-foss-armeabi-v7a.apk
 
       - name: Generate checksums
         run: |
@@ -410,12 +410,12 @@ jobs:
           body_path: release-notes.md
           generate_release_notes: false
           files: |
-            dist/flow.apk
-            dist/flow-foss.apk
-            dist/flow-arm64-v8a.apk
-            dist/flow-armeabi-v7a.apk
-            dist/flow-foss-arm64-v8a.apk
-            dist/flow-foss-armeabi-v7a.apk
+            dist/deadhat.apk
+            dist/deadhat-foss.apk
+            dist/deadhat-arm64-v8a.apk
+            dist/deadhat-armeabi-v7a.apk
+            dist/deadhat-foss-arm64-v8a.apk
+            dist/deadhat-foss-armeabi-v7a.apk
             dist/checksums.txt
           draft: false
           prerelease: false

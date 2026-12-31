@@ -12,10 +12,10 @@ import android.util.Log
  * when it is off.
  */
 object DeadHatTrace {
-    const val INNERTUBE = "FlowInnerTube"
-    const val NEWPIPE = "FlowNewPipe"
-    const val YOUTUBE = "FlowYouTube"
-    const val METADATA = "FlowMetadata"
+    const val INNERTUBE = "DeadHatInnerTube"
+    const val NEWPIPE = "DeadHatNewPipe"
+    const val YOUTUBE = "DeadHatYouTube"
+    const val METADATA = "DeadHatMetadata"
 
     private const val MAX_VALUE_CHARS = 600
 

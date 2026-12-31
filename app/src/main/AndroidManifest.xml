@@ -395,7 +395,7 @@
         <!-- App Icon Variants (via activity-alias)                          -->
         <!-- DeadHat Red (the F logo); no longer the default, the picker still offers it -->
         <activity-alias
-            android:name=".IconFlowRed"
+            android:name=".IconDeadHatRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
@@ -409,7 +409,7 @@
 
         <!-- DeadHat Light -->
         <activity-alias
-            android:name=".IconFlowLight"
+            android:name=".IconDeadHatLight"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deadhat_light"
@@ -423,7 +423,7 @@
 
         <!-- DeadHat Play (white background, red video frame + play mark) -->
         <activity-alias
-            android:name=".IconFlowPlay"
+            android:name=".IconDeadHatPlay"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deadhat_play"
@@ -437,7 +437,7 @@
 
         <!-- DeadHat Play Dark (black background, red video frame + play mark). Default. -->
         <activity-alias
-            android:name=".IconFlowPlayDark"
+            android:name=".IconDeadHatPlayDark"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deadhat_play_dark"

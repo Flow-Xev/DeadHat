@@ -27,7 +27,7 @@ import okio.Buffer
  * All of it stops, at the cost of one volatile read, while full logging is off in Settings.
  */
 internal object NetworkLogInterceptor : Interceptor {
-    private const val TAG = "FlowHttp"
+    private const val TAG = "DeadHatHttp"
     private const val SERVER_ERROR = 500
     private const val CLIENT_ERROR = 400
     private const val REQUEST_BODY_LIMIT = 8_192L

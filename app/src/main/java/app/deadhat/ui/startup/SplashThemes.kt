@@ -94,7 +94,7 @@ fun splashThemeFor(
     return when (tone) {
         SplashTone.LIGHT -> {
             when (iconSuffix) {
-                ".IconFlowPlay", ".IconFlowPlayDark" -> R.style.Theme_DeadHat_Starting_Light_Play
+                ".IconDeadHatPlay", ".IconDeadHatPlayDark" -> R.style.Theme_DeadHat_Starting_Light_Play
                 ".IconAmoled" -> R.style.Theme_DeadHat_Starting_Light_Amoled
                 ".IconMonochrome" -> R.style.Theme_DeadHat_Starting_Light_Monochrome
                 ".IconDynamic" -> R.style.Theme_DeadHat_Starting_Light_Dynamic
@@ -104,7 +104,7 @@ fun splashThemeFor(
 
         SplashTone.DARK -> {
             when (iconSuffix) {
-                ".IconFlowPlay", ".IconFlowPlayDark" -> R.style.Theme_DeadHat_Starting_Dark_Play
+                ".IconDeadHatPlay", ".IconDeadHatPlayDark" -> R.style.Theme_DeadHat_Starting_Dark_Play
                 ".IconAmoled" -> R.style.Theme_DeadHat_Starting_Dark_Amoled
                 ".IconMonochrome" -> R.style.Theme_DeadHat_Starting_Dark_Monochrome
                 ".IconGhost" -> R.style.Theme_DeadHat_Starting_Dark_Ghost
@@ -115,7 +115,7 @@ fun splashThemeFor(
 
         SplashTone.BLACK -> {
             when (iconSuffix) {
-                ".IconFlowPlay", ".IconFlowPlayDark" -> R.style.Theme_DeadHat_Starting_Black_Play
+                ".IconDeadHatPlay", ".IconDeadHatPlayDark" -> R.style.Theme_DeadHat_Starting_Black_Play
                 ".IconAmoled" -> R.style.Theme_DeadHat_Starting_Black_Amoled
                 ".IconMonochrome" -> R.style.Theme_DeadHat_Starting_Black_Monochrome
                 ".IconGhost" -> R.style.Theme_DeadHat_Starting_Black_Ghost

@@ -322,7 +322,7 @@ class WebViewHomeFetcher
 
         private companion object {
             const val TAG = "WebViewHome"
-            const val BRIDGE = "FlowBridge"
+            const val BRIDGE = "DeadHatBridge"
 
             /** Lean mode needs only the document, so it is given little time before full mode takes over. */
             const val LEAN_TIMEOUT_MS = 3_500L

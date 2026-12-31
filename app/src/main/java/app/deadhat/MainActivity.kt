@@ -159,7 +159,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun videoLifecycleLog(message: String) {
-        Log.w("FlowVideoLifecycle", "$message | ${lifecyclePlaybackSnapshot()}")
+        Log.w("DeadHatVideoLifecycle", "$message | ${lifecyclePlaybackSnapshot()}")
     }
 
     override fun attachBaseContext(newBase: Context) {

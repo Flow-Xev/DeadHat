@@ -16,7 +16,7 @@ object AppIcons {
     const val NAMESPACE = "app.deadhat"
 
     /** The alias enabled by default in the manifest. Used as a safe fallback. */
-    const val DEFAULT_SUFFIX = ".IconFlowPlayDark"
+    const val DEFAULT_SUFFIX = ".IconDeadHatPlayDark"
 
     /**
      * Every launcher alias, in manifest declaration order. A shipped alias is never removed or renamed:
@@ -25,10 +25,10 @@ object AppIcons {
      */
     val ALL: List<LauncherIcon> =
         listOf(
-            LauncherIcon(".IconFlowRed", R.string.icon_name_deadhat_red, R.mipmap.ic_launcher),
-            LauncherIcon(".IconFlowLight", R.string.icon_name_deadhat_light, R.mipmap.ic_launcher_deadhat_light),
-            LauncherIcon(".IconFlowPlay", R.string.icon_name_deadhat_play, R.mipmap.ic_launcher_deadhat_play),
-            LauncherIcon(".IconFlowPlayDark", R.string.icon_name_deadhat_play_dark, R.mipmap.ic_launcher_deadhat_play_dark),
+            LauncherIcon(".IconDeadHatRed", R.string.icon_name_deadhat_red, R.mipmap.ic_launcher),
+            LauncherIcon(".IconDeadHatLight", R.string.icon_name_deadhat_light, R.mipmap.ic_launcher_deadhat_light),
+            LauncherIcon(".IconDeadHatPlay", R.string.icon_name_deadhat_play, R.mipmap.ic_launcher_deadhat_play),
+            LauncherIcon(".IconDeadHatPlayDark", R.string.icon_name_deadhat_play_dark, R.mipmap.ic_launcher_deadhat_play_dark),
             LauncherIcon(".IconAmoled", R.string.icon_name_amoled, R.mipmap.ic_launcher_amoled),
             LauncherIcon(".IconMonochrome", R.string.icon_name_monochrome, R.mipmap.ic_launcher_monochrome),
             LauncherIcon(".IconGhost", R.string.icon_name_ghost, R.mipmap.ic_launcher_ghost),

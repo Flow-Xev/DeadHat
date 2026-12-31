@@ -1,50 +1,30 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/banners/flow-android-dark.svg">
-    <img alt="DeadHat. Privacy-first YouTube and YouTube Music for Android, with recommendations that stay on your phone." src="https://assets.flow-tube.org/v1/banners/flow-android-light.svg" width="100%">
-  </picture>
 
-  <h3>A privacy-respecting YouTube and YouTube Music client for Android with a local recommendation engine.</h3>
+<img src="Assets/logo.png" width="160" alt="DeadHat logo">
 
-  <p>
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
-  <a href="https://apt.izzysoft.de/packages/app.deadhat"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-  <a href="https://nightly.link/A-EDev/DeadHat/workflows/build/main/flow-nightly-apk.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
-  </p>
-  <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/android-dark.svg"><img alt="Android 8.0+" src="https://assets.flow-tube.org/v1/badges/split/android-light.svg" height="32"></picture>
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/release-dark.svg"><img alt="Latest release" src="https://assets.flow-tube.org/v1/badges/split/release-light.svg" height="32"></picture></a>
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/downloads-dark.svg"><img alt="Downloads" src="https://assets.flow-tube.org/v1/badges/split/downloads-light.svg" height="32"></picture></a>
-  <a href="License"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/license-dark.svg"><img alt="License: GPL-3.0" src="https://assets.flow-tube.org/v1/badges/split/license-light.svg" height="32"></picture></a>
-  <a href="#cert"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/signed-dark.svg"><img alt="Signed: SHA-256 certificate" src="https://assets.flow-tube.org/v1/badges/split/signed-light.svg" height="32"></picture></a>
-  </p>
+# DeadHat
 
-  <p>
-    DeadHat is a YouTube client built with Jetpack Compose and Material 3.<br>
-    It includes FlowNeuro, a recommendation engine that runs entirely on your device — no accounts, no tracking, no data leaves your phone.
-  </p>
-  
-  <p>
-    <a href=""><b>Download APK</b></a> · 
-    <a href=""><b>Documentation</b></a> · 
-    <a href="https://www.reddit.com/r/Flow_Official/"><b>Subreddit</b></a> · 
-    <a href="#support--donations"><b>Donate</b></a> .
-    <a href="#translate"><b>Translations</b></a>
-  </p>
+**A private, ad-free YouTube & YouTube Music client for Android — with recommendations that live on your device.**
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-c4121e?style=for-the-badge)](License)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#-requirements)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](#-tech-stack)
+[![Build](https://img.shields.io/github/actions/workflow/status/Flow-Xev/DeadHat/build.yml?branch=main&style=for-the-badge&label=build)](https://github.com/Flow-Xev/DeadHat/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/Flow-Xev/DeadHat?style=for-the-badge&color=c4121e)](https://github.com/Flow-Xev/DeadHat/releases)
+
 </div>
 
 ---
 
-## Why DeadHat?
+## 🎩 Why DeadHat?
 
 Most open-source YouTube clients give you playback but no way to discover new content. You either use the official app and get tracked, or you use an alternative and lose recommendations entirely.
 
-DeadHat gives you both. The recommendation engine learns what you like by analyzing your watch behavior locally. It never leaves your devices. You can inspect everything it knows about you, adjust it, or wipe it at any time.
+DeadHat gives you both. Its recommendation engine learns what you like by analysing your watch behaviour **locally**. Nothing leaves your device: you can inspect everything it knows about you, adjust it, or wipe it at any time.
 
 ---
 
-## Features
+## ✨ Features
 
 ### Video
 - High-quality playback via ExoPlayer (Media3) with resolution switching (1080p, 720p, 480p, 360p)
@@ -70,7 +50,7 @@ DeadHat gives you both. The recommendation engine learns what you like by analyz
 - Fetches tracks from YouTube Music
 - Playback speed control for music playback
 
-### Recommendations (FlowNeuro Engine)
+### Recommendations (DeadHat Neuro Engine)
 - Runs 100% on-device — no server, no telemetry, no account needed
 - Learns from what you watch, skip, like, dislike, search for, and how long you watch
 - Distinguishes weekday and weekend patterns, morning and night preferences
@@ -101,153 +81,115 @@ DeadHat gives you both. The recommendation engine learns what you like by analyz
 
 ---
 
-## Screenshots
+---
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>Home Feed</b><br><img src="Assets/Home.jpeg" width="240"></td>
-      <td align="center"><b>Video Player</b><br><img src="Assets/VideoPlayer.jpeg" width="240"></td>
-      <td align="center"><b>Personality Screen</b><br><img src="Assets/Personality.jpeg" width="240"></td>
-    </tr>
-    <tr>
-      <td align="center"><b>Music Player</b><br><img src="Assets/MusicPlayer.jpeg" width="240"></td>
-      <td align="center"><b>Music Hub</b><br><img src="Assets/Music.jpeg" width="240"></td>
-      <td align="center"><b>Your Library</b><br><img src="Assets/Library.jpeg" width="240"></td>
-    </tr>
-    <tr>
-      <td align="center"><b>Shorts</b><br><img src="Assets/Shorts.jpeg" width="240"></td>
-      <td align="center"><b>Subscriptions</b><br><img src="Assets/Subscriptions.jpeg" width="240"></td>
-      <td align="center"><b>Channel View</b><br><img src="Assets/Channel.jpeg" width="240"></td>
-    </tr>
-    <tr>
-      <td align="center"><b>Artist Page</b><br><img src="Assets/Artist.jpeg" width="240"></td>
-      <td align="center"></td>
-      <td align="center"></td>
-    </tr>
-  </table>
-</div>
+## 📸 Screenshots
+
+| <img src="Assets/Artist.jpeg" width="180" alt="Artist"> | <img src="Assets/Channel.jpeg" width="180" alt="Channel"> | <img src="Assets/Home.jpeg" width="180" alt="Home"> | <img src="Assets/Library.jpeg" width="180" alt="Library"> | <img src="Assets/Music.jpeg" width="180" alt="Music"> |
+| :---: | :---: | :---: | :---: | :---: |
+| **Artist** | **Channel** | **Home** | **Library** | **Music** |
+| <img src="Assets/MusicPlayer.jpeg" width="180" alt="MusicPlayer"> | <img src="Assets/Personality.jpeg" width="180" alt="Personality"> | <img src="Assets/Shorts.jpeg" width="180" alt="Shorts"> | <img src="Assets/Subscriptions.jpeg" width="180" alt="Subscriptions"> | <img src="Assets/VideoPlayer.jpeg" width="180" alt="VideoPlayer"> |
+| **MusicPlayer** | **Personality** | **Shorts** | **Subscriptions** | **VideoPlayer** |
 
 ---
-## Download
 
-### Stable Release
+## 📥 Download
 
-<div align="center">
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
-  <a href="https://apt.izzysoft.de/packages/app.deadhat"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-</div>
-
-#### Which APK should I download?
-
-Each release has six APKs: three device types, each in a GitHub build and a FOSS build.
+Grab the latest APK from **[GitHub Releases](https://github.com/Flow-Xev/DeadHat/releases)**.
 
 | Your device | GitHub build | FOSS build |
 | :--- | :--- | :--- |
-| Most phones and tablets (64-bit, `arm64-v8a`) | `flow-arm64-v8a.apk` | `flow-foss-arm64-v8a.apk` |
-| Older 32-bit phones (`armeabi-v7a`) | `flow-armeabi-v7a.apk` | `flow-foss-armeabi-v7a.apk` |
-| Any device (universal, larger download) | `flow.apk` | `flow-foss.apk` |
+| Most phones and tablets (64-bit, `arm64-v8a`) | `deadhat-arm64-v8a.apk` | `deadhat-foss-arm64-v8a.apk` |
+| Older 32-bit phones (`armeabi-v7a`) | `deadhat-armeabi-v7a.apk` | `deadhat-foss-armeabi-v7a.apk` |
+| Any device (universal, larger download) | `deadhat.apk` | `deadhat-foss.apk` |
 
-- **Not sure?** `flow-arm64-v8a.apk` works on almost every phone. `flow.apk` works on all of them.
+- **Not sure?** `deadhat-arm64-v8a.apk` works on almost every modern phone; `deadhat.apk` works on all of them.
 - **GitHub build:** updates itself from inside the app and supports Discord Rich Presence.
-- **FOSS build:** the same app without the built-in updater and the Discord integration. This is the build on IzzyOnDroid; update it through IzzyOnDroid or Obtainium.
+- **FOSS build:** the same app without the built-in updater and the Discord integration.
 - `checksums.txt` in each release lists the SHA-256 of every APK.
 
-### Nightly Build
-> ⚠️ Nightly builds are unstable and may contain bugs. Use at your own risk.
+**Nightly:** every commit to `main` produces **DeadHat Nightly**, which installs next to the stable app with its own data. Nightlies are unstable — use at your own risk.
 
-DeadHat Nightly is built from every commit to `main`. It installs next to the stable app as a separate app called **DeadHat Nightly**, keeps its own data, and updates itself to each new nightly from inside the app.
+### 📋 Requirements
 
-<div align="center">
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
-</div>
-
-### Requirements 
-**Minimum Requirement:** Android 8.0+
-<a id="cert"></a>
-### Verifying Authenticity
-To ensure the authenticity of the APK and verify it has not been tampered with, you can check the signing certificate fingerprint using tools like [AppVerifier]().
-
-**Release Certificate SHA-256 Fingerprint:**
-`43:22:29:4E:D4:CA:A2:D4:29:41:40:09:58:18:08:0F:FE:8A:CC:1F:BE:3C:DC:76:10:7D:F4:5C:52:86:BE:40`
+Android 8.0 (API 26) or newer.
 
 ---
 
-<a id="support--donations"></a>
-## 💰 Support Development
+## 🛠️ Build from source
 
-DeadHat is a free and open-source project. As an independent developer without traditional banking access, keeping this project alive relies entirely on community support. 
+```bash
+git clone https://github.com/Flow-Xev/DeadHat.git
+cd DeadHat
+./gradlew assembleGithubDebug     # GitHub flavour (in-app updater)
+./gradlew assembleFossDebug       # FOSS flavour (no updater, no Discord)
+```
 
-**You can now easily support the project using a Credit Card, Apple Pay, or PayPal via Patreon!** (You can choose to support monthly, or just leave a simple one-time tip in the shop).
-
-<a href="https://patreon.com/A_EDev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-patreon-dark.svg"><img alt="Support DeadHat on Patreon" src="https://assets.flow-tube.org/v1/badges/pill/support-patreon-light.svg" height="60"></picture></a>
-
-<br>
-
-**Prefer to send Crypto directly?**
-If you already use crypto, you can send it directly to my wallets below:
-
-| Coin | Network | Address |
-| :--- | :--- | :--- |
-| **USDT** | TRC20 (Tron) | `TRz7VDrTWwCLCfQmYBEJakqcZgbFNWfUMP` |
-| **Bitcoin** | BTC | `bc1qgmkkxxvzvsymtpfazqfl93jw6k4jgy0xmrtnv8` |
-| **Ethereum** | ERC-20 | `0xfbac6f464fec7fe458e318971a42ba45b305b70e` |
-| **Solana** | SOL | `7b3SLgiVPb8qQUvERSPGRWoFoiGEDvkFuY98M1GEngug` |
-| **Monero** | XMR | `8AgaxZnpEvT8VXJpczpL7BQejwSEw97saJmKYqq4zKErbe9bkYSwUhJ813msPPbdYhF11oz4N7tfEj4Zi6k27fKD83ca1if` |
-
-*Your support helps me maintain the project and add amazing new features!*
+- JDK 17 and the Android SDK are required; open the project in a recent Android Studio for the easiest setup.
+- Always use flavour-prefixed tasks (`assembleGithubRelease`, `testFossDebugUnitTest`, …) — bare `assembleDebug` is not configured.
+- Release signing reads a keystore from environment variables in CI (see `.github/workflows/build.yml`); local release builds fall back to unsigned outputs.
 
 ---
 
-## 🙏 Acknowledgments
+## 🧰 Tech stack
 
-DeadHat stands on the shoulders of giants. Special thanks to:
+| Area | Libraries |
+| :--- | :--- |
+| Language & UI | Kotlin, Jetpack Compose, Material 3 (Expressive) |
+| Architecture | MVVM, Kotlin Coroutines & Flow, Hilt dependency injection |
+| Playback | AndroidX Media3 / ExoPlayer, MediaSession, Cast |
+| Data | Room, DataStore, WorkManager, Paging |
+| Networking | OkHttp, native InnerTube client, NewPipe Extractor fallback |
+| Widgets & startup | Glance app widgets, AndroidX SplashScreen, Baseline Profiles |
 
-*   **[PipePipe](https://codeberg.org/NullPointerException/PipePipe):** For their SABR and InnerTube playback implementation, which guided DeadHat's YouTube streaming pipeline.
-*   **[Jetpack Compose](https://developer.android.com/jetpack/compose):** For enabling the beautiful, modern UI.
-*   **[Material Design 3](https://m3.material.io/):** For the design system and guidelines.
+## 🏗️ Architecture
 
----
+```
+app/src/main/java/app/deadhat/
+├── data/        repositories, Room database, downloads, recommendation engine, sync
+├── innertube/   native YouTube InnerTube client and response parsers
+├── player/      Media3 player managers, queue, casting, diagnostics
+├── service/     foreground playback & download services
+├── ui/          Compose screens, navigation, theme, shared components, TV UI
+├── widget/      Glance home-screen widgets
+└── DeadHatApplication.kt
+```
 
-<div align="center">
-
-<a id="translate"></a>
-## Translations
-Help translate DeadHat into your language! 
-
-<a href="https://hosted.weblate.org/engage/flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/translate-dark.svg"><img alt="Help translate on Weblate" src="https://assets.flow-tube.org/v1/badges/pill/translate-light.svg" height="60"></picture></a>
-
-[![Translation status](https://hosted.weblate.org/widget/flow/strings/horizontal-auto.svg)](https://hosted.weblate.org/engage/flow/)
-</div>
-
----
-
-## 📄 License & Copyright
-
-**DeadHat** is Free Software: You can use, study, share, and improve it at your will.
-It is distributed under the **GNU General Public License v3 (GPLv3)**.
-
-**Copyright © 2025-2026 A-EDev**
-
-> 🚨 **For Developers:**
-> This license requires that any project using DeadHat's source code (including the `FlowNeuroEngine` algorithm) must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.
+Two product flavours share one codebase: **github** (updater + Discord Rich Presence) and **foss** (neither). The `benchmark` module generates the baseline and startup profiles shipped with release builds.
 
 ---
 
-## Star History
+## 🔒 Privacy
 
-<a href="">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/stars/stars-flow-android-dark.svg">
-    <img alt="Star history of DeadHat for Android" src="https://assets.flow-tube.org/v1/stars/stars-flow-android-light.svg" width="100%">
-  </picture>
-</a>
+- No accounts required, no ads, no analytics, no tracking.
+- Watch history, subscriptions and the recommendation profile are stored **only on your device** (and on devices you pair with device-to-device sync).
+- Optional YouTube sign-in is used only to talk to YouTube on your behalf.
+- Full details: [privacy.md](privacy.md) · Security reports: [SECURITY.md](SECURITY.md)
 
 ---
 
-<div align="center">
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-dark.svg"><img alt="Part of the DeadHat ecosystem" src="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-light.svg" height="60"></picture></a>
-  <br><br>
-  <sub>Made with ❤️ by A-EDev</sub>
-</div>
+## 🤝 Contributing & translations
+
+Contributions are welcome — please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. Bug reports and feature requests go to [GitHub Issues](https://github.com/Flow-Xev/DeadHat/issues). Development notes live in [docs/CHANGELOG.md](docs/CHANGELOG.md).
+
+---
+
+## 🙏 Credits
+
+DeadHat stands on the shoulders of giants and is distributed under the same licence as the code it builds on:
+
+- **Flow Android Client** by **A-EDev** — DeadHat is a fork of this GPLv3 project. The on-device recommendation engine (Neuro Engine) is derived from its algorithm; its licence requires that derivative works explicitly credit "Flow Android Client" and link back to the original repository: <https://github.com/A-EDev/Flow>.
+- **[NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor)** — fallback stream extraction (GPLv3).
+- **[PipePipe](https://codeberg.org/NullPointerException/PipePipe)** — its SABR and InnerTube playback implementation guided the streaming pipeline.
+- **[SponsorBlock](https://sponsor.ajay.app/)** and **[DeArrow](https://dearrow.ajay.app/)** — community segment and title/thumbnail data.
+- **[AndroidX Media3](https://developer.android.com/media/media3)**, **[Jetpack Compose](https://developer.android.com/jetpack/compose)** and **[Material Design 3](https://m3.material.io/)**.
+
+---
+
+## 📄 License
+
+DeadHat is Free Software: you can use, study, share and improve it at will. It is distributed under the **[GNU General Public License v3.0](License)**.
+
+Copyright © 2025-2026 A-EDev (original Flow Android Client) and DeadHat contributors.
+
+> Any project that uses DeadHat's source code — including the Neuro Engine recommendation algorithm — must also be released as open source under the GPLv3. It may not be used in proprietary or closed-source applications.

@@ -49,7 +49,7 @@ object PerformanceDispatcher {
             Thread({
                 Process.setThreadPriority(NETWORK_THREAD_NICE)
                 runnable.run()
-            }, "FlowNetwork-${networkThreadCounter.incrementAndGet()}").apply {
+            }, "DeadHatNetwork-${networkThreadCounter.incrementAndGet()}").apply {
                 isDaemon = true
             }
         }
