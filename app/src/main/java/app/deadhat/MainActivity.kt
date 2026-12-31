@@ -227,7 +227,13 @@ class MainActivity : ComponentActivity() {
 
         // Branded post-splash: play mark runs in and lands, light sweep, zoom-through reveal (no name). Cold start only.
         if (savedInstanceState == null) {
-            window.decorView.post { showDeadHatSplashOverlay(isReady = { splashController.contentReady }) }
+            splashController.waitForOverlay = true
+            window.decorView.post {
+                showDeadHatSplashOverlay(
+                    isReady = { splashController.contentReady },
+                    onFirstFrame = { splashController.overlayDrawn = true },
+                )
+            }
         }
 
         setContent {

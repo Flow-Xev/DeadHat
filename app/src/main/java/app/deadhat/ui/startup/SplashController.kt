@@ -20,10 +20,25 @@ class SplashController(
     @Volatile
     var contentReady: Boolean = false
 
+    /**
+     * Set on a cold start, when DeadHatSplashOverlay will take over from the platform splash. The
+     * platform splash is then held only until the overlay has drawn its first frame (the same hat at
+     * the same size), not until the app content is ready, so the logo starts moving straight away
+     * instead of sitting frozen. The overlay itself waits for [contentReady] before its reveal.
+     */
+    @Volatile
+    var waitForOverlay: Boolean = false
+
+    @Volatile
+    var overlayDrawn: Boolean = false
+
     private val startedAt = SystemClock.uptimeMillis()
 
     fun install(splash: SplashScreen) {
-        splash.setKeepOnScreenCondition { !contentReady && SystemClock.uptimeMillis() - startedAt < MAX_HOLD_MS }
+        splash.setKeepOnScreenCondition {
+            val handedOff = if (waitForOverlay) overlayDrawn else contentReady
+            !handedOff && SystemClock.uptimeMillis() - startedAt < MAX_HOLD_MS
+        }
     }
 
     /** Opens the next launch on [tone] with the art of [iconSuffix]; Android 13 and later only. */

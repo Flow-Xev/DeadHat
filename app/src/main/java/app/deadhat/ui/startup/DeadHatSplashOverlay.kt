@@ -10,7 +10,9 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -35,6 +38,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -42,8 +46,9 @@ private val DEADHAT_RED = Color(0xFFC4121E)
 private val SPLASH_BLACK = Color(0xFF000000)
 
 /**
- * The overlay's images are square crops of the artwork; at this size the hat matches the 156dp
- * frame `splash_icon_deadhat` draws on the platform splash, so the hand-off doesn't jump.
+ * The platform splash (`splash_icon_deadhat` -> `splash_hat_frame`) is this same hat image baked at
+ * exactly 143dp in the middle of its 288dp frame, so the hand-off is pixel-identical: no jump.
+ * Change both together.
  */
 private val LOGO_SIZE = 143.dp
 
@@ -67,7 +72,7 @@ private const val TRAIL_COPIES = 4
 private const val TRAIL_STEP = 0.018f
 
 /**
- * Picks up where the platform splash leaves off. The platform splash (`splash_icon_deadhat`) shows
+ * Takes over from the platform splash on its first frame. The platform splash (`splash_icon_deadhat`) shows
  * the hat alone, no name, no play mark; the overlay then plays the full launch, about 2.8s:
  *  1. Breathe: the hat eases back while a red glow builds behind it.
  *  2. Run-in: the play triangle comes running from off-screen along the line of the brim, rolling
@@ -81,6 +86,7 @@ private const val TRAIL_STEP = 0.018f
 @Composable
 fun DeadHatSplashOverlay(
     isReady: () -> Boolean = { true },
+    onFirstFrame: () -> Unit = {},
     onFinished: () -> Unit,
 ) {
     val settle = remember { Animatable(1f) }
@@ -92,11 +98,12 @@ fun DeadHatSplashOverlay(
     val backdrop = remember { Animatable(1f) }
 
     LaunchedEffect(Unit) {
-        // Hold on the still hat while the platform splash is up, so the show plays where it's seen
-        // and the reveal opens onto a drawn first screen. Capped like SplashController's hold.
-        val waitStart = System.currentTimeMillis()
-        while (!isReady() && System.currentTimeMillis() - waitStart < 2_500L) delay(16)
-        delay(120)
+        // Our first frame (the still hat, identical to the platform splash) is on screen after this,
+        // so the platform splash can go and the motion starts at once. Content keeps loading behind;
+        // only the reveal waits for it.
+        withFrameNanos { }
+        onFirstFrame()
+        val startedAt = System.currentTimeMillis()
 
         // 1. Breathe (0-450ms)
         launch { glow.animateTo(0.7f, tween(durationMillis = 450, easing = LinearOutSlowInEasing)) }
@@ -131,6 +138,20 @@ fun DeadHatSplashOverlay(
         delay(80)
         shine.animateTo(1f, tween(durationMillis = 700, easing = LinearOutSlowInEasing))
         delay(120)
+
+        // Content not drawn yet? Keep the glow breathing (never a frozen frame) until it is,
+        // capped so a stalled start can't hide the app.
+        if (!isReady()) {
+            val breathing: Job =
+                launch {
+                    glow.animateTo(
+                        0.5f,
+                        infiniteRepeatable(tween(durationMillis = 700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+                    )
+                }
+            while (!isReady() && System.currentTimeMillis() - startedAt < 4_000L) delay(16)
+            breathing.cancel()
+        }
 
         // 5. Reveal (~550ms)
         launch { zoom.animateTo(1f, tween(durationMillis = 520, easing = FastOutLinearInEasing)) }
@@ -252,11 +273,18 @@ fun DeadHatSplashOverlay(
  * Lays [DeadHatSplashOverlay] over the activity's content and removes it when it finishes.
  * Call after `setContent` (MainActivity posts it to the decor view), so the view tree owners exist.
  */
-fun ComponentActivity.showDeadHatSplashOverlay(isReady: () -> Boolean = { true }) {
+fun ComponentActivity.showDeadHatSplashOverlay(
+    isReady: () -> Boolean = { true },
+    onFirstFrame: () -> Unit = {},
+) {
     val content = findViewById<ViewGroup>(android.R.id.content) ?: return
     val overlay = ComposeView(this)
     overlay.setContent {
-        DeadHatSplashOverlay(isReady = isReady, onFinished = { content.post { content.removeView(overlay) } })
+        DeadHatSplashOverlay(
+            isReady = isReady,
+            onFirstFrame = onFirstFrame,
+            onFinished = { content.post { content.removeView(overlay) } },
+        )
     }
     content.addView(
         overlay,

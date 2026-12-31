@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same as splash_icon_deadhat, for the Theme.SplashScreen.IconBackground styles, whose icon frame
+     is 240dp with a 160dp visible circle: the hat is still 143dp on screen, matching the overlay. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/splash_hat_frame_iconbg"
+    android:filter="true"
+    android:antialias="true"
+    android:gravity="fill" />

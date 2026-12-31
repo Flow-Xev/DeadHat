@@ -11,12 +11,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.deadhat.R
 
 private val LogoSize = 28.dp
+
+/**
+ * The wordmark's own face, fixed whatever app font the user picks: Inter Tight ExtraBold (SIL Open
+ * Font License 1.1), cut down to basic Latin. Tight, heavy and even, like YouTube's wordmark, and
+ * sized to sit a step under the 28dp hat, so the mark leads.
+ */
+private val WordmarkFont = FontFamily(Font(R.font.deadhat_wordmark, FontWeight.ExtraBold))
 
 /**
  * Home's left side, the way YouTube's is: the app mark followed by a tight, heavy wordmark in
@@ -51,9 +61,16 @@ internal fun HomeBrand(
             text = stringResource(R.string.app_name),
             style =
                 MaterialTheme.typography.titleLarge.copy(
-                    fontSize = 22.sp,
+                    fontFamily = WordmarkFont,
                     fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.8).sp,
+                    fontSize = 18.sp,
+                    lineHeight = 22.sp,
+                    letterSpacing = (-0.1).sp,
+                    lineHeightStyle =
+                        LineHeightStyle(
+                            alignment = LineHeightStyle.Alignment.Center,
+                            trim = LineHeightStyle.Trim.Both,
+                        ),
                 ),
             maxLines = 1,
         )

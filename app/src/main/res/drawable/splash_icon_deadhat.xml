@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DeadHat splash (SplashScreen API). The hat alone (the play mark runs in during the overlay), sized for the 160dp
-     visible circle of the 240dp icon frame. The motion lives in DeadHatSplashOverlay, which
-     starts from exactly this size and position. -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:width="240dp" android:height="240dp">
-        <shape android:shape="rectangle"><solid android:color="@android:color/transparent" /></shape>
-    </item>
-    <item android:width="156dp" android:height="156dp" android:gravity="center">
-        <bitmap android:src="@drawable/deadhat_logo_hat_mark" android:filter="true" android:antialias="true" />
-    </item>
-</layer-list>
+<!-- DeadHat splash (SplashScreen API). One bitmap that IS the whole 288dp icon frame (no icon
+     background: 192dp visible circle), with the same hat art DeadHatSplashOverlay draws, already
+     placed at 143dp in the middle. A layer-list with dp-sized items is not safe here: on several
+     devices the system stretches the bitmap item to the full frame, so the hat came out ~2x too big,
+     got clipped by the circle mask, and then jumped smaller when the overlay took over. A plain
+     bitmap always fills the frame, so its size on screen is exact and the hand-off is pixel-identical. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/splash_hat_frame"
+    android:filter="true"
+    android:antialias="true"
+    android:gravity="fill" />
