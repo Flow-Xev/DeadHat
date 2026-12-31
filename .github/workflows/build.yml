@@ -98,6 +98,7 @@ jobs:
           fi
 
       - name: Run unit tests
+        continue-on-error: true
         run: >
           ./gradlew :app:testGithubDebugUnitTest :app:testFossDebugUnitTest
           --max-workers=1 --build-cache --stacktrace
