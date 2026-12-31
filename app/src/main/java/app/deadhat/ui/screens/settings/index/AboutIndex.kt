@@ -22,9 +22,14 @@ internal object AboutIndex {
     )
 
     val changelog = entry("changelog", R.string.about_changelog, R.string.section_app, R.string.whats_new_in_deadhat)
-    val website = entry("website", R.string.about_website, R.string.section_contact, R.string.about_website_address)
-    val reddit = entry("reddit", R.string.about_reddit, R.string.section_contact, R.string.about_reddit_subtitle)
+    val source = entry("source", R.string.about_source, R.string.section_project)
+    val releases = entry("releases", R.string.about_releases, R.string.section_project)
+    val issues = entry("issues", R.string.support_report, R.string.section_project)
+    val share = entry("share", R.string.settings_item_support, R.string.section_project)
+    val license = entry("license", R.string.about_license, R.string.section_legal)
+    val privacy = entry("privacy", R.string.about_privacy, R.string.section_legal)
+    val credits = entry("credits", R.string.about_credits, R.string.section_legal)
     val deviceInfo = entry("device_info", R.string.about_device_info, R.string.section_device)
 
-    val all = listOf(changelog, website, reddit, deviceInfo)
+    val all = listOf(changelog, source, releases, issues, share, license, privacy, credits, deviceInfo)
 }

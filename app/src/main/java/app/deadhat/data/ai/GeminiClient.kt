@@ -390,7 +390,7 @@ class GeminiClient
                         if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey")
                         if (openRouter) {
                             header("X-Title", "DeadHat")
-                            header("HTTP-Referer", "https://github.com/DeadHat-Xev/DeadHat")
+                            header("HTTP-Referer", "https://github.com/Flow-Xev/DeadHat")
                         }
                     }.post(body.toString().toRequestBody(JSON_MEDIA_TYPE))
                     .build()

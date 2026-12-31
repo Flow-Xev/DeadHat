@@ -37,7 +37,7 @@ import kotlinx.coroutines.launch
 fun SettingsHost(
     start: SettingsTarget?,
     onExit: () -> Unit,
-    onOpenDonations: () -> Unit,
+    onOpenSupport: () -> Unit,
     onOpenRecap: () -> Unit,
     onOpenUpdate: () -> Unit,
 ) {
@@ -97,7 +97,7 @@ fun SettingsHost(
                 SettingsHomeScreen(
                     selected = if (twoPane) current.destination.root else null,
                     onOpen = ::open,
-                    onOpenDonations = onOpenDonations,
+                    onOpenSupport = onOpenSupport,
                     onOpenUpdate = onOpenUpdate,
                     onBack = onExit,
                 )

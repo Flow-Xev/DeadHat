@@ -774,8 +774,6 @@
     <string name="location_badge_recommended">अनुशंसित</string>
     <string name="location_badge_active">सक्रिय</string>
     <string name="select_threads_count_desc">थ्रेड्स की संख्या चुनें (1-8):</string>
-    <string name="about_creator">निर्माता</string>
-    <string name="about_website">वेबसाइट</string>
     <string name="github_subtitle">स्रोत कोड और मुद्दे</string>
     <string name="newpipe_extractor_title">न्यूपाइप एक्सट्रैक्टर</string>
     <string name="newpipe_extractor_subtitle">कोर निष्कर्षण लाइब्रेरी</string>

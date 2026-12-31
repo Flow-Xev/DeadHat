@@ -12,18 +12,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Forum
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Tv
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,18 +25,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.BuildConfig
 import app.deadhat.R
+import app.deadhat.ui.components.shared.DeadHatLogo
+import app.deadhat.utils.ProjectLinks
+import androidx.compose.foundation.layout.width
 import app.deadhat.ui.tv.components.TvNavRow
 import app.deadhat.ui.tv.components.TvSectionHeader
 import app.deadhat.ui.tv.focus.ProvideTvColumnPivot
-
-private const val FLOW_WEBSITE_URL = "https://flow.aedev.me"
-private const val FLOW_REDDIT_URL = "https://www.reddit.com/r/DeadHat_Official/"
-private const val FLOW_LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 
 /** TV counterpart of the mobile About screen, adapted for remote focus and scrolling. */
 @Composable
@@ -59,27 +51,21 @@ fun TvAboutSettingsPane(modifier: Modifier = Modifier) {
                 TvAboutIdentity()
             }
 
-            item(key = "app-header") {
-                TvAboutSectionHeader(stringResource(R.string.section_app))
+            item(key = "project-header") {
+                TvAboutSectionHeader(stringResource(R.string.section_project))
             }
-
-            item(key = "contact-header") {
-                TvAboutSectionHeader(stringResource(R.string.section_contact))
-            }
-            item(key = "website") {
+            item(key = "source") {
                 TvNavRow(
-                    label = stringResource(R.string.about_website),
-                    value = stringResource(R.string.about_website_address),
+                    label = stringResource(R.string.about_source),
                     leadingIcon = Icons.Outlined.Public,
-                    onClick = { context.openUrl(FLOW_WEBSITE_URL) },
+                    onClick = { context.openUrl(ProjectLinks.REPO) },
                 )
             }
-            item(key = "reddit") {
+            item(key = "issues") {
                 TvNavRow(
-                    label = stringResource(R.string.about_reddit),
-                    value = stringResource(R.string.about_reddit_subtitle),
+                    label = stringResource(R.string.support_report),
                     leadingIcon = Icons.Outlined.Forum,
-                    onClick = { context.openUrl(FLOW_REDDIT_URL) },
+                    onClick = { context.openUrl(ProjectLinks.ISSUES) },
                 )
             }
 
@@ -91,7 +77,15 @@ fun TvAboutSettingsPane(modifier: Modifier = Modifier) {
                     label = stringResource(R.string.about_license),
                     value = stringResource(R.string.about_license_name),
                     leadingIcon = Icons.Outlined.Description,
-                    onClick = { context.openUrl(FLOW_LICENSE_URL) },
+                    onClick = { context.openUrl(ProjectLinks.LICENSE) },
+                )
+            }
+
+            item(key = "credits") {
+                TvNavRow(
+                    label = stringResource(R.string.about_credits),
+                    leadingIcon = Icons.Outlined.Description,
+                    onClick = { context.openUrl(ProjectLinks.UPSTREAM) },
                 )
             }
 
@@ -123,12 +117,7 @@ private fun TvAboutIdentity() {
             horizontalArrangement = Arrangement.spacedBy(20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_notification_logo),
-                contentDescription = stringResource(R.string.app_logo_desc),
-                modifier = Modifier.size(64.dp),
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
+            DeadHatLogo(Modifier.width(96.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(R.string.app_name),

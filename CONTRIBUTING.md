@@ -596,7 +596,7 @@ a `v*` tag build when the keystore secret is missing rather than publishing them
 - [ ] Performance optimization
 - [ ] Bug fixes
 - [ ] Accessibility features
-- [ ] Translations (via [Weblate](https://hosted.weblate.org/engage/flow/), not by editing
+- [ ] Translations (not by editing
       locale files directly)
 
 ## 📜 Code of Conduct

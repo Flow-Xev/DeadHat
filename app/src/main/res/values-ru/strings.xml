@@ -1082,7 +1082,6 @@
     <string name="location_dialog_subtitle">Выбор места для сохранения скачанных файлов.</string>
     <string name="location_preset_header">Предустановленные папки</string>
     <string name="location_custom_header">Другая папка</string>
-    <string name="about_website">Веб-сайт</string>
     <string name="github_subtitle">Исходный код и проблемы</string>
     <string name="gnu_license_full_title">GNU General Public License</string>
     <string name="error_license_load">Не удалось загрузить файл лицензии.</string>
@@ -1618,7 +1617,6 @@
     <string name="sleep_window">Период сна:</string>
     <string name="frequency_description">Как часто напоминать</string>
     <string name="tools_subtitle">Установите напоминания, чтобы сбалансировать свои зрительские привычки</string>
-    <string name="about_creator">Автор</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Основная библиотека парсинга</string>
     <string name="about_license">Лицензия</string>
@@ -1899,10 +1897,6 @@
     <string name="content_settings_restored_music_mini_player_subtitle">Автоматически восстанавливать последний музыкальный сеанс</string>
     <string name="content_settings_hide_unplayable_subscriptions_title">Скрывать неподдерживаемые видео из подписок</string>
     <string name="content_settings_hide_unplayable_subscriptions_subtitle">Скрывать видео 18+, приватные, удаленные и доступные только спонсорам после неудачного воспроизведения</string>
-    <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow.aedev.me</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/DeadHat_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="equalizer">Эквалайзер</string>
     <string name="action_save_preset">Сохранить пресет</string>

@@ -12,7 +12,7 @@ class LaunchPromptsTest {
     fun `the donation prompt waits for the update check and stands down when the update page opened`() =
         runTest {
             val prompts = LaunchPrompts()
-            val allowed = async { prompts.donationMayShow() }
+            val allowed = async { prompts.supportMayShow() }
             runCurrent()
             assertThat(allowed.isCompleted).isFalse()
 
@@ -27,14 +27,14 @@ class LaunchPromptsTest {
             val prompts = LaunchPrompts()
             prompts.updateCheckFinished(shownUpdate = false)
 
-            assertThat(prompts.donationMayShow()).isTrue()
+            assertThat(prompts.supportMayShow()).isTrue()
         }
 
     @Test
     fun `a check that never finishes does not block the donation prompt forever`() =
         runTest {
             val prompts = LaunchPrompts()
-            val allowed = async { prompts.donationMayShow(waitMs = 1_000) }
+            val allowed = async { prompts.supportMayShow(waitMs = 1_000) }
             advanceTimeBy(1_001)
 
             assertThat(allowed.await()).isTrue()

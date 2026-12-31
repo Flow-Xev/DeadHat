@@ -27,7 +27,7 @@ class LaunchPrompts
         }
 
         /** Waits for the launch update check (at most [waitMs]), then says whether a donation prompt may show. */
-        suspend fun donationMayShow(waitMs: Long = UPDATE_WAIT_MS): Boolean {
+        suspend fun supportMayShow(waitMs: Long = UPDATE_WAIT_MS): Boolean {
             withTimeoutOrNull(waitMs) { updateSettled.first { it } }
             return !updateShown
         }

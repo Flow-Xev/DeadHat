@@ -696,8 +696,6 @@
     <string name="internal_app_storage_label">Wewnętrzna Pamięć Aplikacji</string>
     <string name="preferences_header">Preferencje</string>
     <string name="default_video_quality_label">Domyślna Jakość Filmów</string>
-    <string name="about_creator">Twórca</string>
-    <string name="about_website">Strona Internetowa</string>
     <string name="github_subtitle">Kod źródłowy i Zgłaszanie Błędów</string>
     <string name="newpipe_extractor_title">Ekstraktor NewPipe</string>
     <string name="about_license">Licencja</string>
@@ -1330,7 +1328,6 @@
     <string name="subtitle_bold_text">Pogrubiony Tekst</string>
     <string name="subtitle_reset_default">Przywróć Domyślne</string>
     <string name="done">Gotowe</string>
-    <string name="about_reddit_subtitle">r/DeadHat_Official</string>
     <string name="off">Wyłącz</string>
     <string name="cast_to_tv">Prześlij na TV</string>
     <string name="loop_video">Zapętl Film</string>
@@ -1596,9 +1593,6 @@
     <string name="location_internal_app_desc">Dostępne wyłącznie dla aplikacji — pliki mogą zostać usunięte w przypadku odinstalowania aplikacji</string>
     <string name="location_manual_hint">/storage/emulated/0/…</string>
     <string name="location_badge_active">Aktywny</string>
-    <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow.aedev.me</string>
-    <string name="about_reddit">Reddit</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="section_device">Urządzenie</string>
     <string name="btn_ok">OK</string>

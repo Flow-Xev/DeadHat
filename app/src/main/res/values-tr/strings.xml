@@ -1043,8 +1043,6 @@
     <string name="location_badge_recommended">Önerilen</string>
     <string name="location_badge_active">Etkin</string>
     <string name="select_threads_count_desc">İş parçacığı sayısını seç (1-8):</string>
-    <string name="about_creator">Geliştirici</string>
-    <string name="about_website">Website</string>
     <string name="github_subtitle">Kaynak kodu &amp; sorunlar</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Çekirdek çıkarma kütüphanesi</string>

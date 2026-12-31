@@ -13,7 +13,7 @@ class ReleaseNotesTest {
 
         **Release date:** 2026-09-28
 
-        Enjoying Flow? Consider starring it on [GitHub](https://github.com/Flow-Xev/DeadHat) to keep it free.
+        Enjoying Flow? Consider supporting it on [Patreon](https://patreon.com/A_EDev) to keep it free.
 
         ## New features
 
@@ -34,8 +34,8 @@ class ReleaseNotesTest {
         assertThat(notes.intro).hasSize(1)
         assertThat(notes.intro.single().spans)
             .containsExactly(
-                Plain("Enjoying DeadHat? Consider starring it on "),
-                Link("GitHub", "https://github.com/Flow-Xev/DeadHat"),
+                Plain("Enjoying DeadHat? Consider supporting it on "),
+                Link("Patreon", "https://patreon.com/A_EDev"),
                 Plain(" to keep it free."),
             ).inOrder()
     }

@@ -2,7 +2,7 @@
 
 **Release date:** 2026-08-28
 
-Enjoying DeadHat? Star it on [GitHub](https://github.com/Flow-Xev/DeadHat) and report bugs or ideas in [Issues](https://github.com/Flow-Xev/DeadHat/issues).
+Enjoying DeadHat? [Star the repo](https://github.com/Flow-Xev/DeadHat) and share it.
 
 ## New features
 

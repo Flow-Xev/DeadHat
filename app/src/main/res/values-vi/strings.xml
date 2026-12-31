@@ -1187,12 +1187,6 @@
     <string name="location_badge_recommended">Đề xuất</string>
     <string name="location_badge_active">Đang dùng</string>
     <string name="select_threads_count_desc">Chọn số luồng (1-8):</string>
-    <string name="about_creator">Tác giả</string>
-    <string name="about_creator_name">A-EDev</string>
-    <string name="about_website">Trang web</string>
-    <string name="about_website_address">flow.aedev.me</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/DeadHat_Official</string>
     <string name="github_subtitle">Mã nguồn &amp; Vấn đề</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Thư viện trích xuất cốt lõi</string>

@@ -1186,8 +1186,6 @@
     <string name="location_badge_recommended">推荐</string>
     <string name="location_badge_active">活跃</string>
     <string name="select_threads_count_desc">选择线程数 (1-8)：</string>
-    <string name="about_creator">创作者</string>
-    <string name="about_website">网站</string>
     <string name="github_subtitle">源代码和问题</string>
     <string name="newpipe_extractor_title">NewPipe 提取器</string>
     <string name="newpipe_extractor_subtitle">核心提取库</string>
@@ -1912,7 +1910,6 @@
     <string name="player_settings_subtitle_language_none_desc">使用视频提供的第一个字幕轨道</string>
     <string name="player_settings_auto_enable_subtitles">自动打开字幕</string>
     <string name="player_settings_auto_enable_subtitles_subtitle">用你偏好的语言开启所有视频的字幕</string>
-    <string name="about_reddit">Reddit</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="equalizer">均衡器</string>
     <string name="action_save_preset">保存预设</string>

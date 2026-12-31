@@ -1,30 +1,30 @@
 player:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/player/**'
-          - 'app/src/main/java/io/github/aedev/flow/service/**'
+          - 'app/src/main/java/app/deadhat/player/**'
+          - 'app/src/main/java/app/deadhat/service/**'
 
 ui:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/ui/**'
+          - 'app/src/main/java/app/deadhat/ui/**'
           - 'app/src/main/res/values/themes.xml'
 
 algorithm:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/data/recommendation/**'
+          - 'app/src/main/java/app/deadhat/data/recommendation/**'
 
 sync:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/sync/**'
+          - 'app/src/main/java/app/deadhat/sync/**'
 
 extraction:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/io/github/aedev/flow/innertube/**'
-          - 'app/src/main/java/io/github/aedev/flow/network/**'
+          - 'app/src/main/java/app/deadhat/innertube/**'
+          - 'app/src/main/java/app/deadhat/network/**'
 
 localization:
   - changed-files:

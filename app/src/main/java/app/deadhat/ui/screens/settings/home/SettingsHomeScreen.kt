@@ -49,7 +49,7 @@ private val SearchFieldBottomPadding = 8.dp
 internal fun SettingsHomeScreen(
     selected: SettingsDestination?,
     onOpen: (SettingsTarget) -> Unit,
-    onOpenDonations: () -> Unit,
+    onOpenSupport: () -> Unit,
     onOpenUpdate: () -> Unit,
     onBack: () -> Unit,
     viewModel: SettingsHomeViewModel = hiltViewModel(),
@@ -84,7 +84,7 @@ internal fun SettingsHomeScreen(
         query = ""
         val page = DestinationIndex.destinationOf(entry)
         when {
-            entry.key == HomeIndex.support.key -> onOpenDonations()
+            entry.key == HomeIndex.support.key -> onOpenSupport()
             entry.key == HomeIndex.checkForUpdates.key -> viewModel.checkForUpdates()
             page != null -> onOpen(SettingsTarget(page))
             entry.destination == SettingsDestination.HOME -> highlight = entry.key
@@ -127,7 +127,7 @@ internal fun SettingsHomeScreen(
                 actions =
                     SettingsHomeActions(
                         onOpen = onOpen,
-                        onOpenDonations = onOpenDonations,
+                        onOpenSupport = onOpenSupport,
                         onDeepFlowChange = viewModel::setDeepFlowEnabled,
                         onDurationClick = { showDurationDialog = true },
                         onSaveHistoryChange = viewModel::setDeepFlowSaveToHistory,

@@ -852,7 +852,7 @@
     <string name="settings_item_about_deadhat">About DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">Version, License, Contributors</string>
     <string name="settings_item_support">Support DeadHat</string>
-    <string name="settings_item_support_subtitle">Star, share, report bugs and suggest features</string>
+    <string name="settings_item_support_subtitle">Star, report a bug, or share the app</string>
     <string name="settings_region_dialog_title">Select Region</string>
     <string name="settings_language_dialog_title">Select App Language</string>
     <string name="settings_language_system_default">System default</string>
@@ -1886,13 +1886,9 @@
         <item quantity="one">%1$d thread</item>
         <item quantity="other">%1$d threads</item>
     </plurals>
+    <!-- Donations Screen -->
+    <!-- One-time support prompt -->
     <!-- About Screen -->
-    <string name="about_creator">Creator</string>
-    <string name="about_creator_name">A-EDev</string>
-    <string name="about_website">Website</string>
-    <string name="about_website_address">flow.aedev.me</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/DeadHat_Official</string>
     <string name="github_subtitle">Source code &amp; Issues</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Core extraction library</string>
@@ -4643,4 +4639,18 @@
     <string name="gif_format_reset">Reset</string>
     <string name="gif_format_hint">JSON fields</string>
     <string name="gif_format_dialog_body">YouTube has not published how a GIF is attached to a comment. If GIFs post without the GIF, paste the extra fields from a real request here as a JSON object, for example {\"someField\": {\"url\": \"{url}\"}}. {url} becomes the GIF\'s address. Leave empty to use the built-in guess.</string>
+    <string name="support_popup_title">Enjoying DeadHat?</string>
+    <string name="support_popup_message">It’s free and open source. These three things help it most.</string>
+    <string name="support_star">Star on GitHub</string>
+    <string name="support_report">Report a bug</string>
+    <string name="support_share">Share DeadHat</string>
+    <string name="support_share_text">DeadHat, an ad-free YouTube client for Android: %1$s</string>
+    <string name="support_later">Maybe later</string>
+    <string name="support_never">Don’t show again</string>
+    <string name="about_tagline">Watch and listen. Your taste stays on your phone.</string>
+    <string name="about_source">Source code</string>
+    <string name="about_releases">Releases</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_credits">Built on Flow Android Client by A-EDev</string>
+    <string name="section_project">Project</string>
 </resources>

@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="Assets/logo.png" width="160" alt="DeadHat logo">
+<img src="Assets/logo.png" width="220" alt="DeadHat logo">
 
 # DeadHat
 
-**A private, ad-free YouTube & YouTube Music client for Android — with recommendations that live on your device.**
+### YouTube and YouTube Music, without ads or tracking.
+
+Recommendations that learn from you and never leave your phone.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-c4121e?style=for-the-badge)](License)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#-requirements)
@@ -12,21 +14,39 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/Flow-Xev/DeadHat/build.yml?branch=main&style=for-the-badge&label=build)](https://github.com/Flow-Xev/DeadHat/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/Flow-Xev/DeadHat?style=for-the-badge&color=c4121e)](https://github.com/Flow-Xev/DeadHat/releases)
 
+
+**[Download](https://github.com/Flow-Xev/DeadHat/releases/latest)** &nbsp;|&nbsp; **[Features](#features)** &nbsp;|&nbsp; **[Screenshots](#screenshots)** &nbsp;|&nbsp; **[Build](#build-from-source)** &nbsp;|&nbsp; **[Report a bug](https://github.com/Flow-Xev/DeadHat/issues/new/choose)**
+
 </div>
 
----
+## Why DeadHat?
 
-## 🎩 Why DeadHat?
+Most open-source YouTube clients play videos but can’t help you find new ones. DeadHat does both: its Neuro Engine learns what you like **on your device**, shows you what it knows, and lets you edit or wipe it.
 
-Most open-source YouTube clients give you playback but no way to discover new content. You either use the official app and get tracked, or you use an alternative and lose recommendations entirely.
+| No ads or analytics | No Google account needed | Yours to inspect |
+| :---: | :---: | :---: |
+| Nothing to sell, nothing to track | Sign-in is optional | Export or delete everything |
 
-DeadHat gives you both. Its recommendation engine learns what you like by analysing your watch behaviour **locally**. Nothing leaves your device: you can inspect everything it knows about you, adjust it, or wipe it at any time.
+## Screenshots
 
----
+<div align="center">
+<img src="Assets/Home.jpeg" width="19%" alt="Home">
+<img src="Assets/VideoPlayer.jpeg" width="19%" alt="VideoPlayer">
+<img src="Assets/Shorts.jpeg" width="19%" alt="Shorts">
+<img src="Assets/Music.jpeg" width="19%" alt="Music">
+<img src="Assets/MusicPlayer.jpeg" width="19%" alt="MusicPlayer">
+<img src="Assets/Library.jpeg" width="19%" alt="Library">
+<img src="Assets/Subscriptions.jpeg" width="19%" alt="Subscriptions">
+<img src="Assets/Channel.jpeg" width="19%" alt="Channel">
+<img src="Assets/Artist.jpeg" width="19%" alt="Artist">
+<img src="Assets/Personality.jpeg" width="19%" alt="Personality">
+</div>
 
-## ✨ Features
+## Features
 
-### Video
+<details>
+<summary><b>Video</b></summary>
+
 - High-quality playback via ExoPlayer (Media3) with resolution switching (1080p, 720p, 480p, 360p)
 - SponsorBlock — automatically skips sponsors, intros, outros, and filler
 - DeArrow — replaces clickbait thumbnails and titles with community-sourced alternatives
@@ -41,7 +61,11 @@ DeadHat gives you both. Its recommendation engine learns what you like by analys
 - Downloads with VP9, AV1, and standard format support
 - Resume playback from where you left off
 
-### Music
+</details>
+
+<details>
+<summary><b>Music</b></summary>
+
 - Dedicated music player with album art and audio visualizations
 - Queue management with add, remove, and reorder
 - Shuffle and repeat (single/all)
@@ -50,7 +74,11 @@ DeadHat gives you both. Its recommendation engine learns what you like by analys
 - Fetches tracks from YouTube Music
 - Playback speed control for music playback
 
-### Recommendations (DeadHat Neuro Engine)
+</details>
+
+<details>
+<summary><b>Recommendations (DeadHat Neuro Engine)</b></summary>
+
 - Runs 100% on-device — no server, no telemetry, no account needed
 - Learns from what you watch, skip, like, dislike, search for, and how long you watch
 - Distinguishes weekday and weekend patterns, morning and night preferences
@@ -61,39 +89,41 @@ DeadHat gives you both. Its recommendation engine learns what you like by analys
 - Full transparency dashboard — see what the algorithm knows and why it recommended something
 - Export/import your entire recommendation profile as a file
 
-### Library
+</details>
+
+<details>
+<summary><b>Library</b></summary>
+
 - Local watch history
 - Favorites and custom playlists
 - Shorts feed with bookmarking
 - Continue watching shelf
 - Subscription management with cached feeds
 
-### Privacy
+</details>
+
+<details>
+<summary><b>Privacy</b></summary>
+
 - No Google account required
 - No ads, analytics, or tracking
 - All data stored locally on your device
 - Import subscriptions and history from NewPipe
 - Export or delete everything at any time
 
-### Appearance
+</details>
+
+<details>
+<summary><b>Appearance</b></summary>
+
 - 11 themes: Light, Dark, OLED Black, Ocean Blue, Forest Green, Sunset Orange, Purple Nebula, Midnight Black, Rose Gold, Arctic Ice, Crimson Red
 - Built entirely with Jetpack Compose and Material 3
 
 ---
 
----
+</details>
 
-## 📸 Screenshots
-
-| <img src="Assets/Artist.jpeg" width="180" alt="Artist"> | <img src="Assets/Channel.jpeg" width="180" alt="Channel"> | <img src="Assets/Home.jpeg" width="180" alt="Home"> | <img src="Assets/Library.jpeg" width="180" alt="Library"> | <img src="Assets/Music.jpeg" width="180" alt="Music"> |
-| :---: | :---: | :---: | :---: | :---: |
-| **Artist** | **Channel** | **Home** | **Library** | **Music** |
-| <img src="Assets/MusicPlayer.jpeg" width="180" alt="MusicPlayer"> | <img src="Assets/Personality.jpeg" width="180" alt="Personality"> | <img src="Assets/Shorts.jpeg" width="180" alt="Shorts"> | <img src="Assets/Subscriptions.jpeg" width="180" alt="Subscriptions"> | <img src="Assets/VideoPlayer.jpeg" width="180" alt="VideoPlayer"> |
-| **MusicPlayer** | **Personality** | **Shorts** | **Subscriptions** | **VideoPlayer** |
-
----
-
-## 📥 Download
+## Download
 
 Grab the latest APK from **[GitHub Releases](https://github.com/Flow-Xev/DeadHat/releases)**.
 
@@ -114,9 +144,7 @@ Grab the latest APK from **[GitHub Releases](https://github.com/Flow-Xev/DeadHat
 
 Android 8.0 (API 26) or newer.
 
----
-
-## 🛠️ Build from source
+## Build from source
 
 ```bash
 git clone https://github.com/Flow-Xev/DeadHat.git
@@ -129,9 +157,7 @@ cd DeadHat
 - Always use flavour-prefixed tasks (`assembleGithubRelease`, `testFossDebugUnitTest`, …) — bare `assembleDebug` is not configured.
 - Release signing reads a keystore from environment variables in CI (see `.github/workflows/build.yml`); local release builds fall back to unsigned outputs.
 
----
-
-## 🧰 Tech stack
+## Tech stack
 
 | Area | Libraries |
 | :--- | :--- |
@@ -142,7 +168,7 @@ cd DeadHat
 | Networking | OkHttp, native InnerTube client, NewPipe Extractor fallback |
 | Widgets & startup | Glance app widgets, AndroidX SplashScreen, Baseline Profiles |
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 app/src/main/java/app/deadhat/
@@ -157,24 +183,22 @@ app/src/main/java/app/deadhat/
 
 Two product flavours share one codebase: **github** (updater + Discord Rich Presence) and **foss** (neither). The `benchmark` module generates the baseline and startup profiles shipped with release builds.
 
----
-
-## 🔒 Privacy
+## Privacy
 
 - No accounts required, no ads, no analytics, no tracking.
 - Watch history, subscriptions and the recommendation profile are stored **only on your device** (and on devices you pair with device-to-device sync).
 - Optional YouTube sign-in is used only to talk to YouTube on your behalf.
 - Full details: [privacy.md](privacy.md) · Security reports: [SECURITY.md](SECURITY.md)
 
----
-
-## 🤝 Contributing & translations
+## Contributing
 
 Contributions are welcome — please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. Bug reports and feature requests go to [GitHub Issues](https://github.com/Flow-Xev/DeadHat/issues). Development notes live in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
----
+## Support
 
-## 🙏 Credits
+DeadHat takes no money. [Star the repo](https://github.com/Flow-Xev/DeadHat), report bugs, or share it with a friend.
+
+## Credits
 
 DeadHat stands on the shoulders of giants and is distributed under the same licence as the code it builds on:
 
@@ -184,9 +208,7 @@ DeadHat stands on the shoulders of giants and is distributed under the same lice
 - **[SponsorBlock](https://sponsor.ajay.app/)** and **[DeArrow](https://dearrow.ajay.app/)** — community segment and title/thumbnail data.
 - **[AndroidX Media3](https://developer.android.com/media/media3)**, **[Jetpack Compose](https://developer.android.com/jetpack/compose)** and **[Material Design 3](https://m3.material.io/)**.
 
----
-
-## 📄 License
+## License
 
 DeadHat is Free Software: you can use, study, share and improve it at will. It is distributed under the **[GNU General Public License v3.0](License)**.
 

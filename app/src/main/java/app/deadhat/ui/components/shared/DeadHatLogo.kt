@@ -15,7 +15,7 @@ import app.deadhat.R
 @Composable
 fun DeadHatLogo(modifier: Modifier = Modifier) {
     Image(
-        painter = painterResource(R.drawable.ic_deadhat_mark),
+        painter = painterResource(R.drawable.deadhat_splash_logo),
         contentDescription = null,
         modifier = modifier.aspectRatio(1f),
     )

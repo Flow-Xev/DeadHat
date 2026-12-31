@@ -5,6 +5,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
+import androidx.navigation.compose.dialog
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -349,7 +350,7 @@ fun NavGraphBuilder.flowAppGraph(
         SettingsHost(
             start = SettingsTarget.decode(backStackEntry.arguments?.getString("target")),
             onExit = { navController.popBackStack() },
-            onOpenDonations = { },
+            onOpenSupport = { navController.navigate("support") },
             onOpenRecap = { navController.navigate(RecapRoutes.stats()) },
             onOpenUpdate = { navController.navigate(UPDATE_ROUTE) },
         )
@@ -397,6 +398,10 @@ fun NavGraphBuilder.flowAppGraph(
                 onClose = { navController.popBackStack() },
             )
         }
+    }
+
+    dialog("support") {
+        app.deadhat.ui.components.support.SupportDialog(onDismiss = { navController.popBackStack() })
     }
 
     composable(

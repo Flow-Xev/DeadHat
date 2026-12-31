@@ -8,7 +8,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,11 +36,11 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
+import app.deadhat.ui.components.shared.DeadHatLogo
 import app.deadhat.ui.tv.navigation.TvDestination
 import app.deadhat.ui.tv.theme.LocalTvDimens
 
@@ -105,22 +104,7 @@ fun TvNavRail(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                // Two-layer brand badge (tight crop) tinted from the active
-                // color scheme, so the logo follows all 28 theme modes.
-                Box {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_deadhat_badge_shape),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(width = 48.dp, height = 36.dp),
-                    )
-                    Icon(
-                        painter = painterResource(R.drawable.ic_deadhat_badge_glyph),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(width = 48.dp, height = 36.dp),
-                    )
-                }
+                DeadHatLogo(Modifier.width(48.dp))
                 AnimatedVisibility(
                     visible = expanded,
                     enter = fadeIn() + expandHorizontally(),

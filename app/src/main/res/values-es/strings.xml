@@ -920,11 +920,9 @@
     <string name="location_badge_active">Activo</string>
     <string name="location_manual_confirm">Ahorrar</string>
     <string name="select_threads_count_desc">Seleccionar número de hilos (1-8):</string>
-    <string name="about_creator">Creador</string>
     <string name="github_subtitle">Código fuente y problemas</string>
     <string name="newpipe_extractor_title">Extractor de NewPipe</string>
     <string name="newpipe_extractor_subtitle">Biblioteca de extracción central</string>
-    <string name="about_website">Sitio web</string>
     <string name="whats_new_in_deadhat">Novedades en DeadHat</string>
     <string name="about_device_info">Información del dispositivo</string>
     <string name="about_license">Licencia</string>
@@ -2046,10 +2044,6 @@
     <string name="download_url_expired">URL caducada (403). Es necesario volver a obtenerla.</string>
     <string name="download_sabr_failed">Error en la descarga SABR</string>
     <string name="download_sabr_failed_try_again">Error en la descarga SABR. Inténtalo de nuevo.</string>
-    <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow.aedev.me</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/DeadHat_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_presence_title">Discord Rich Presence</string>
     <string name="discord_presence_enable">Compartir actividad de reproducción</string>
