@@ -9,8 +9,8 @@ import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.data.local.dao.WatchHistoryDao
 import app.deadhat.data.recommendation.ChannelMemoryRepository
 import app.deadhat.data.recommendation.ContentVector
-import app.deadhat.data.recommendation.FlowNeuroEngine
-import app.deadhat.data.recommendation.FlowPersona
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
+import app.deadhat.data.recommendation.DeadHatPersona
 import app.deadhat.data.recommendation.TimeBucket
 import app.deadhat.data.recommendation.UserBrain
 import app.deadhat.data.recommendation.music.MusicBrainEngine
@@ -83,7 +83,7 @@ data class HiddenContent(
 @Immutable
 data class TasteState(
     val loading: Boolean = true,
-    val persona: FlowPersona? = null,
+    val persona: DeadHatPersona? = null,
     val maturity: Float = 0f,
     val profile: TasteTraits? = null,
     val now: TasteTraits? = null,
@@ -140,16 +140,16 @@ class TasteViewModel
             topic: String,
             preferred: Boolean,
         ) = act {
-            if (preferred) FlowNeuroEngine.addPreferredTopic(context, topic) else FlowNeuroEngine.removePreferredTopic(context, topic)
+            if (preferred) DeadHatNeuroEngine.addPreferredTopic(context, topic) else DeadHatNeuroEngine.removePreferredTopic(context, topic)
         }
 
-        fun blockTopic(topic: String) = act { FlowNeuroEngine.addBlockedTopic(context, topic) }
+        fun blockTopic(topic: String) = act { DeadHatNeuroEngine.addBlockedTopic(context, topic) }
 
-        fun unblockTopic(topic: String) = act { FlowNeuroEngine.removeBlockedTopic(context, topic) }
+        fun unblockTopic(topic: String) = act { DeadHatNeuroEngine.removeBlockedTopic(context, topic) }
 
-        fun blockChannel(channelId: String) = act { FlowNeuroEngine.blockChannel(context, channelId) }
+        fun blockChannel(channelId: String) = act { DeadHatNeuroEngine.blockChannel(context, channelId) }
 
-        fun unblockChannel(channelId: String) = act { FlowNeuroEngine.unblockChannel(context, channelId) }
+        fun unblockChannel(channelId: String) = act { DeadHatNeuroEngine.unblockChannel(context, channelId) }
 
         fun unblockArtist(artistKey: String) = act { musicBrain.unblockArtist(artistKey) }
 
@@ -157,7 +157,7 @@ class TasteViewModel
 
         fun clearChannelMemory() = act { channelMemory.clear() }
 
-        fun resetVideoProfile() = act { FlowNeuroEngine.resetBrain(context) }
+        fun resetVideoProfile() = act { DeadHatNeuroEngine.resetBrain(context) }
 
         fun resetMusicProfile() = act { musicBrain.resetBrain() }
 
@@ -179,8 +179,8 @@ class TasteViewModel
         }
 
         private suspend fun load(): TasteState {
-            FlowNeuroEngine.initialize(context)
-            val brain = FlowNeuroEngine.getSavedBrainSnapshot()
+            DeadHatNeuroEngine.initialize(context)
+            val brain = DeadHatNeuroEngine.getSavedBrainSnapshot()
             val names = channelNames()
             val profile = runCatching { musicBrain.tasteProfile() }.getOrNull()
             val strongest =
@@ -189,7 +189,7 @@ class TasteViewModel
                     ?.takeIf { it > 0.0 } ?: 1.0
             return TasteState(
                 loading = false,
-                persona = FlowNeuroEngine.getPersona(brain),
+                persona = DeadHatNeuroEngine.getPersona(brain),
                 maturity = (brain.totalInteractions / MATURE_INTERACTIONS).coerceIn(0f, 1f),
                 profile = brain.globalVector.traits(),
                 now = (brain.timeVectors[TimeBucket.current()] ?: ContentVector()).traits(),

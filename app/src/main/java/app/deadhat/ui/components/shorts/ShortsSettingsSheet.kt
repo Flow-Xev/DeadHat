@@ -39,12 +39,12 @@ import app.deadhat.data.model.ShortVideo
 import app.deadhat.data.shorts.ShortVideoQuality
 import app.deadhat.player.shorts.ShortsPlayerPool
 import app.deadhat.player.stream.VideoCodecUtils
-import app.deadhat.ui.components.shared.FlowBottomSheet
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowRowGroup
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSheetHeader
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatBottomSheet
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatRowGroup
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.components.shared.MediaAudioTrackRow
 import app.deadhat.ui.components.shared.MediaPlaybackSpeedPicker
 import app.deadhat.ui.components.shared.audioTrackBitrateLabel
@@ -52,7 +52,7 @@ import app.deadhat.ui.components.shared.audioTrackFallbackLabel
 import app.deadhat.ui.components.shared.defaultSheetExpandedHeight
 import app.deadhat.ui.components.shared.flowRowGroupShape
 import app.deadhat.ui.components.shared.playbackSpeedLabel
-import app.deadhat.ui.components.shared.rememberFlowBottomSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatBottomSheetState
 import app.deadhat.ui.components.videoplayer.settings.PlayerSettingsQualityPage
 import app.deadhat.ui.screens.shorts.ShortsViewModel
 import kotlinx.coroutines.launch
@@ -86,7 +86,7 @@ internal fun ShortsSettingsSheet(
     onSheetProgressChange: (Float) -> Unit = {},
     bottomContentPadding: Dp = 0.dp,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberDeadHatBottomSheetState()
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
     val pageIndex = state.targetIndex
@@ -158,7 +158,7 @@ internal fun ShortsSettingsSheet(
         withStreams { state.availableAudioTracks = viewModel.availableAudioTracks(short.id) }
     }
 
-    FlowBottomSheet(
+    DeadHatBottomSheet(
         onDismiss = onDismiss,
         state = sheetState,
         expandedHeight = expandedHeight ?: defaultSheetExpandedHeight(),
@@ -168,7 +168,7 @@ internal fun ShortsSettingsSheet(
         onBack = backPage?.let { page -> { state.page = page } },
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            DeadHatSheetHeader(
                 title = title,
                 onClose = { sheetState.dismiss() },
                 modifier = dragModifier,
@@ -271,34 +271,34 @@ private fun ShortsSettingsMainPage(
     onAudio: () -> Unit,
     onAmbientModeToggle: (Boolean) -> Unit,
 ) {
-    FlowSectionHeader(stringResource(R.string.shorts_settings_this_short))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.shorts_settings_this_short))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Rounded.ThumbUp,
             title = stringResource(R.string.action_want_more),
             shape = flowRowGroupShape(0, THIS_SHORT_ROWS),
             onClick = onWantMore,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Rounded.NotInterested,
             title = stringResource(R.string.action_not_interested),
             shape = flowRowGroupShape(1, THIS_SHORT_ROWS),
             onClick = onNotInterested,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Rounded.Block,
             title = stringResource(R.string.dont_show_channel),
             supportingText = stringResource(R.string.dont_show_channel_desc),
             shape = flowRowGroupShape(2, THIS_SHORT_ROWS),
             onClick = onBlockChannel,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Download,
             title = stringResource(R.string.download_video),
             shape = flowRowGroupShape(3, THIS_SHORT_ROWS),
             onClick = onDownload,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Outlined.Share,
             title = stringResource(R.string.action_share),
             shape = flowRowGroupShape(4, THIS_SHORT_ROWS),
@@ -306,9 +306,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.video))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.video))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.HighQuality,
             title = stringResource(R.string.shorts_quality),
             shape = flowRowGroupShape(0, 1),
@@ -316,9 +316,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.playback_header))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.playback_header))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Speed,
             title = stringResource(R.string.shorts_playback_speed),
             trailingText = playbackSpeedLabel(settings.playbackSpeed),
@@ -327,9 +327,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_settings_title))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.audio_settings_title))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.AudioFile,
             title = stringResource(R.string.shorts_audio_track),
             shape = flowRowGroupShape(0, 1),
@@ -337,9 +337,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_display))
-    FlowRowGroup {
-        FlowSwitchRow(
+    DeadHatSectionHeader(stringResource(R.string.player_settings_display))
+    DeadHatRowGroup {
+        DeadHatSwitchRow(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             checked = settings.ambientModeEnabled,
@@ -397,7 +397,7 @@ private fun ShortsAudioPage(
         )
         return
     }
-    FlowRowGroup {
+    DeadHatRowGroup {
         tracks.forEachIndexed { index, track ->
             MediaAudioTrackRow(
                 label = track.label.ifBlank { audioTrackFallbackLabel(index) },

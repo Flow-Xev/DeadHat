@@ -44,15 +44,15 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.data.local.entity.NotificationEntity
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSegmentedGap
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
 import app.deadhat.ui.components.shared.flowSegmentShape
 import kotlinx.coroutines.launch
 import java.time.ZoneId
@@ -93,10 +93,10 @@ fun NotificationScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalDeadHatBottomInsets.current))
         },
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = stringResource(R.string.notifications),
                 onBack = onBackClick,
                 actions = {
@@ -118,7 +118,7 @@ fun NotificationScreen(
         }
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
-                modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
+                modifier = Modifier.widthIn(max = DeadHatMaxContentWidth).fillMaxWidth(),
                 contentPadding =
                     PaddingValues(
                         start = GroupPadding,
@@ -128,7 +128,7 @@ fun NotificationScreen(
             ) {
                 sections.forEach { section ->
                     item(key = section.bucket, contentType = "header") {
-                        FlowSectionHeader(stringResource(section.bucket.titleRes))
+                        DeadHatSectionHeader(stringResource(section.bucket.titleRes))
                     }
                     itemsIndexed(section.items, key = { _, item -> item.id }, contentType = { _, _ -> "row" }) { index, item ->
                         NotificationRow(
@@ -138,7 +138,7 @@ fun NotificationScreen(
                             shape = flowSegmentShape(index, section.items.size),
                             onClick = { onNotificationClick(item.videoId) },
                             onDismiss = { remove(item) },
-                            modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap),
+                            modifier = Modifier.animateItem().padding(bottom = DeadHatSegmentedGap),
                         )
                     }
                 }
@@ -164,7 +164,7 @@ private fun EmptyInbox(
     onOpenSettings: () -> Unit,
     modifier: Modifier,
 ) {
-    FlowEmptyState(
+    DeadHatEmptyState(
         title = stringResource(R.string.peace_and_quiet),
         subtitle = stringResource(R.string.notifications_empty_body),
         icon = Icons.Outlined.NotificationsNone,
@@ -184,7 +184,7 @@ private fun ClearAllDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.DeleteSweep, contentDescription = null) },
         title = { Text(stringResource(R.string.notifications_clear_title)) },

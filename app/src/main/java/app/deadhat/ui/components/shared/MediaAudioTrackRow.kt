@@ -23,7 +23,7 @@ fun MediaAudioTrackRow(
     supportingText: String? = null,
     shape: Shape = RectangleShape,
 ) {
-    FlowSelectionRow(
+    DeadHatSelectionRow(
         title = label,
         selected = selected,
         onClick = onClick,

@@ -23,7 +23,7 @@ import app.deadhat.data.model.Video
 import app.deadhat.innertube.pages.channel.ChannelProduct
 import app.deadhat.player.EnhancedPlayerManager
 import app.deadhat.ui.components.channel.ChannelStoreSheet
-import app.deadhat.ui.components.shared.FlowNoteEditorDialog
+import app.deadhat.ui.components.shared.DeadHatNoteEditorDialog
 import app.deadhat.ui.components.shared.SaveVideoSheet
 import app.deadhat.ui.components.shared.rememberVideoShareAction
 import app.deadhat.ui.components.shared.shareMediaFiles
@@ -252,7 +252,7 @@ internal fun VideoInfoContent(
 
         if (showNoteEditor && videoNotesEnabled) {
             val insertPositionMs = remember { EnhancedPlayerManager.getInstance().getCurrentPosition().takeUnless { video.isLive } }
-            FlowNoteEditorDialog(
+            DeadHatNoteEditorDialog(
                 initialText = videoNote.orEmpty(),
                 title = stringResource(R.string.note_video_title),
                 onSave = { text -> viewModel.saveVideoNote(video.id, text) },

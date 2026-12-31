@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.player.dlna.DlnaDevice
 import app.deadhat.player.lounge.LoungeTv
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 
 /** DLNA / UPnP device-picker dialog shown when the cast button is pressed. */
 @Composable
@@ -55,7 +55,7 @@ internal fun DlnaDevicePickerDialog(
 ) {
     var code by remember { mutableStateOf("") }
     val anyCasting = isCasting || loungeConnected != null
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {

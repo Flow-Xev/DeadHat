@@ -15,9 +15,9 @@ import app.deadhat.R
 import app.deadhat.data.recommendation.music.FavouriteArtist
 import app.deadhat.ui.components.settings.SettingsListScope
 import app.deadhat.ui.components.settings.SettingsPage
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowSearchField
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatSearchField
 import app.deadhat.ui.components.shared.MediaArtistToggleRow
 
 private val LoadingHeight = 160.dp
@@ -36,7 +36,7 @@ internal fun FavouriteArtistsScreen(
 
     SettingsPage(title = stringResource(R.string.favourite_artists_title), onBack = onBack, highlight = highlight) {
         item("artists.search") {
-            FlowSearchField(
+            DeadHatSearchField(
                 query = query,
                 onQueryChange = picker::onQueryChange,
                 placeholder = stringResource(R.string.favourite_artists_search),
@@ -50,12 +50,12 @@ internal fun FavouriteArtistsScreen(
         val candidates = state.candidates
         when {
             candidates == null -> {
-                item("artists.loading") { FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
+                item("artists.loading") { DeadHatLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
             }
 
             candidates.isEmpty() && state.searching -> {
                 item("artists.none") {
-                    FlowEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Outlined.PersonSearch)
+                    DeadHatEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Outlined.PersonSearch)
                 }
             }
 

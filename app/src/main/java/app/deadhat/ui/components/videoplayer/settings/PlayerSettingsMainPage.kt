@@ -27,10 +27,10 @@ import app.deadhat.R
 import app.deadhat.player.AbRepeat
 import app.deadhat.player.EnhancedPlayerState
 import app.deadhat.ui.components.equalizer.equalizerSummary
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowRowGroup
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatRowGroup
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.components.shared.flowRowGroupShape
 import app.deadhat.ui.components.shared.playbackSpeedLabel
 import app.deadhat.utils.formatDurationMillis
@@ -68,9 +68,9 @@ internal fun PlayerSettingsMainPage(
 ) {
     val abRepeat by AbRepeat.state.collectAsState()
     val playbackRows = if (sponsorBlockSegmentCount > 0) PLAYBACK_ROWS + 1 else PLAYBACK_ROWS
-    FlowSectionHeader(stringResource(R.string.video))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.video))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.HighQuality,
             title = stringResource(R.string.quality),
             trailingText =
@@ -84,23 +84,23 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.playback_header))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.playback_header))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Speed,
             title = stringResource(R.string.playback_speed),
             trailingText = playbackSpeedLabel(playerState.playbackSpeed),
             shape = flowRowGroupShape(0, playbackRows),
             onClick = { onNavigateToPage(PlayerSettingsPage.Speed) },
         )
-        FlowSwitchRow(
+        DeadHatSwitchRow(
             leadingIcon = Icons.Rounded.Repeat,
             title = stringResource(R.string.loop_video),
             checked = playerState.isLooping,
             shape = flowRowGroupShape(1, playbackRows),
             onCheckedChange = onLoopToggle,
         )
-        FlowSwitchRow(
+        DeadHatSwitchRow(
             leadingIcon = Icons.Filled.SkipNext,
             title = stringResource(R.string.autoplay_next),
             checked = autoplayEnabled,
@@ -108,7 +108,7 @@ internal fun PlayerSettingsMainPage(
             shape = flowRowGroupShape(2, playbackRows),
             onCheckedChange = onAutoplayToggle,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Rounded.RepeatOne,
             title =
                 stringResource(
@@ -137,7 +137,7 @@ internal fun PlayerSettingsMainPage(
             onClick = onAbRepeatClick,
         )
         if (sponsorBlockSegmentCount > 0) {
-            FlowSwitchRow(
+            DeadHatSwitchRow(
                 leadingIcon = ImageVector.vectorResource(R.drawable.ic_block),
                 title = stringResource(R.string.player_settings_sponsorblock_video),
                 supportingText =
@@ -150,9 +150,9 @@ internal fun PlayerSettingsMainPage(
     }
 
     if (notePositionMs != null) {
-        FlowSectionHeader(stringResource(R.string.note_title))
-        FlowRowGroup {
-            FlowNavRow(
+        DeadHatSectionHeader(stringResource(R.string.note_title))
+        DeadHatRowGroup {
+            DeadHatNavRow(
                 leadingIcon = Icons.Outlined.MoreTime,
                 title = stringResource(R.string.note_at_time, formatDurationMillis(notePositionMs)),
                 shape = flowRowGroupShape(0, 1),
@@ -161,9 +161,9 @@ internal fun PlayerSettingsMainPage(
         }
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_settings_title))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.audio_settings_title))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.AudioFile,
             title = stringResource(R.string.audio_track),
             trailingText =
@@ -176,9 +176,9 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.captions))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.captions))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Subtitles,
             title = stringResource(R.string.filter_subtitles),
             trailingText =
@@ -186,7 +186,7 @@ internal fun PlayerSettingsMainPage(
             shape = flowRowGroupShape(0, CAPTION_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Subtitles) },
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Tune,
             title = stringResource(R.string.subtitle_style),
             shape = flowRowGroupShape(1, CAPTION_ROWS),
@@ -194,21 +194,21 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_overlay_controls))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.player_settings_overlay_controls))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Cast,
             title = stringResource(R.string.cast_to_tv),
             shape = flowRowGroupShape(0, OVERLAY_ROWS),
             onClick = onCastClick,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.PictureInPicture,
             title = stringResource(R.string.pip_mode),
             shape = flowRowGroupShape(1, OVERLAY_ROWS),
             onClick = onPipClick,
         )
-        FlowNavRow(
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Bedtime,
             title = stringResource(R.string.sleep_timer),
             shape = flowRowGroupShape(2, OVERLAY_ROWS),
@@ -216,23 +216,23 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_effects))
-    FlowRowGroup {
-        FlowNavRow(
+    DeadHatSectionHeader(stringResource(R.string.audio_effects))
+    DeadHatRowGroup {
+        DeadHatNavRow(
             leadingIcon = Icons.Filled.Equalizer,
             title = stringResource(R.string.equalizer),
             trailingText = equalizerSummary(),
             shape = flowRowGroupShape(0, EFFECT_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Equalizer) },
         )
-        FlowSwitchRow(
+        DeadHatSwitchRow(
             leadingIcon = Icons.Rounded.GraphicEq,
             title = stringResource(R.string.player_settings_skip_silence),
             checked = playerState.isSkipSilenceEnabled,
             shape = flowRowGroupShape(1, EFFECT_ROWS),
             onCheckedChange = onSkipSilenceToggle,
         )
-        FlowSwitchRow(
+        DeadHatSwitchRow(
             leadingIcon = Icons.AutoMirrored.Rounded.VolumeUp,
             title = stringResource(R.string.player_settings_stable_voice),
             checked = playerState.isStableVolumeEnabled,
@@ -241,9 +241,9 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_display))
-    FlowRowGroup {
-        FlowSwitchRow(
+    DeadHatSectionHeader(stringResource(R.string.player_settings_display))
+    DeadHatRowGroup {
+        DeadHatSwitchRow(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             checked = ambientModeEnabled,

@@ -30,9 +30,9 @@ import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
 import app.deadhat.ui.components.settings.toggleGroup
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.AppearanceIndex
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 import app.deadhat.ui.theme.AppFont
@@ -41,7 +41,7 @@ import app.deadhat.ui.theme.ThemeCatalog
 import app.deadhat.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
-/** Everything about how Flow looks: theme, icon, layout, and the sub-pages for finer control. */
+/** Everything about how DeadHat looks: theme, icon, layout, and the sub-pages for finer control. */
 @Composable
 internal fun AppearanceScreen(
     onBack: (() -> Unit)?,
@@ -87,8 +87,8 @@ internal fun AppearanceScreen(
     val interfaceSummary = stringResource(interfaceModeLabel(interfaceMode))
     val viewModeOptions =
         listOf(
-            FlowToggleOption(HomeViewMode.GRID, stringResource(R.string.content_settings_layout_grid), Icons.Outlined.GridView),
-            FlowToggleOption(
+            DeadHatToggleOption(HomeViewMode.GRID, stringResource(R.string.content_settings_layout_grid), Icons.Outlined.GridView),
+            DeadHatToggleOption(
                 HomeViewMode.LIST,
                 stringResource(R.string.content_settings_layout_list),
                 Icons.AutoMirrored.Outlined.ViewList,
@@ -96,21 +96,21 @@ internal fun AppearanceScreen(
         )
     val columnOptions =
         HomeFeedColumns.entries.map { columns ->
-            FlowToggleOption(
+            DeadHatToggleOption(
                 columns,
                 columns.fixedCount?.toString() ?: stringResource(R.string.content_settings_home_columns_auto),
             )
         }
     val previewOptions =
         listOf(
-            FlowToggleOption(InlinePreviewMode.OFF, stringResource(R.string.settings_video_previews_off)),
-            FlowToggleOption(InlinePreviewMode.WIFI_ONLY, stringResource(R.string.settings_video_previews_wifi)),
-            FlowToggleOption(InlinePreviewMode.ALWAYS, stringResource(R.string.settings_video_previews_always)),
+            DeadHatToggleOption(InlinePreviewMode.OFF, stringResource(R.string.settings_video_previews_off)),
+            DeadHatToggleOption(InlinePreviewMode.WIFI_ONLY, stringResource(R.string.settings_video_previews_wifi)),
+            DeadHatToggleOption(InlinePreviewMode.ALWAYS, stringResource(R.string.settings_video_previews_always)),
         )
     val artworkOptions =
         listOf(
-            FlowToggleOption(GridItemSize.BIG, stringResource(R.string.content_settings_grid_big_title)),
-            FlowToggleOption(GridItemSize.SMALL, stringResource(R.string.content_settings_grid_small_title)),
+            DeadHatToggleOption(GridItemSize.BIG, stringResource(R.string.content_settings_grid_big_title)),
+            DeadHatToggleOption(GridItemSize.SMALL, stringResource(R.string.content_settings_grid_small_title)),
         )
 
     SettingsPage(
@@ -193,11 +193,11 @@ internal fun AppearanceScreen(
     }
 
     if (showInterfaceDialog) {
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.interface_mode_title),
             options =
                 AppUiMode.entries.map { mode ->
-                    FlowChoice(mode, stringResource(interfaceModeLabel(mode)), stringResource(interfaceModeSummary(mode)))
+                    DeadHatChoice(mode, stringResource(interfaceModeLabel(mode)), stringResource(interfaceModeSummary(mode)))
                 },
             selected = interfaceMode,
             onSelect = viewModel::setInterfaceMode,

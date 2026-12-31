@@ -45,12 +45,12 @@ import app.deadhat.data.shorts.queue.ShortsQueueSource
 import app.deadhat.player.GlobalPlayerState
 import app.deadhat.player.quality.AutoQualityLadder
 import app.deadhat.player.shorts.ShortsPlayerPool
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.shared.CommentSortFilter
-import app.deadhat.ui.components.shared.FlowCommentsBottomSheet
-import app.deadhat.ui.components.shared.FlowDescriptionBottomSheet
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatCommentsBottomSheet
+import app.deadhat.ui.components.shared.DeadHatDescriptionBottomSheet
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.applyVideoCommentFilters
 import app.deadhat.ui.components.shared.rememberVideoShareAction
 import app.deadhat.ui.components.shared.videoCommentSortFor
@@ -171,11 +171,11 @@ fun ShortsScreen(
 
         when {
             uiState.isLoading && uiState.shorts.isEmpty() -> {
-                FlowLoadingIndicator()
+                DeadHatLoadingIndicator()
             }
 
             uiState.error != null && uiState.shorts.isEmpty() -> {
-                FlowErrorState(
+                DeadHatErrorState(
                     error = uiState.error ?: stringResource(R.string.error_short_load),
                     onRetry = { viewModel.retry(source) },
                     modifier = Modifier.align(Alignment.Center),
@@ -287,8 +287,8 @@ fun ShortsScreen(
             // the text field to a thin line. imePadding consumes the inset, so the input bar's own
             // imePadding adds nothing on top of this.
             val keyboardOpen = WindowInsets.ime.getBottom(density) > 0
-            val barClearance = if (keyboardOpen) 0.dp else LocalFlowBottomInsets.current.barBottom
-            FlowCommentsBottomSheet(
+            val barClearance = if (keyboardOpen) 0.dp else LocalDeadHatBottomInsets.current.barBottom
+            DeadHatCommentsBottomSheet(
                 modifier = Modifier.imePadding().padding(bottom = barClearance),
                 comments = visibleComments,
                 isLoading = isLoadingComments,
@@ -327,7 +327,7 @@ fun ShortsScreen(
         if (showDescriptionSheet && uiState.shorts.isNotEmpty()) {
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }
             val safeIndex = uiState.currentIndex.coerceIn(0, uiState.shorts.size - 1)
-            FlowDescriptionBottomSheet(
+            DeadHatDescriptionBottomSheet(
                 video = uiState.shorts[safeIndex].toVideo(),
                 expandedHeight = sheetExpandedHeight,
                 onSheetProgressChange = { progress -> sheetInsets.follow(sheetExpandedHeightPx * progress) },

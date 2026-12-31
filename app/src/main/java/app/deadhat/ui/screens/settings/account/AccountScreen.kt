@@ -61,7 +61,7 @@ import app.deadhat.R
 import app.deadhat.account.AccountManager
 import app.deadhat.account.AccountProfile
 import app.deadhat.ui.components.settings.SettingsPage
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 import app.deadhat.ui.screens.account.AccountSignInScreen
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -257,7 +257,7 @@ internal fun AccountScreen(
     }
 
     confirmRemove?.let { target ->
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { confirmRemove = null },
             icon = { Icon(Icons.Outlined.PersonRemove, contentDescription = null) },
             title = { Text(stringResource(R.string.account_remove_title, target.displayName)) },
@@ -275,7 +275,7 @@ internal fun AccountScreen(
     }
 
     if (confirmSignOutAll) {
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { confirmSignOutAll = false },
             icon = { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null) },
             title = { Text(stringResource(R.string.account_sign_out_all_title)) },

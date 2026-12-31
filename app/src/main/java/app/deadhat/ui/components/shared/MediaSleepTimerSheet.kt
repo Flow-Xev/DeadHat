@@ -40,10 +40,10 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.player.SleepTimerManager
-import app.deadhat.ui.components.shared.FlowBottomSheet
-import app.deadhat.ui.components.shared.FlowSheetHeader
+import app.deadhat.ui.components.shared.DeadHatBottomSheet
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
 import app.deadhat.ui.components.shared.defaultSheetExpandedHeight
-import app.deadhat.ui.components.shared.rememberFlowBottomSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatBottomSheetState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -170,7 +170,7 @@ fun MediaSleepTimerSheet(
     }
 
     if (asBottomSheet) {
-        FlowSleepTimerBottomSheet(
+        DeadHatSleepTimerBottomSheet(
             onDismiss = onDismiss,
             expandedHeight = expandedHeight,
             collapsedHeight = collapsedHeight,
@@ -203,7 +203,7 @@ fun MediaSleepTimerSheet(
 }
 
 @Composable
-private fun FlowSleepTimerBottomSheet(
+private fun DeadHatSleepTimerBottomSheet(
     onDismiss: () -> Unit,
     expandedHeight: Dp?,
     collapsedHeight: Dp,
@@ -212,8 +212,8 @@ private fun FlowSleepTimerBottomSheet(
     modifier: Modifier,
     content: @Composable (Modifier) -> Unit,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
-    FlowBottomSheet(
+    val sheetState = rememberDeadHatBottomSheetState()
+    DeadHatBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,
         state = sheetState,
@@ -225,7 +225,7 @@ private fun FlowSleepTimerBottomSheet(
         containerColor = MaterialTheme.colorScheme.surface,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            DeadHatSheetHeader(
                 inSidePane = !enableVerticalDismiss,
                 title = stringResource(R.string.sleep_timer),
                 onClose = { sheetState.dismiss() },

@@ -45,7 +45,7 @@ import app.deadhat.data.model.toVideo
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.shared.FastScrollbar
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 import app.deadhat.ui.components.shared.MediaRowAction
 import app.deadhat.ui.components.shared.MediaShortCard
 import app.deadhat.ui.components.shared.MediaThumbnailDefaults
@@ -90,7 +90,7 @@ internal fun HistoryFilterRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(items = visibleFilters, key = { it.name }) { filter ->
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = filter.label(),
                 selected = selectedFilter == filter,
                 onClick = { onFilterSelected(filter) },
@@ -99,7 +99,7 @@ internal fun HistoryFilterRow(
 
         item(key = "sort") {
             Box {
-                FlowFilterChip(
+                DeadHatFilterChip(
                     label = selectedSort.label(),
                     selected = selectedSort != HistorySort.Newest,
                     onClick = { sortExpanded = true },
@@ -123,7 +123,7 @@ internal fun HistoryFilterRow(
 
         item(key = "year") {
             Box {
-                FlowFilterChip(
+                DeadHatFilterChip(
                     label = selectedYear?.toString() ?: stringResource(R.string.history_filter_all_years),
                     selected = selectedYear != null,
                     onClick = { yearExpanded = true },

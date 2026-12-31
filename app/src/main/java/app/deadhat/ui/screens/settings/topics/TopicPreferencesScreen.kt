@@ -22,10 +22,10 @@ import app.deadhat.data.recommendation.NeuroTopicCatalog
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.SettingsTabs
 import app.deadhat.ui.components.settings.notice
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowPillChip
-import app.deadhat.ui.components.shared.FlowPillSection
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatPillChip
+import app.deadhat.ui.components.shared.DeadHatPillSection
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.components.topicCategoryIcon
 import app.deadhat.ui.components.topicCategoryNameRes
 import app.deadhat.ui.screens.settings.index.TopicsIndex
@@ -55,15 +55,15 @@ internal fun TopicPreferencesScreen(
         onBack = onBack,
         highlight = highlight,
         header = {
-            FlowConnectedToggleGroup(
+            DeadHatConnectedToggleGroup(
                 options =
                     listOf(
-                        FlowToggleOption(
+                        DeadHatToggleOption(
                             SettingsTabs.TOPICS_INTERESTS,
                             stringResource(R.string.settings_topics_tab_interests),
                             Icons.Outlined.Favorite,
                         ),
-                        FlowToggleOption(
+                        DeadHatToggleOption(
                             SettingsTabs.TOPICS_BLOCKED,
                             stringResource(R.string.settings_topics_tab_blocked),
                             Icons.Outlined.Block,
@@ -110,14 +110,14 @@ internal fun TopicPreferencesScreen(
             notice("topics.interests.notice", text = { stringResource(R.string.your_interests_desc) }, icon = Icons.Outlined.TipsAndUpdates)
             NeuroTopicCatalog.TOPIC_CATEGORIES.forEach { category ->
                 item("topics.category.${category.name}") {
-                    FlowPillSection(
+                    DeadHatPillSection(
                         title = stringResource(topicCategoryNameRes(category.name)),
                         icon = topicCategoryIcon(category.icon),
                         selectedCount = category.topics.count(interests::contains),
                         modifier = Modifier.padding(vertical = SectionVerticalPadding),
                     ) {
                         category.topics.forEach { topic ->
-                            FlowPillChip(label = topic, selected = topic in interests, onClick = { viewModel.toggleInterest(topic) })
+                            DeadHatPillChip(label = topic, selected = topic in interests, onClick = { viewModel.toggleInterest(topic) })
                         }
                     }
                 }

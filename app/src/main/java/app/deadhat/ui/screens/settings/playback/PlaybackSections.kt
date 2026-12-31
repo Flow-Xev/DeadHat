@@ -14,8 +14,8 @@ import app.deadhat.ui.components.settings.choice
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
 import app.deadhat.ui.components.settings.toggleGroup
-import app.deadhat.ui.components.shared.FlowSwitchRow
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 import app.deadhat.ui.screens.settings.index.PlaybackIndex
 
@@ -142,8 +142,8 @@ private fun SettingsListScope.watchPageSection(
             summary = stringResource(R.string.content_settings_related_card_style_subtitle),
             options =
                 listOf(
-                    FlowToggleOption(PlayerRelatedCardStyle.COMPACT, stringResource(R.string.content_settings_related_card_compact)),
-                    FlowToggleOption(PlayerRelatedCardStyle.FULL_WIDTH, stringResource(R.string.content_settings_related_card_full_width)),
+                    DeadHatToggleOption(PlayerRelatedCardStyle.COMPACT, stringResource(R.string.content_settings_related_card_compact)),
+                    DeadHatToggleOption(PlayerRelatedCardStyle.FULL_WIDTH, stringResource(R.string.content_settings_related_card_full_width)),
                 ),
             selected = selected,
             onSelected = viewModel::setRelatedCardStyle,
@@ -157,10 +157,10 @@ private fun SettingsListScope.watchPageSection(
             summary = stringResource(R.string.content_settings_video_title_lines_subtitle),
             options =
                 listOf(
-                    FlowToggleOption(1, stringResource(R.string.content_settings_title_lines_1)),
-                    FlowToggleOption(2, stringResource(R.string.content_settings_title_lines_2)),
-                    FlowToggleOption(3, stringResource(R.string.content_settings_title_lines_3)),
-                    FlowToggleOption(UNLIMITED_TITLE_LINES, stringResource(R.string.content_settings_title_lines_unlimited)),
+                    DeadHatToggleOption(1, stringResource(R.string.content_settings_title_lines_1)),
+                    DeadHatToggleOption(2, stringResource(R.string.content_settings_title_lines_2)),
+                    DeadHatToggleOption(3, stringResource(R.string.content_settings_title_lines_3)),
+                    DeadHatToggleOption(UNLIMITED_TITLE_LINES, stringResource(R.string.content_settings_title_lines_unlimited)),
                 ),
             selected = selected,
             onSelected = viewModel::setTitleLines,
@@ -177,7 +177,7 @@ private fun SettingsListScope.shortsPlayerSection(
     openDialog: (PlaybackDialog) -> Unit,
 ) = group(key = "playback.shorts", header = R.string.settings_section_shorts_player) {
     row(PlaybackIndex.disableShortsPlayer.key) { shape ->
-        FlowSwitchRow(
+        DeadHatSwitchRow(
             title = stringResource(PlaybackIndex.disableShortsPlayer.title),
             supportingText = stringResource(R.string.content_settings_disable_shorts_player_subtitle),
             checked = state.disableShortsPlayer || !state.shortsContent,

@@ -62,7 +62,7 @@ class InnerTubeSaverInterceptorTest {
         val replay = call("gzip-case", "gzip", payload, hits)
 
         assertThat(hits[0]).isEqualTo(1)
-        assertThat(replay.header("X-Flow-Saved")).isEqualTo("1")
+        assertThat(replay.header("X-DeadHat-Saved")).isEqualTo("1")
         listOf(live, replay).forEach {
             assertThat(it.header("Content-Encoding")).isNull()
             assertThat(it.body.string()).isEqualTo(json)
@@ -93,7 +93,7 @@ class InnerTubeSaverInterceptorTest {
         assertThat(hits[0]).isEqualTo(2)
         assertThat(first.header("Content-Encoding")).isEqualTo("br")
         assertThat(first.body.bytes()).isEqualTo(payload)
-        assertThat(second.header("X-Flow-Saved")).isNull()
+        assertThat(second.header("X-DeadHat-Saved")).isNull()
     }
 
     @Test

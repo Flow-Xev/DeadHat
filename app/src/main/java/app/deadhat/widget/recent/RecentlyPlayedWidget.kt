@@ -42,7 +42,7 @@ import app.deadhat.widget.core.component.WidgetRowThumb
 import app.deadhat.widget.core.image.WidgetImageSpec
 import app.deadhat.widget.core.image.preloadWidgetImages
 import app.deadhat.widget.core.image.rememberWidgetImages
-import app.deadhat.widget.core.theme.FlowGlanceTheme
+import app.deadhat.widget.core.theme.DeadHatGlanceTheme
 import app.deadhat.widget.core.theme.WidgetDimens
 import app.deadhat.widget.core.theme.bakedCornerRadiusPx
 import app.deadhat.widget.core.theme.dpToPx
@@ -66,7 +66,7 @@ class RecentlyPlayedWidget : GlanceAppWidget() {
     ) {
         val entries = withContext(Dispatchers.IO) { widgetEntryPoint(context).recentlyPlayedSource().entries() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { ContinueWatchingContent(entries.map { it.toItem(context, emptyMap()) }) } }
+        provideContent { DeadHatGlanceTheme(colors) { ContinueWatchingContent(entries.map { it.toItem(context, emptyMap()) }) } }
     }
 
     override suspend fun provideGlance(
@@ -83,7 +83,7 @@ class RecentlyPlayedWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val images by rememberWidgetImages(context, specs, preloaded)
-            FlowGlanceTheme(colors) {
+            DeadHatGlanceTheme(colors) {
                 ContinueWatchingContent(entries.map { it.toItem(context, images) })
             }
         }

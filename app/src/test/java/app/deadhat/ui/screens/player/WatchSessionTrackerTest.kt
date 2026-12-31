@@ -4,7 +4,7 @@ import android.content.Context
 import app.deadhat.data.local.HomeFeedCacheRepository
 import app.deadhat.data.local.ViewHistory
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.InteractionType
 import app.deadhat.data.repository.YouTubeRepository
 import app.deadhat.data.stats.ViewFormat
@@ -54,8 +54,8 @@ class WatchSessionTrackerTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        mockkObject(FlowNeuroEngine.Companion)
-        every { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
+        mockkObject(DeadHatNeuroEngine.Companion)
+        every { DeadHatNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
         coEvery { repository.getRelatedCandidates(any()) } returns emptyList()
     }
 
@@ -211,7 +211,7 @@ class WatchSessionTrackerTest {
                     any(),
                 )
             }
-            verify(exactly = 0) { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) }
+            verify(exactly = 0) { DeadHatNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) }
         }
 
     @Test
@@ -225,7 +225,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, InteractionType.WATCHED, any())
+                DeadHatNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, InteractionType.WATCHED, any())
             }
         }
 
@@ -240,7 +240,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any())
+                DeadHatNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any())
             }
         }
 
@@ -255,7 +255,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.description == "rich" }, any(), any())
+                DeadHatNeuroEngine.onVideoInteractionAsync(any(), match { it.description == "rich" }, any(), any())
             }
         }
 

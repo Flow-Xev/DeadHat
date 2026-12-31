@@ -70,12 +70,12 @@ fun DonationsScreen(onNavigateBack: () -> Unit) {
                     modifier = Modifier.size(HeroIconSize),
                 )
                 Text(
-                    text = stringResource(R.string.support_flow_dev_title),
+                    text = stringResource(R.string.support_deadhat_dev_title),
                     style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = stringResource(R.string.support_flow_dev_desc),
+                    text = stringResource(R.string.support_deadhat_dev_desc),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -87,7 +87,7 @@ fun DonationsScreen(onNavigateBack: () -> Unit) {
                 ) {
                     Icon(IconPatreon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.support_flow_patreon))
+                    Text(stringResource(R.string.support_deadhat_patreon))
                 }
             }
         }

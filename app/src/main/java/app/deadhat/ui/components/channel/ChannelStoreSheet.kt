@@ -41,8 +41,8 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.innertube.pages.channel.ChannelProduct
 import app.deadhat.innertube.pages.channel.linkLabel
-import app.deadhat.ui.components.shared.FlowSheetHeader
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 import app.deadhat.ui.theme.extendedColors
 import coil3.compose.AsyncImage
 
@@ -72,7 +72,7 @@ internal fun ChannelStoreSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberDeadHatSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
         dragHandle = null,
     ) {
@@ -83,7 +83,7 @@ internal fun ChannelStoreSheet(
                     .heightIn(max = maxHeight)
                     .navigationBarsPadding(),
         ) {
-            FlowSheetHeader(
+            DeadHatSheetHeader(
                 title = stringResource(R.string.channel_store_title),
                 onClose = onDismiss,
                 leadingIcon = Icons.Rounded.ShoppingBag,

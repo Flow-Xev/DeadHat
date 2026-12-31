@@ -19,7 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import app.deadhat.ui.components.layout.rememberFlowPaneScaffoldDirective
+import app.deadhat.ui.components.layout.rememberDeadHatPaneScaffoldDirective
 import app.deadhat.ui.components.settings.SettingsDestination
 import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.screens.settings.home.SettingsHomeScreen
@@ -41,7 +41,7 @@ fun SettingsHost(
     onOpenRecap: () -> Unit,
     onOpenUpdate: () -> Unit,
 ) {
-    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
+    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberDeadHatPaneScaffoldDirective())
     val scope = rememberCoroutineScope()
     var stack by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var startConsumed by rememberSaveable { mutableStateOf(false) }

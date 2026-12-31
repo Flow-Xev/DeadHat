@@ -15,7 +15,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.ui.components.settings.SettingsPage
-import app.deadhat.ui.components.shared.FlowSelectionRow
+import app.deadhat.ui.components.shared.DeadHatSelectionRow
 import app.deadhat.widget.playlist.PlaylistWidgetConfig
 import app.deadhat.widget.playlist.PlaylistWidgetSource
 import kotlinx.coroutines.launch
@@ -38,7 +38,7 @@ internal fun PlaylistConfigScreen(
         group(key = "playlist.choose", header = R.string.widget_config_playlist) {
             options.forEach { playlist ->
                 row("playlist.${playlist.id}") { shape ->
-                    FlowSelectionRow(
+                    DeadHatSelectionRow(
                         title = playlist.name,
                         selected = playlist.id == current,
                         onClick = {

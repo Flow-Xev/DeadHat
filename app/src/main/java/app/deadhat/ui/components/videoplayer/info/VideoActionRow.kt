@@ -66,8 +66,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.deadhat.R
-import app.deadhat.ui.components.ai.FlowAiSparkleVector
-import app.deadhat.ui.components.ai.LocalFlowAiLauncher
+import app.deadhat.ui.components.ai.DeadHatAiSparkleVector
+import app.deadhat.ui.components.ai.LocalDeadHatAiLauncher
 import app.deadhat.ui.components.shared.likePop
 import app.deadhat.ui.components.shared.pressScale
 import app.deadhat.utils.formatViewCount
@@ -109,7 +109,7 @@ internal fun VideoActionRow(
     onTaggedProductsClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val openAi = LocalFlowAiLauncher.current
+    val openAi = LocalDeadHatAiLauncher.current
     val capsule =
         Modifier
             .height(CapsuleHeight)
@@ -177,8 +177,8 @@ internal fun VideoActionRow(
         if (openAi != null) {
             item {
                 CapsuleIconButton(
-                    icon = FlowAiSparkleVector,
-                    description = stringResource(R.string.flow_ai_action),
+                    icon = DeadHatAiSparkleVector,
+                    description = stringResource(R.string.deadhat_ai_action),
                     onClick = openAi,
                 )
             }

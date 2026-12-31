@@ -30,14 +30,14 @@ import app.deadhat.innertube.models.PlaylistItem
 import app.deadhat.innertube.models.SongItem
 import app.deadhat.ui.components.currentGridThumbnailHeight
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.item.MusicCollectionCard
 import app.deadhat.ui.components.music.item.MusicItemDensity
 import app.deadhat.ui.components.music.item.MusicTrackItem
 import app.deadhat.ui.components.music.section.MusicShelf
 import app.deadhat.ui.components.music.section.MusicTrackShelf
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
 import app.deadhat.ui.components.shared.ShimmerGridItem
 import app.deadhat.ui.components.shared.ShimmerHost
 import app.deadhat.ui.components.shared.ShimmerSectionTitle
@@ -63,7 +63,7 @@ fun YouTubeBrowseScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = uiState.title ?: stringResource(R.string.title_browse),
                 onBack = onBackClick,
             )
@@ -105,14 +105,14 @@ fun YouTubeBrowseScreen(
                 }
 
                 uiState.error != null -> {
-                    FlowErrorState(
+                    DeadHatErrorState(
                         error = uiState.error ?: stringResource(R.string.unknown_error),
                         onRetry = { viewModel.retry() },
                     )
                 }
 
                 uiState.sections.isEmpty() -> {
-                    FlowEmptyState(title = stringResource(R.string.empty_browse_content))
+                    DeadHatEmptyState(title = stringResource(R.string.empty_browse_content))
                 }
 
                 else -> {

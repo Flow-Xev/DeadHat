@@ -3,7 +3,7 @@ package app.deadhat.di
 import android.content.Context
 import app.deadhat.BuildConfig
 import app.deadhat.data.localmedia.MediaStoreThumbnailFetcher
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.innertube.InnerTube
 import app.deadhat.innertube.YouTube
 import app.deadhat.player.cache.PlayerCacheManager
@@ -45,9 +45,9 @@ object AppModule {
     /** Delegates to the legacy singleton so injected consumers share the one engine the app already runs. */
     @Provides
     @Singleton
-    fun provideFlowNeuroEngine(
+    fun provideDeadHatNeuroEngine(
         @ApplicationContext context: Context,
-    ): FlowNeuroEngine = FlowNeuroEngine.getInstance(context)
+    ): DeadHatNeuroEngine = DeadHatNeuroEngine.getInstance(context)
 
     @Provides
     @Singleton

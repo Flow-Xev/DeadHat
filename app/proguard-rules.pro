@@ -64,7 +64,7 @@
 
 ## Backup & restore. The manifest written into a master backup is (de)serialized by Gson through
 ## reflection, so its classes and their fields must survive shrinking; the restore reader
-## (FlowBackupReader) is plain code, but its part enum and exceptions are matched by type and
+## (DeadHatBackupReader) is plain code, but its part enum and exceptions are matched by type and
 ## name. BackupData and the other app-data models are already kept by data.local.** above.
 -keep class app.deadhat.data.backup.BackupManifest { *; }
 -keep class app.deadhat.data.backup.BackupCounts { *; }

@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 
 /** Height of the chip row; the Home header needs it to know how far it can collapse. */
 internal val HomeChipRowHeight = 40.dp
@@ -43,7 +43,7 @@ internal fun HomeChipRow(
         items(state.chips, key = { it.key }) { chip ->
             val label = chip.label()
             val description = stringResource(R.string.home_chip_description, label)
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = label,
                 selected = chip.key == state.selected,
                 onClick = {

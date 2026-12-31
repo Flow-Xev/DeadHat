@@ -24,7 +24,7 @@ import app.deadhat.innertube.pages.parseYouTubeViewCount
 import app.deadhat.innertube.pages.search.resultVideos
 import app.deadhat.player.stream.InFlightRequestCoalescer
 import app.deadhat.player.stream.InnerTubeClientChain
-import app.deadhat.utils.FlowTrace
+import app.deadhat.utils.DeadHatTrace
 import app.deadhat.utils.PerformanceDispatcher
 import app.deadhat.utils.ThumbnailUrlResolver
 import app.deadhat.utils.avatarImageIdentityKey
@@ -393,19 +393,19 @@ class YouTubeRepository
             withContext(Dispatchers.IO) {
                 try {
                     val url = "https://www.youtube.com/watch?v=$videoId"
-                    FlowTrace.i(FlowTrace.NEWPIPE) { "StreamInfo.getInfo $url" }
+                    DeadHatTrace.i(DeadHatTrace.NEWPIPE) { "StreamInfo.getInfo $url" }
                     val startedAt = android.os.SystemClock.elapsedRealtime()
                     StreamInfo.getInfo(service, url).also { info ->
-                        FlowTrace.i(FlowTrace.METADATA) {
+                        DeadHatTrace.i(DeadHatTrace.METADATA) {
                             "NewPipe stream info for $videoId in ${android.os.SystemClock.elapsedRealtime() - startedAt} ms: " +
-                                "title=${FlowTrace.clip(info.name)} uploader=${FlowTrace.clip(info.uploaderName)} " +
+                                "title=${DeadHatTrace.clip(info.name)} uploader=${DeadHatTrace.clip(info.uploaderName)} " +
                                 "duration=${info.duration}s views=${info.viewCount} likes=${info.likeCount} " +
                                 "uploadDate=${info.uploadDate?.offsetDateTime()} streamType=${info.streamType} " +
-                                "ageLimit=${info.ageLimit} category=${FlowTrace.clip(info.category)} tags=${info.tags?.size ?: 0} " +
+                                "ageLimit=${info.ageLimit} category=${DeadHatTrace.clip(info.category)} tags=${info.tags?.size ?: 0} " +
                                 "video=${info.videoStreams.size} videoOnly=${info.videoOnlyStreams.size} audio=${info.audioStreams.size} " +
                                 "subtitles=${info.subtitles.size} related=${info.relatedItems.size} " +
                                 "thumbnails=${info.thumbnails.size} hls=${info.hlsUrl != null} dash=${info.dashMpdUrl != null} " +
-                                "description=${FlowTrace.clip(info.description?.content)}"
+                                "description=${DeadHatTrace.clip(info.description?.content)}"
                         }
                     }
                 } catch (e: Exception) {
@@ -446,7 +446,7 @@ class YouTubeRepository
                         }
                     } else {
                         Log.e("YouTubeRepository", "Error getting stream info for $videoId: ${e.message}", e)
-                        FlowTrace.e(FlowTrace.NEWPIPE, e) { "StreamInfo.getInfo failed for $videoId: ${e.javaClass.simpleName}" }
+                        DeadHatTrace.e(DeadHatTrace.NEWPIPE, e) { "StreamInfo.getInfo failed for $videoId: ${e.javaClass.simpleName}" }
                         throw e
                     }
                 }
@@ -501,12 +501,12 @@ class YouTubeRepository
                 )
             val watch = withTimeoutOrNull(5_000L) { watchMetadataFor(videoId) }
             val merged = watch?.let { mergeWatchMetadata(base, it) } ?: base
-            FlowTrace.i(FlowTrace.METADATA) {
-                "InnerTube metadata for $videoId: title=${FlowTrace.clip(merged.title)} channel=${FlowTrace.clip(merged.channelName)} " +
+            DeadHatTrace.i(DeadHatTrace.METADATA) {
+                "InnerTube metadata for $videoId: title=${DeadHatTrace.clip(merged.title)} channel=${DeadHatTrace.clip(merged.channelName)} " +
                     "channelId=${merged.channelId} duration=${merged.duration}s views=${merged.viewCount} likes=${merged.likeCount} " +
                     "uploadDate=${merged.uploadDate} live=${merged.isLive} tags=${merged.tags.size} " +
                     "watchMetadata=${if (watch == null) "missing/timed out" else "merged=${merged !== base}"} " +
-                    "description=${FlowTrace.clip(merged.description)}"
+                    "description=${DeadHatTrace.clip(merged.description)}"
             }
             return merged
         }
@@ -694,7 +694,7 @@ class YouTubeRepository
             val info = getChannelSnapshot(channelId) ?: return
             val tags = info.tags
             if (tags.isEmpty() && info.description.isNullOrBlank()) return
-            app.deadhat.data.recommendation.FlowNeuroEngine
+            app.deadhat.data.recommendation.DeadHatNeuroEngine
                 .onChannelTagsLearned(context, channelId, tags, info.description)
         }
 
@@ -774,7 +774,7 @@ class YouTubeRepository
             requireRelated: Boolean = false,
         ): WatchMetadataResponse? {
             cachedWatchMetadata(videoId)?.let {
-                FlowTrace.d(FlowTrace.METADATA) { "watch metadata for $videoId served from cache" }
+                DeadHatTrace.d(DeadHatTrace.METADATA) { "watch metadata for $videoId served from cache" }
                 return it
             }
             val shared = watchNextResponse(videoId)?.let(::decodeWatchMetadata)

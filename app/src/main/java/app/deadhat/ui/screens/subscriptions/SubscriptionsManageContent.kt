@@ -36,8 +36,8 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.model.Channel
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 
 private val ContentHorizontalPadding = 16.dp
 private val SelectorVerticalPadding = 8.dp
@@ -86,15 +86,15 @@ internal fun SubscriptionsManageContent(
         }
 
     Column(modifier = modifier.fillMaxSize()) {
-        FlowConnectedToggleGroup(
+        DeadHatConnectedToggleGroup(
             options =
                 listOf(
-                    FlowToggleOption(
+                    DeadHatToggleOption(
                         value = 0,
                         label = stringResource(R.string.subscriptions_video_section_title),
                         icon = Icons.Default.OndemandVideo,
                     ),
-                    FlowToggleOption(
+                    DeadHatToggleOption(
                         value = 1,
                         label = stringResource(R.string.subscriptions_music_section_title),
                         icon = Icons.Default.MusicNote,

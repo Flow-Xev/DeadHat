@@ -39,7 +39,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.pressScale
 import app.deadhat.ui.theme.PlayerScrimAffordance
 import app.deadhat.ui.theme.PlayerScrimContent
@@ -161,7 +161,7 @@ internal fun PlayerTransportControls(
                     label = "transportIcon",
                 ) { icon ->
                     if (icon == TransportIcon.Buffering) {
-                        FlowLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
+                        DeadHatLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
                     } else {
                         Icon(
                             imageVector =

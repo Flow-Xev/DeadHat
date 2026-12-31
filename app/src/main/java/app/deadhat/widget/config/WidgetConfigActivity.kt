@@ -12,7 +12,7 @@ import app.deadhat.data.local.AppFontPreferences
 import app.deadhat.data.local.LocalDataManager
 import app.deadhat.ui.screens.widgets.PlaylistConfigScreen
 import app.deadhat.ui.screens.widgets.QuickActionsConfigScreen
-import app.deadhat.ui.startup.FlowTheme
+import app.deadhat.ui.startup.DeadHatTheme
 import app.deadhat.ui.startup.themeSettings
 import app.deadhat.widget.playlist.PlaylistWidgetReceiver
 import app.deadhat.widget.quickactions.QuickActionsWidgetReceiver
@@ -50,7 +50,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val theme = LocalDataManager(applicationContext).themeSettings(appFontPreferences)
         setContent {
             val settings = theme.collectAsState(initial = null).value ?: return@setContent
-            FlowTheme(settings) {
+            DeadHatTheme(settings) {
                 when (provider) {
                     QuickActionsWidgetReceiver::class.java.name -> QuickActionsConfigScreen(glanceId, onDone = ::done)
                     PlaylistWidgetReceiver::class.java.name -> PlaylistConfigScreen(glanceId, onDone = ::done)

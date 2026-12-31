@@ -36,8 +36,8 @@ import app.deadhat.data.music.DownloadedTrack
 import app.deadhat.data.video.DownloadProgressUpdate
 import app.deadhat.data.video.DownloadedVideo
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowPullToRefreshBox
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatPullToRefreshBox
 import app.deadhat.ui.components.shared.MediaKind
 import app.deadhat.ui.components.shared.animateMediaGridItem
 
@@ -98,7 +98,7 @@ internal fun VideosDownloadsList(
     onHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowPullToRefreshBox(
+    DeadHatPullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -106,7 +106,7 @@ internal fun VideosDownloadsList(
     ) {
         if (totalCount == 0 && incomplete.isEmpty()) {
             DownloadsEmptyState(kind = MediaKind.Videos, onHomeClick = onHomeClick)
-            return@FlowPullToRefreshBox
+            return@DeadHatPullToRefreshBox
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val grid = remember(maxWidth) { libraryGridLayoutFor(maxWidth) }
@@ -171,7 +171,7 @@ internal fun MusicDownloadsList(
     onHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowPullToRefreshBox(
+    DeadHatPullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -179,7 +179,7 @@ internal fun MusicDownloadsList(
     ) {
         if (totalCount == 0 && incomplete.isEmpty()) {
             DownloadsEmptyState(kind = MediaKind.Music, onHomeClick = onHomeClick)
-            return@FlowPullToRefreshBox
+            return@DeadHatPullToRefreshBox
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
@@ -278,7 +278,7 @@ private fun DownloadsSectionHeader(
 
 @Composable
 private fun NoResults(query: String) {
-    FlowEmptyState(
+    DeadHatEmptyState(
         title = stringResource(R.string.downloads_no_results, query.trim()),
         icon = Icons.Outlined.SearchOff,
         modifier = Modifier.padding(top = 48.dp),

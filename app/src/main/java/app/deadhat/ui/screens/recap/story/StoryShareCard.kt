@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.deadhat.R
 import app.deadhat.data.stats.RecapSummary
-import app.deadhat.ui.components.shared.FlowMorphingPortrait
+import app.deadhat.ui.components.shared.DeadHatMorphingPortrait
 import app.deadhat.ui.components.stats.spentTimeLabel
 import app.deadhat.ui.screens.recap.labels
 import app.deadhat.ui.screens.recap.readable
@@ -51,7 +51,7 @@ private const val STATIC_BACKDROP = 0.35f
 
 /**
  * The card the story ends on and the image that gets shared: the period's two faces, its time in a
- * headline figure, four tiles, the trait that stood out and the Flow mark. It inverts its page's
+ * headline figure, four tiles, the trait that stood out and the DeadHat mark. It inverts its page's
  * tint (accent ground, container ink) so it reads as an object on the page and as a poster alone.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -82,9 +82,9 @@ internal fun StoryShareCard(
             )
             Text(periodLabel, style = MaterialTheme.typography.headlineMedium, color = ink, fontWeight = FontWeight.Black)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                channel?.let { FlowMorphingPortrait(it.imageUrl, it.name, PortraitSize, tint.raised, tint.onContainer) }
+                channel?.let { DeadHatMorphingPortrait(it.imageUrl, it.name, PortraitSize, tint.raised, tint.onContainer) }
                 artist?.let {
-                    FlowMorphingPortrait(
+                    DeadHatMorphingPortrait(
                         imageUrl = it.imageUrl,
                         fallback = it.name,
                         diameter = PortraitSize,

@@ -24,10 +24,10 @@ import app.deadhat.player.EnhancedPlayerState
 import app.deadhat.player.QualityOption
 import app.deadhat.ui.components.equalizer.EqQuickPanel
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
-import app.deadhat.ui.components.shared.FlowBottomSheet
-import app.deadhat.ui.components.shared.FlowSheetHeader
+import app.deadhat.ui.components.shared.DeadHatBottomSheet
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
 import app.deadhat.ui.components.shared.defaultSheetExpandedHeight
-import app.deadhat.ui.components.shared.rememberFlowBottomSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatBottomSheetState
 import app.deadhat.ui.components.videoplayer.subtitle.SubtitleCustomizer
 import app.deadhat.ui.components.videoplayer.subtitle.SubtitleStyle
 
@@ -69,7 +69,7 @@ fun SettingsMenuDialog(
     onSheetProgressChange: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberDeadHatBottomSheetState()
     var currentPage by remember { mutableStateOf(initialPage) }
     var subtitleStyleReturnPage by remember { mutableStateOf(PlayerSettingsPage.Main) }
     val currentTitle =
@@ -101,7 +101,7 @@ fun SettingsMenuDialog(
         currentPage = initialPage
     }
 
-    FlowBottomSheet(
+    DeadHatBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,
         state = sheetState,
@@ -114,7 +114,7 @@ fun SettingsMenuDialog(
         onBack = backPage?.let { page -> { currentPage = page } },
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            DeadHatSheetHeader(
                 inSidePane = !enableVerticalDismiss,
                 title = currentTitle,
                 onClose = { sheetState.dismiss() },

@@ -7,7 +7,7 @@ import app.deadhat.data.local.SearchFilter
 import app.deadhat.data.local.SearchHistoryRepository
 import app.deadhat.data.local.SortType
 import app.deadhat.data.local.UploadDate
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.search.SearchSuggestionsRepository
 import app.deadhat.data.shorts.ShortsContentFilter
 import app.deadhat.data.shorts.queue.ShortsQueueHandoff
@@ -54,8 +54,8 @@ class SearchViewModelTest {
         Dispatchers.setMain(testDispatcher)
         // A real engine built on the mocked context reads DataStore on its own scope and fails there,
         // which surfaces as an uncaught exception in whichever runTest comes next.
-        mockkObject(FlowNeuroEngine.Companion)
-        coEvery { FlowNeuroEngine.onSearchQuery(any(), any()) } just runs
+        mockkObject(DeadHatNeuroEngine.Companion)
+        coEvery { DeadHatNeuroEngine.onSearchQuery(any(), any()) } just runs
     }
 
     @After

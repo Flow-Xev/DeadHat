@@ -29,14 +29,14 @@ import app.deadhat.player.EnhancedMusicPlayerManager
 import app.deadhat.ui.components.equalizer.EqQuickPanel
 import app.deadhat.ui.components.equalizer.PanelRow
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
-import app.deadhat.ui.components.shared.FlowModalSheetDefaults
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowRowGroup
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSheetHeader
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatModalSheetDefaults
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatRowGroup
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.components.shared.flowRowGroupShape
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -59,9 +59,9 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
-        modifier = FlowModalSheetDefaults.modifier,
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        sheetState = rememberDeadHatSheetState(),
+        modifier = DeadHatModalSheetDefaults.modifier,
+        contentWindowInsets = DeadHatModalSheetDefaults.contentWindowInsets,
     ) {
         Column(
             modifier =
@@ -70,9 +70,9 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 24.dp),
         ) {
-            FlowSheetHeader(title = stringResource(R.string.audio_settings_title), onClose = onDismiss, showDragHandle = false)
+            DeadHatSheetHeader(title = stringResource(R.string.audio_settings_title), onClose = onDismiss, showDragHandle = false)
 
-            FlowSectionHeader(stringResource(R.string.equalizer))
+            DeadHatSectionHeader(stringResource(R.string.equalizer))
             EqQuickPanel(
                 onEdit = {
                     onDismiss()
@@ -80,8 +80,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                 },
             )
 
-            FlowSectionHeader(stringResource(R.string.label_tempo_pitch))
-            FlowRowGroup {
+            DeadHatSectionHeader(stringResource(R.string.label_tempo_pitch))
+            DeadHatRowGroup {
                 PanelRow(shape = flowRowGroupShape(0, TEMPO_ROWS)) {
                     SliderRow(
                         label = stringResource(R.string.template_speed, (speed * 100).roundToInt()),
@@ -100,7 +100,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                         steps = PITCH_STEPS,
                     )
                 }
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(R.string.action_reset),
                     onClick = {
                         EnhancedMusicPlayerManager.setPlaybackSpeed(1f)
@@ -112,8 +112,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                 )
             }
 
-            FlowRowGroup(modifier = Modifier.padding(top = 16.dp)) {
-                FlowSwitchRow(
+            DeadHatRowGroup(modifier = Modifier.padding(top = 16.dp)) {
+                DeadHatSwitchRow(
                     title = stringResource(R.string.music_normalize_volume_title),
                     supportingText = stringResource(R.string.music_normalize_volume_desc),
                     checked = normalizationEnabled,

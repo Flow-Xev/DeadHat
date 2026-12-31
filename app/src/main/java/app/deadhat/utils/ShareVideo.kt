@@ -98,7 +98,7 @@ private fun textShareChooser(
 }
 
 /**
- * Shares a playlist file, which another Flow imports when it is opened. Flow itself is left out of
+ * Shares a playlist file, which another DeadHat imports when it is opened. DeadHat itself is left out of
  * the chooser so the sheet never offers to import the file back into the playlist it came from.
  */
 fun sharePlaylistFile(

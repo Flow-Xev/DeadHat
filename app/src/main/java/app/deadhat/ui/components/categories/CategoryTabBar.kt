@@ -20,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.innertube.pages.explore.ExploreDestination
-import app.deadhat.ui.components.shared.FlowDropdownFilterChip
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatDropdownFilterChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 import app.deadhat.ui.screens.categories.CATEGORY_TABS
 import app.deadhat.ui.screens.categories.CategorySubTab
 
@@ -39,7 +39,7 @@ internal fun CategoryTabBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(CATEGORY_TABS, key = { it.destination.name }) { tab ->
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = stringResource(tab.labelRes),
                 selected = selected == tab.destination,
                 onClick = { onSelect(tab.destination) },
@@ -67,7 +67,7 @@ internal fun CategorySubTabMenu(
     val current = subTabs.firstOrNull { it.title == selected } ?: subTabs.first()
 
     Box(modifier = modifier.padding(horizontal = RowHorizontalPadding)) {
-        FlowDropdownFilterChip(
+        DeadHatDropdownFilterChip(
             label = current.title,
             selected = current.title != subTabs.first().title,
             onClick = { expanded = true },

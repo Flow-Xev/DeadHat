@@ -40,8 +40,8 @@ import app.deadhat.data.model.Video
 import app.deadhat.data.model.VideoCollaborator
 import app.deadhat.ui.components.shared.ChannelAvatarStack
 import app.deadhat.ui.components.shared.CollaboratorsBottomSheet
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.components.shared.card.rememberCollaboratorChannelDisplayName
 import app.deadhat.ui.components.shared.rememberDateDisplaySettings
 import app.deadhat.ui.theme.extendedColors
@@ -228,15 +228,15 @@ internal fun VideoInfoSection(
                 )
                 if (!isDeviceFile && collaborators.size > 1) {
                     // One button cannot name which channel it follows, so it opens the list that can (#1160).
-                    FlowSubscribeButton(
-                        size = FlowSubscribeButtonSize.Mini,
+                    DeadHatSubscribeButton(
+                        size = DeadHatSubscribeButtonSize.Mini,
                         isSubscribed = collaborators.any { it.channelId in subscribedCollaboratorIds },
                         onSubscribeClick = { showCollaborators = true },
                         onSubscribedClick = { showCollaborators = true },
                     )
                 } else if (!isDeviceFile) {
-                    FlowSubscribeButton(
-                        size = FlowSubscribeButtonSize.Mini,
+                    DeadHatSubscribeButton(
+                        size = DeadHatSubscribeButtonSize.Mini,
                         isSubscribed = isSubscribed,
                         isNotificationsEnabled = isNotificationsEnabled,
                         onSubscribeClick = onSubscribeClick,

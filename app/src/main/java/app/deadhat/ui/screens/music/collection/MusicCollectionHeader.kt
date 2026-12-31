@@ -56,7 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.shared.connectedButtonShapes
 import app.deadhat.ui.components.shared.flowHeroArtworkSize
 import coil3.compose.AsyncImage
@@ -136,7 +136,7 @@ internal fun MusicCollectionHeaderPane(
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.extraLarge,
-        modifier = modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp + LocalFlowBottomInsets.current.navigationBottom),
+        modifier = modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp + LocalDeadHatBottomInsets.current.navigationBottom),
     ) {
         Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             CollectionArtwork(state.artworkUrl, Modifier.fillMaxWidth())

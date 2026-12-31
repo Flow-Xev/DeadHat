@@ -23,9 +23,9 @@ import app.deadhat.discord.DiscordSettingsState
 import app.deadhat.discord.DiscordSettingsSummary
 import app.deadhat.ui.components.settings.SettingsListScope
 import app.deadhat.ui.components.settings.notice
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.screens.settings.index.IntegrationsIndex
 
 internal fun SettingsListScope.discordSection(
@@ -41,7 +41,7 @@ internal fun SettingsListScope.discordSection(
         footer = R.string.discord_presence_description,
     ) {
         row(IntegrationsIndex.discord.key) { shape ->
-            FlowSwitchRow(
+            DeadHatSwitchRow(
                 title = stringResource(IntegrationsIndex.discord.title),
                 supportingText = stringResource(R.string.discord_presence_enable_description),
                 checked = state.isEnabled,
@@ -56,7 +56,7 @@ internal fun SettingsListScope.discordSection(
         }
         if (state.summary == DiscordSettingsSummary.ERROR && state.isAvailable) {
             row("integrations.discord.retry") { shape ->
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(R.string.discord_presence_retry),
                     supportingText = state.errorMessage,
                     leadingIcon = Icons.Outlined.Refresh,
@@ -102,7 +102,7 @@ private fun DiscordAccountRow(
         trailingContent = {
             when {
                 pending -> {
-                    FlowLoadingIndicator()
+                    DeadHatLoadingIndicator()
                 }
 
                 state.accountName != null -> {

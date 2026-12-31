@@ -16,8 +16,8 @@ import org.junit.Test
 class DiscordPresenceCoordinatorTest {
     private val mapper =
         DiscordPresenceMapper(
-            appName = "Flow",
-            playingFallback = "Playing in Flow",
+            appName = "DeadHat",
+            playingFallback = "Playing in DeadHat",
             creatorLabel = { creator -> "by $creator" },
         )
 
@@ -56,7 +56,7 @@ class DiscordPresenceCoordinatorTest {
                         kind = PlaybackKind.VIDEO,
                         mediaId = "video-1",
                         title = "A useful video",
-                        subtitle = "Flow Creator",
+                        subtitle = "DeadHat Creator",
                         artworkUrl = "https://example.com/art.jpg",
                         durationMs = 120_000L,
                         positionMs = 30_000L,
@@ -80,7 +80,7 @@ class DiscordPresenceCoordinatorTest {
 
             assertThat(transport.updates).hasSize(1)
             assertThat(transport.updates.single().details).isEqualTo("A useful video")
-            assertThat(transport.updates.single().state).isEqualTo("by Flow Creator")
+            assertThat(transport.updates.single().state).isEqualTo("by DeadHat Creator")
             job.cancelAndJoin()
         }
 
@@ -93,7 +93,7 @@ class DiscordPresenceCoordinatorTest {
                     kind = PlaybackKind.MUSIC,
                     mediaId = "song-1",
                     title = "A useful song",
-                    subtitle = "Flow Artist",
+                    subtitle = "DeadHat Artist",
                     artworkUrl = "",
                     durationMs = 180_000L,
                     positionMs = 20_000L,

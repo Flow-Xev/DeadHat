@@ -14,7 +14,7 @@ import app.deadhat.data.local.SearchHistoryRepository
 import app.deadhat.data.model.Video
 import app.deadhat.data.paging.SearchPagingSource
 import app.deadhat.data.paging.SearchResultItem
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.search.SearchSuggestionsRepository
 import app.deadhat.data.shorts.ShortsContentFilter
 import app.deadhat.data.shorts.queue.ShortsQueueHandoff
@@ -53,7 +53,7 @@ class SearchViewModel
         private val shortsQueueHandoff: ShortsQueueHandoff,
         private val searchHistory: SearchHistoryRepository,
         private val videoStats: VideoStatsRecorder,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: DeadHatNeuroEngine,
     ) : ViewModel() {
         // Signal each distinct submitted query once — typing and filter churn stay silent.
         private var lastSignaledQuery: String? = null
@@ -119,7 +119,7 @@ class SearchViewModel
                 // Incognito: no learning, no recap count, no stored text.
                 if (!app.deadhat.account.AccountIncognito.enabled) {
                     viewModelScope.launch {
-                        runCatching { FlowNeuroEngine.onSearchQuery(context, query) }
+                        runCatching { DeadHatNeuroEngine.onSearchQuery(context, query) }
                         videoStats.onSearch(query.takeIf { searchHistory.isSearchHistoryEnabled() })
                     }
                 }

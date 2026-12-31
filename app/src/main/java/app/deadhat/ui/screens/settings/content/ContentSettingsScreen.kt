@@ -17,9 +17,9 @@ import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.components.settings.choice
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.screens.settings.index.ContentIndex
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 
@@ -78,7 +78,7 @@ internal fun ContentSettingsScreen(
         group(key = "content.shorts", header = R.string.content_settings_header_shorts) {
             switch(ContentIndex.shortsContent, viewModel.shortsContent, viewModel::setShortsContent)
             row(ContentIndex.channelShortsTab.key) { shape ->
-                FlowSwitchRow(
+                DeadHatSwitchRow(
                     title = stringResource(ContentIndex.channelShortsTab.title),
                     supportingText = stringResource(R.string.content_settings_channel_shorts_tab_subtitle),
                     checked = channelShortsTab || shortsContent,
@@ -118,7 +118,7 @@ internal fun ContentSettingsScreen(
 
     if (showThresholdDialog) {
         val threshold by viewModel.watchedThreshold.collectAsStateWithLifecycle()
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.content_settings_watched_threshold_title),
             description = stringResource(R.string.content_settings_watched_threshold_dialog_body),
             options =
@@ -127,7 +127,7 @@ internal fun ContentSettingsScreen(
                     WatchedThreshold.PERCENT_99,
                     WatchedThreshold.PERCENT_95,
                     WatchedThreshold.PERCENT_90,
-                ).map { FlowChoice(it, watchedThresholdLabel(it)) },
+                ).map { DeadHatChoice(it, watchedThresholdLabel(it)) },
             selected = threshold,
             onSelect = viewModel::setWatchedThreshold,
             onDismiss = { showThresholdDialog = false },

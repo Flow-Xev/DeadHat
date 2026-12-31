@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -14,7 +14,7 @@ import java.io.File
  * Runs [BrainDiagnostic] against a real exported brain when one is present.
  *
  * Usage: export the engine profile on the device (Settings → Export Data →
- * engine profile, or Flow Personality → export), copy the JSON to
+ * engine profile, or DeadHat Personality → export), copy the JSON to
  * `diagnostics/brain.json` at the repo root (or pass -Dflow.brainPath=...),
  * then run this test. Reports land in app/build/reports/neuro-benchmark/
  * as brain-diagnostic.txt and brain-diagnostic.json.

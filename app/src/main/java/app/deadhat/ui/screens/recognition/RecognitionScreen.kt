@@ -71,10 +71,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.data.recognition.RecognitionResult
 import app.deadhat.data.recognition.RecognitionStatus
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.common.rememberMusicArtworkColors
-import app.deadhat.ui.components.shared.FlowStateIcon
+import app.deadhat.ui.components.shared.DeadHatStateIcon
 import app.deadhat.ui.components.shared.flowActionShape
 import app.deadhat.ui.components.shared.flowHeroArtworkSize
 import coil3.compose.AsyncImage
@@ -121,7 +121,7 @@ fun RecognitionScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = stringResource(R.string.recognize_music),
                 onBack = onBackClick,
                 actions = {
@@ -152,7 +152,7 @@ fun RecognitionScreen(
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(24.dp)
-                        .padding(bottom = LocalFlowBottomInsets.current.contentBottom),
+                        .padding(bottom = LocalDeadHatBottomInsets.current.contentBottom),
                 contentAlignment = Alignment.Center,
             ) {
                 when (state) {
@@ -423,7 +423,7 @@ private fun RecognitionResultCard(
                 )
                 Spacer(modifier = Modifier.width(ButtonDefaults.iconSpacingFor(buttonHeight)))
                 Text(
-                    text = stringResource(R.string.search_in_flow),
+                    text = stringResource(R.string.search_in_deadhat),
                     style = ButtonDefaults.textStyleFor(buttonHeight),
                 )
             }
@@ -476,7 +476,7 @@ private fun RecognitionMessage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        FlowStateIcon(icon = icon, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        DeadHatStateIcon(icon = icon, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             text = title,
             style = MaterialTheme.typography.titleLargeEmphasized,

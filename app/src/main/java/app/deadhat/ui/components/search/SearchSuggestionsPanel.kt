@@ -28,7 +28,7 @@ import app.deadhat.data.local.SearchHistoryItem
 import app.deadhat.data.local.SearchType
 import app.deadhat.innertube.pages.search.SearchSuggestion
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.shared.FlowSuggestionRow
+import app.deadhat.ui.components.shared.DeadHatSuggestionRow
 
 /**
  * What the search screen shows before a query is submitted: the user's own history first, then
@@ -59,7 +59,7 @@ fun SearchSuggestionsPanel(
         )
 
         items(suggestions, key = { "suggestion:${it.text}" }) { suggestion ->
-            FlowSuggestionRow(
+            DeadHatSuggestionRow(
                 text = suggestion.text,
                 leadingIcon = Icons.Rounded.Search,
                 onClick = { onSubmit(suggestion.text) },
@@ -100,7 +100,7 @@ fun LazyListScope.searchHistoryItems(
         }
     }
     items(history, key = { "history:${it.id}" }) { item ->
-        FlowSuggestionRow(
+        DeadHatSuggestionRow(
             text = item.query,
             leadingIcon = if (item.type == SearchType.VOICE) Icons.Rounded.Mic else Icons.Rounded.History,
             onClick = { onSelect(item) },

@@ -32,8 +32,8 @@ import app.deadhat.ui.components.PlaylistCard
 import app.deadhat.ui.components.PlaylistCardLayout
 import app.deadhat.ui.components.rememberFeedGridLayout
 import app.deadhat.ui.components.shared.FeedPagingFooter
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.MediaShortCard
 import app.deadhat.ui.components.shared.ShortCardDefaults
 import app.deadhat.ui.components.shared.card.MediaVideoCard
@@ -64,7 +64,7 @@ internal fun ChannelTabItems(
     onChannelClick: (String) -> Unit,
 ) {
     if (pagingItems == null || pagingItems.loadState.refresh is LoadState.Loading) {
-        FlowLoadingIndicator(modifier = Modifier.padding(top = topInset))
+        DeadHatLoadingIndicator(modifier = Modifier.padding(top = topInset))
         return
     }
 
@@ -75,7 +75,7 @@ internal fun ChannelTabItems(
                     .fillMaxSize()
                     .padding(top = topInset),
             contentAlignment = Alignment.Center,
-        ) { FlowEmptyState(title = stringResource(kind.emptyLabel())) }
+        ) { DeadHatEmptyState(title = stringResource(kind.emptyLabel())) }
         return
     }
 

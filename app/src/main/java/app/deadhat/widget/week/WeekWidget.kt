@@ -42,7 +42,7 @@ import app.deadhat.widget.core.action.WidgetDeepLink
 import app.deadhat.widget.core.image.ShapeDecor
 import app.deadhat.widget.core.image.WidgetImageLoader
 import app.deadhat.widget.core.image.WidgetShape
-import app.deadhat.widget.core.theme.FlowGlanceTheme
+import app.deadhat.widget.core.theme.DeadHatGlanceTheme
 import app.deadhat.widget.core.theme.WidgetDimens
 import app.deadhat.widget.core.theme.WidgetText
 import app.deadhat.widget.core.theme.dpToPx
@@ -72,7 +72,7 @@ class WeekWidget : GlanceAppWidget() {
         val initialColors = colorsFlow.first()
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
-            FlowGlanceTheme(colors) { WeekContent(week, portrait) }
+            DeadHatGlanceTheme(colors) { WeekContent(week, portrait) }
         }
     }
 
@@ -82,7 +82,7 @@ class WeekWidget : GlanceAppWidget() {
     ) {
         val week = withContext(Dispatchers.IO) { widgetEntryPoint(context).weekSource().load() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { WeekContent(week, portrait = null) } }
+        provideContent { DeadHatGlanceTheme(colors) { WeekContent(week, portrait = null) } }
     }
 
     internal companion object {

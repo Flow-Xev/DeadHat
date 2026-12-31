@@ -32,9 +32,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.sync.SyncState
 import app.deadhat.sync.protocol.SyncRole
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
-import app.deadhat.ui.components.layout.topbar.FlowGlobalActionsMode
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
+import app.deadhat.ui.components.layout.topbar.DeadHatGlobalActionsMode
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 
 /** Where the user is in the pre-session setup. Once a session starts, [SyncState] drives the UI. */
 private enum class Step {
@@ -149,10 +149,10 @@ fun SyncScreen(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = state.title(step),
                 onBack = if (atStart && onBack == null) null else ::goBack,
-                globalActions = FlowGlobalActionsMode.None,
+                globalActions = DeadHatGlobalActionsMode.None,
             )
         },
     ) { padding ->
@@ -164,7 +164,7 @@ fun SyncScreen(
                     .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 16.dp)
-                    .padding(bottom = LocalFlowBottomInsets.current.contentBottom),
+                    .padding(bottom = LocalDeadHatBottomInsets.current.contentBottom),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Keyed on which step is showing, not on the state itself: `Transferring` changes on

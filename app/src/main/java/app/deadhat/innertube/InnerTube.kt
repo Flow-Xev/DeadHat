@@ -1,7 +1,7 @@
 package app.deadhat.innertube
 
 import android.util.Log
-import app.deadhat.FlowApplication
+import app.deadhat.DeadHatApplication
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.innertube.models.Context
 import app.deadhat.innertube.models.MediaInfo
@@ -16,7 +16,7 @@ import app.deadhat.innertube.models.response.PlayerResponse
 import app.deadhat.innertube.update.effectiveVersion
 import app.deadhat.innertube.utils.parseCookieString
 import app.deadhat.innertube.utils.sha1
-import app.deadhat.utils.FlowTrace
+import app.deadhat.utils.DeadHatTrace
 import io.ktor.client.*
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.*
@@ -431,13 +431,13 @@ class InnerTube {
                 if (!transient || e is kotlinx.coroutines.CancellationException) throw e
                 attempt++
                 if (attempt >= maxAttempts) {
-                    FlowTrace.e(
-                        FlowTrace.INNERTUBE,
+                    DeadHatTrace.e(
+                        DeadHatTrace.INNERTUBE,
                         e,
                     ) { "InnerTube request failed after $attempt attempts: ${e.javaClass.simpleName}: ${e.message}" }
                     throw e
                 }
-                FlowTrace.w(FlowTrace.INNERTUBE, e) {
+                DeadHatTrace.w(DeadHatTrace.INNERTUBE, e) {
                     "InnerTube request attempt $attempt/$maxAttempts failed (${e.javaClass.simpleName}: ${e.message}), retrying in $currentDelay ms"
                 }
                 delay(currentDelay + kotlin.random.Random.nextLong(0L, currentDelay / 2 + 1))
@@ -802,7 +802,7 @@ class InnerTube {
                 visitorData = null
             }
             Log.w(TAG, "InnerTube rejected visitor data; request succeeded without it")
-            FlowTrace.w(FlowTrace.INNERTUBE) { "visitor data dropped after a 400 from InnerTube" }
+            DeadHatTrace.w(DeadHatTrace.INNERTUBE) { "visitor data dropped after a 400 from InnerTube" }
             response
         }
     }
@@ -1834,7 +1834,7 @@ class InnerTube {
                         it?.videoPrimaryInfoRenderer != null
                     }?.videoPrimaryInfoRenderer
 
-            val rytdEnabled = PlayerPreferences(FlowApplication.appContext).rytdEnabled.first()
+            val rytdEnabled = PlayerPreferences(DeadHatApplication.appContext).rytdEnabled.first()
             val returnYouTubeDislikeResponse =
                 if (rytdEnabled) {
                     returnYouTubeDislike(videoId).body<ReturnYouTubeDislikeResponse>()

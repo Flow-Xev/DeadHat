@@ -27,8 +27,8 @@ import androidx.lifecycle.viewModelScope
 import app.deadhat.R
 import app.deadhat.data.newmusic.InnertubeMusicService
 import app.deadhat.innertube.models.MediaInfo
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.components.shared.rememberDateDisplaySettings
 import app.deadhat.utils.DateContext
 import app.deadhat.utils.formatDuration
@@ -100,7 +100,7 @@ fun MediaDetailsPage(
     MediaDetailRows(details = mediaDetailLines(subject, state), quickActions = quickActions)
     if (state.isLoading) {
         Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-            FlowLoadingIndicator()
+            DeadHatLoadingIndicator()
         }
     }
 }
@@ -118,7 +118,7 @@ fun MediaDetailRows(
         rows =
             details.map { (label, value) ->
                 QuickActionRow(key = label) { shape ->
-                    FlowNavRow(
+                    DeadHatNavRow(
                         title = value,
                         supportingText = label,
                         onClick = {

@@ -46,7 +46,7 @@ class KizzyGatewayProtocolTest {
                             ),
                         applicationId = "123",
                         resolvedImage = "mp:external/asset",
-                        activityName = "Flow",
+                        activityName = "DeadHat",
                     ),
                 ).jsonObject
         val activity =
@@ -86,7 +86,7 @@ class KizzyGatewayProtocolTest {
         val payload =
             Json
                 .parseToJsonElement(
-                    KizzyGatewayProtocol.presence(null, "123", null, "Flow"),
+                    KizzyGatewayProtocol.presence(null, "123", null, "DeadHat"),
                 ).jsonObject
 
         assertThat(

@@ -15,7 +15,7 @@ import app.deadhat.data.model.Video
 import app.deadhat.data.model.toShortVideo
 import app.deadhat.data.model.toVideo
 import app.deadhat.data.recommendation.FeedExclusions
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.ShortsSeedInput
 import app.deadhat.data.recommendation.ShortsSeedSource
 import app.deadhat.data.shorts.feed.InnerTubeShortsFeedSources
@@ -77,7 +77,7 @@ class ShortsFeedRepository
                     }
                     return@withContext emptyList()
                 }
-                FlowNeuroEngine.initialize(context)
+                DeadHatNeuroEngine.initialize(context)
                 lock.withLock {
                     val existing = pager
                     if (seedVideoId == null && existing != null && System.currentTimeMillis() - openedAtMillis < FEED_TTL_MS) {
@@ -146,8 +146,8 @@ class ShortsFeedRepository
         suspend fun recordShown(videoId: String) {
             if (videoId.isBlank()) return
             runCatching {
-                FlowNeuroEngine.initialize(context)
-                FlowNeuroEngine.recordSeenShorts(listOf(videoId))
+                DeadHatNeuroEngine.initialize(context)
+                DeadHatNeuroEngine.recordSeenShorts(listOf(videoId))
             }.onFailure { Log.w(TAG, "Failed to record shown Short $videoId", it) }
         }
 
@@ -225,13 +225,13 @@ class ShortsFeedRepository
             }.getOrElse { emptyList() }
 
         private suspend fun excludedChannelIds(): Set<String> =
-            runCatching { FlowNeuroEngine.getExcludedChannelIds() }.getOrDefault(emptySet())
+            runCatching { DeadHatNeuroEngine.getExcludedChannelIds() }.getOrDefault(emptySet())
 
         private suspend fun feedExclusions(): FeedExclusions =
-            runCatching { FlowNeuroEngine.feedExclusions() }.getOrDefault(FeedExclusions.NONE)
+            runCatching { DeadHatNeuroEngine.feedExclusions() }.getOrDefault(FeedExclusions.NONE)
 
         private suspend fun blockedTextMatcher(): (String, String) -> Boolean =
-            runCatching { FlowNeuroEngine.blockedContentMatcher() }.getOrElse { { _, _ -> false } }
+            runCatching { DeadHatNeuroEngine.blockedContentMatcher() }.getOrElse { { _, _ -> false } }
 
         private suspend fun watchedReelIds(): Set<String> {
             if (!playerPreferences.hideWatchedShorts.first()) return emptySet()
@@ -243,31 +243,31 @@ class ShortsFeedRepository
                 override suspend fun rank(
                     videos: List<Video>,
                     subscribedChannelIds: Set<String>,
-                ): List<Video> = runCatching { FlowNeuroEngine.rank(videos, subscribedChannelIds) }.getOrDefault(videos)
+                ): List<Video> = runCatching { DeadHatNeuroEngine.rank(videos, subscribedChannelIds) }.getOrDefault(videos)
 
                 override suspend fun discoveryQueries(resetDepth: Boolean): List<String> =
-                    runCatching { FlowNeuroEngine.generateDiscoveryQueries(resetDepth) }.getOrDefault(emptyList())
+                    runCatching { DeadHatNeuroEngine.generateDiscoveryQueries(resetDepth) }.getOrDefault(emptyList())
 
                 override suspend fun selectSeeds(
                     candidates: List<ShortsSeedInput>,
                     maxSeeds: Int,
-                ): List<String> = runCatching { FlowNeuroEngine.selectShortsSeeds(candidates, maxSeeds) }.getOrDefault(emptyList())
+                ): List<String> = runCatching { DeadHatNeuroEngine.selectShortsSeeds(candidates, maxSeeds) }.getOrDefault(emptyList())
 
                 override suspend fun reportQueryNovelty(
                     query: String,
                     novelRatio: Double,
                 ) {
-                    runCatching { FlowNeuroEngine.reportQueryResultNovelty(query, novelRatio) }
+                    runCatching { DeadHatNeuroEngine.reportQueryResultNovelty(query, novelRatio) }
                 }
 
                 override suspend fun recentlyShownIds(): Set<String> =
-                    runCatching { FlowNeuroEngine.getRecentlyShownVideoIds() }.getOrDefault(emptySet())
+                    runCatching { DeadHatNeuroEngine.getRecentlyShownVideoIds() }.getOrDefault(emptySet())
             }
 
         private val feedContext =
             object : ShortsFeedContext {
                 override suspend fun profile(): ShortsFeedProfile {
-                    val interactions = runCatching { FlowNeuroEngine.getBrainSnapshot().totalInteractions }.getOrDefault(0)
+                    val interactions = runCatching { DeadHatNeuroEngine.getBrainSnapshot().totalInteractions }.getOrDefault(0)
                     return ShortsFeedProfile(
                         subscribedChannelIds = subscriptionRepository.getAllSubscriptionIds(),
                         isColdStart = interactions < COLD_START_INTERACTIONS,
@@ -275,10 +275,10 @@ class ShortsFeedRepository
                 }
 
                 override suspend fun filters(): ShortsFeedFilters {
-                    val brain = runCatching { FlowNeuroEngine.getBrainSnapshot() }.getOrNull()
+                    val brain = runCatching { DeadHatNeuroEngine.getBrainSnapshot() }.getOrNull()
                     return ShortsFeedFilters(
                         watchedIds = watchedReelIds(),
-                        seenIds = runCatching { FlowNeuroEngine.getRecentlySeenShorts() }.getOrDefault(emptySet()),
+                        seenIds = runCatching { DeadHatNeuroEngine.getRecentlySeenShorts() }.getOrDefault(emptySet()),
                         suppressedIds = brain?.suppressedVideoIds?.keys.orEmpty(),
                         excludedChannelIds = excludedChannelIds(),
                         isBlockedText = blockedTextMatcher(),

@@ -14,7 +14,7 @@ internal object HomeIndex {
             key = "home.persona",
             title = R.string.taste_title,
             summary = R.string.taste_summary,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_deadhat_engine_header,
             destination = home,
         )
     val deepFlow =
@@ -22,14 +22,14 @@ internal object HomeIndex {
             key = "home.deep_flow",
             title = R.string.deep_flow_mode_title,
             summary = R.string.deep_flow_mode_subtitle,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_deadhat_engine_header,
             destination = home,
         )
     val deepFlowDuration =
         SettingEntry(
             key = "home.deep_flow_duration",
             title = R.string.deep_flow_expire_duration_title,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_deadhat_engine_header,
             destination = home,
         )
     val deepFlowHistory =
@@ -37,7 +37,7 @@ internal object HomeIndex {
             key = "home.deep_flow_history",
             title = R.string.deep_flow_save_history_title,
             summary = R.string.deep_flow_save_history_subtitle,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_deadhat_engine_header,
             destination = home,
         )
     val deepFlowScrobble =
@@ -45,7 +45,7 @@ internal object HomeIndex {
             key = "home.deep_flow_scrobble",
             title = R.string.deep_flow_scrobble_title,
             summary = R.string.deep_flow_scrobble_subtitle,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_deadhat_engine_header,
             destination = home,
         )
     val checkForUpdates =

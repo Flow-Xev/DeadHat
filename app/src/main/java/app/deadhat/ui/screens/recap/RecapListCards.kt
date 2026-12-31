@@ -23,7 +23,7 @@ import app.deadhat.data.stats.RankedKind
 import app.deadhat.data.stats.VideoRecap
 import app.deadhat.data.stats.ViewFormat
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
-import app.deadhat.ui.components.shared.FlowSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
 import app.deadhat.ui.components.shared.flowArtistShape
 import app.deadhat.ui.components.shared.flowRowGroupShape
 import app.deadhat.ui.components.stats.StatBigNumber
@@ -63,7 +63,7 @@ private fun RankedRows(
     value: @Composable (RankedItem) -> String,
 ) {
     val navigator = LocalMediaNavigator.current
-    Column(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
+    Column(verticalArrangement = Arrangement.spacedBy(DeadHatSegmentedGap)) {
         items.forEachIndexed { index, item ->
             val link = item.link()
             StatRankRow(

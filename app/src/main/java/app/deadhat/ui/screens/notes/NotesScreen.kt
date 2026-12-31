@@ -56,15 +56,15 @@ import app.deadhat.R
 import app.deadhat.data.model.Video
 import app.deadhat.data.notes.Note
 import app.deadhat.data.notes.NoteKind
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
-import app.deadhat.ui.components.layout.rememberFlowPaneScaffoldDirective
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowNoteEditorDialog
-import app.deadhat.ui.components.shared.FlowSelectionAction
-import app.deadhat.ui.components.shared.FlowSelectionToolbar
+import app.deadhat.ui.components.layout.rememberDeadHatPaneScaffoldDirective
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatNoteEditorDialog
+import app.deadhat.ui.components.shared.DeadHatSelectionAction
+import app.deadhat.ui.components.shared.DeadHatSelectionToolbar
 import kotlinx.coroutines.launch
 
 private val PaneCornerInset = 16.dp
@@ -83,7 +83,7 @@ internal fun NotesScreen(
     viewModel: NotesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
+    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberDeadHatPaneScaffoldDirective())
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -150,11 +150,11 @@ internal fun NotesScreen(
         topBar = {
             when {
                 reordering -> {
-                    FlowTopBar(title = stringResource(R.string.notes_reorder_title), onBack = { reordering = false })
+                    DeadHatTopBar(title = stringResource(R.string.notes_reorder_title), onBack = { reordering = false })
                 }
 
                 selecting -> {
-                    FlowTopBar(
+                    DeadHatTopBar(
                         title = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                         onBack = ::exitSelection,
                         actions = {
@@ -169,7 +169,7 @@ internal fun NotesScreen(
                 }
 
                 else -> {
-                    FlowTopBar(
+                    DeadHatTopBar(
                         title = if (showingDetailAlone) "" else stringResource(R.string.notes_title),
                         onBack = if (showingDetailAlone) ::back else onBackClick,
                         actions = {
@@ -192,7 +192,7 @@ internal fun NotesScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) },
+        snackbarHost = { SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalDeadHatBottomInsets.current)) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
@@ -238,7 +238,7 @@ internal fun NotesScreen(
                                 }
                             val note = openNote
                             if (note == null) {
-                                FlowEmptyState(
+                                DeadHatEmptyState(
                                     title = stringResource(R.string.notes_pick_title),
                                     icon = Icons.Outlined.StickyNote2,
                                     modifier = paneModifier.fillMaxSize(),
@@ -256,14 +256,14 @@ internal fun NotesScreen(
                     },
                 )
             }
-            FlowSelectionToolbar(
+            DeadHatSelectionToolbar(
                 visible = selecting && selectedKeys.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) { delete(selectedNotes) },
-                        FlowSelectionAction(Icons.Outlined.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
-                        FlowSelectionAction(Icons.Default.SwapVert, stringResource(R.string.notes_reorder)) {
+                        DeadHatSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) { delete(selectedNotes) },
+                        DeadHatSelectionAction(Icons.Outlined.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
+                        DeadHatSelectionAction(Icons.Default.SwapVert, stringResource(R.string.notes_reorder)) {
                             exitSelection()
                             viewModel.startReordering()
                             reordering = true
@@ -276,7 +276,7 @@ internal fun NotesScreen(
 
     val editing = editingKey?.let { key -> state.all?.firstOrNull { it.key == key } }
     if (editing != null) {
-        FlowNoteEditorDialog(
+        DeadHatNoteEditorDialog(
             initialText = editing.text,
             title = stringResource(if (editing.kind == NoteKind.Video) R.string.note_video_title else R.string.note_channel_title),
             onSave = { text -> viewModel.save(editing, text) },

@@ -26,9 +26,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
-import app.deadhat.ui.components.shared.FlowActionButton
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
+import app.deadhat.ui.components.shared.DeadHatActionButton
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
 
 private val BarPadding = 20.dp
 private val BarSpacing = 12.dp
@@ -42,11 +42,11 @@ internal fun UpdateActionBar(
     onSecondary: () -> Unit,
 ) {
     Box(
-        Modifier.fillMaxWidth().padding(bottom = LocalFlowBottomInsets.current.contentBottom),
+        Modifier.fillMaxWidth().padding(bottom = LocalDeadHatBottomInsets.current.contentBottom),
         contentAlignment = Alignment.Center,
     ) {
         Row(
-            modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth().padding(BarPadding),
+            modifier = Modifier.widthIn(max = DeadHatMaxContentWidth).fillMaxWidth().padding(BarPadding),
             horizontalArrangement = Arrangement.spacedBy(BarSpacing, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -54,7 +54,7 @@ internal fun UpdateActionBar(
                 Text(stringResource(if (stage is UpdateStage.Downloading) R.string.cancel else R.string.update_not_now))
             }
             val action = stage.action()
-            FlowActionButton(
+            DeadHatActionButton(
                 text = action.label(),
                 onClick = onPrimary,
                 enabled = action.enabled,

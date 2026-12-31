@@ -14,8 +14,8 @@ import app.deadhat.R
 import app.deadhat.ui.components.settings.SettingEntry
 import app.deadhat.ui.components.settings.SettingsDestination
 import app.deadhat.ui.components.settings.SettingsListScope
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.SearchableSetting
 import app.deadhat.ui.screens.settings.index.SettingsIndex
 
@@ -63,7 +63,7 @@ internal fun SettingsListScope.searchResults(
 ) {
     if (results.isEmpty()) {
         item("search#empty") {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 title = stringResource(R.string.settings_search_no_results, query),
                 icon = Icons.Outlined.SearchOff,
             )
@@ -73,7 +73,7 @@ internal fun SettingsListScope.searchResults(
     group(key = "search#results") {
         results.forEach { result ->
             row(result.entry.key) { shape ->
-                FlowNavRow(
+                DeadHatNavRow(
                     title = result.title,
                     supportingText = result.breadcrumb,
                     onClick = { onResultClick(result.entry) },

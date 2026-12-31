@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.ui.components.library.LibraryNavigationRow
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
 import app.deadhat.ui.components.shared.MediaKind
 
 @Composable
@@ -27,7 +27,7 @@ internal fun LibrarySectionList(
     onNavigateToSavedShorts: () -> Unit,
     onNavigateToDownloads: () -> Unit,
 ) {
-    Column(modifier = Modifier.widthIn(max = FlowMaxContentWidth).padding(horizontal = 16.dp)) {
+    Column(modifier = Modifier.widthIn(max = DeadHatMaxContentWidth).padding(horizontal = 16.dp)) {
         LibrarySectionHeader(stringResource(R.string.library_section_header))
         LibrarySectionRow(LibrarySection.HISTORY, counts, onNavigateToHistory)
         if (separatePlaylistKinds) {

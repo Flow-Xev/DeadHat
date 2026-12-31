@@ -48,8 +48,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowActionButton
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
+import app.deadhat.ui.components.shared.DeadHatActionButton
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
 import app.deadhat.ui.components.shared.flowActionShape
 import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
@@ -62,7 +62,7 @@ private val Spacing = 12.dp
 private val CardPadding = 16.dp
 private val LabelWidth = 88.dp
 private val BarPadding = 20.dp
-private const val CLIP_LABEL = "Flow crash report"
+private const val CLIP_LABEL = "DeadHat crash report"
 
 /**
  * Shown instead of the app after a crash: what happened in plain terms first, the full report
@@ -92,7 +92,7 @@ fun CrashReportScreen(
                 Row(
                     modifier =
                         Modifier
-                            .widthIn(max = FlowMaxContentWidth)
+                            .widthIn(max = DeadHatMaxContentWidth)
                             .fillMaxWidth()
                             .navigationBarsPadding()
                             .padding(BarPadding),
@@ -114,7 +114,7 @@ fun CrashReportScreen(
                         )
                         Text(stringResource(R.string.crash_report), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                     }
-                    FlowActionButton(
+                    DeadHatActionButton(
                         text = stringResource(R.string.crash_continue),
                         onClick = onContinue,
                         modifier = Modifier.weight(1f),
@@ -125,7 +125,7 @@ fun CrashReportScreen(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
-                modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
+                modifier = Modifier.widthIn(max = DeadHatMaxContentWidth).fillMaxWidth(),
                 contentPadding = PagePadding,
                 verticalArrangement = Arrangement.spacedBy(Spacing),
             ) {

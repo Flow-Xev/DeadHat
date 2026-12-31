@@ -46,13 +46,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.deadhat.ui.components.shared.FlowModalSheetDefaults
-import app.deadhat.ui.components.shared.FlowRowGroup
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSheetHeader
+import app.deadhat.ui.components.shared.DeadHatModalSheetDefaults
+import app.deadhat.ui.components.shared.DeadHatRowGroup
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
 import app.deadhat.ui.components.shared.connectedButtonShapes
 import app.deadhat.ui.components.shared.flowRowGroupShape
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 import app.deadhat.ui.theme.amoledCardOutline
 import app.deadhat.ui.theme.isAmoledBlackBackground
 import kotlinx.coroutines.launch
@@ -105,7 +105,7 @@ fun QuickActionsSheet(
     onBack: (() -> Unit)? = null,
     content: @Composable ColumnScope.(QuickActionsSheetController) -> Unit,
 ) {
-    val sheetState = rememberFlowSheetState(skipPartiallyExpanded = false)
+    val sheetState = rememberDeadHatSheetState(skipPartiallyExpanded = false)
     val scope = rememberCoroutineScope()
     val latestOnDismiss by rememberUpdatedState(onDismiss)
     val controller =
@@ -133,8 +133,8 @@ fun QuickActionsSheet(
         properties = properties,
         shape = sheetShape,
         containerColor = if (amoled) MaterialTheme.colorScheme.surfaceContainer else BottomSheetDefaults.ContainerColor,
-        modifier = FlowModalSheetDefaults.modifier.amoledCardOutline(sheetShape),
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        modifier = DeadHatModalSheetDefaults.modifier.amoledCardOutline(sheetShape),
+        contentWindowInsets = DeadHatModalSheetDefaults.contentWindowInsets,
     ) {
         BackHandler(enabled = onBack != null) { onBack?.invoke() }
         Column(
@@ -198,7 +198,7 @@ fun QuickActionsPageHeader(
     onBack: () -> Unit,
     onClose: () -> Unit,
 ) {
-    FlowSheetHeader(
+    DeadHatSheetHeader(
         title = title,
         onClose = onClose,
         onBack = onBack,
@@ -302,8 +302,8 @@ fun QuickActionsGroup(
     rows: List<QuickActionRow>,
 ) {
     if (rows.isEmpty()) return
-    if (title != null) FlowSectionHeader(text = title)
-    FlowRowGroup {
+    if (title != null) DeadHatSectionHeader(text = title)
+    DeadHatRowGroup {
         rows.forEachIndexed { index, row ->
             key(row.key) { row.content(flowRowGroupShape(index = index, count = rows.size)) }
         }

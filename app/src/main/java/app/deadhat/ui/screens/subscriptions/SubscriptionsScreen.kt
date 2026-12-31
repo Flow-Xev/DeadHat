@@ -54,10 +54,10 @@ import app.deadhat.data.model.SubscriptionGroup
 import app.deadhat.data.model.Video
 import app.deadhat.data.shorts.queue.ShortsQueueSource
 import app.deadhat.ui.TabScrollEventBus
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
-import app.deadhat.ui.components.layout.topbar.FlowSearchTopBar
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatSearchTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
@@ -165,7 +165,7 @@ fun SubscriptionsScreen(
     Scaffold(
         topBar = {
             if (isManagingSubs) {
-                FlowSearchTopBar(
+                DeadHatSearchTopBar(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
                     onClose = {
@@ -218,7 +218,7 @@ fun SubscriptionsScreen(
                     },
                 )
             } else {
-                FlowTopBar(
+                DeadHatTopBar(
                     title = stringResource(R.string.top_bar_subscriptions_title),
                     actions = {
                         IconButton(onClick = { viewModel.toggleViewMode() }) {
@@ -242,7 +242,7 @@ fun SubscriptionsScreen(
             }
         },
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalDeadHatBottomInsets.current))
         },
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),

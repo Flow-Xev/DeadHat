@@ -30,7 +30,7 @@ import javax.inject.Singleton
 /**
  * Finds video and audio files in the download folders, and the playlist and album folders inside
  * them, that the database does not know about (after a reinstall or a database wipe, for example)
- * and records them as completed downloads, so they show in Downloads and play offline. A file Flow
+ * and records them as completed downloads, so they show in Downloads and play offline. A file DeadHat
  * tagged comes back under its real video id, and a finished download whose file had gone missing
  * is pointed at it. Files already recorded are skipped, so it is safe to run repeatedly.
  */
@@ -49,7 +49,7 @@ class DownloadRecoveryScanner
         private var scannedWith: StorageAccess? = null
 
         /**
-         * Whether a scan could find something the last one couldn't: none has run yet, or Flow may now
+         * Whether a scan could find something the last one couldn't: none has run yet, or DeadHat may now
          * read more shared storage, as after the viewer grants media access.
          */
         fun needsScan(): Boolean = scannedWith != StorageAccess.read(context)

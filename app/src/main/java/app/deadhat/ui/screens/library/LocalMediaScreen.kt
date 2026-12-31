@@ -48,20 +48,20 @@ import app.deadhat.R
 import app.deadhat.data.localmedia.LocalMediaItem
 import app.deadhat.data.localmedia.toMusicTrack
 import app.deadhat.data.localmedia.toVideo
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.library.LibraryKindHeader
 import app.deadhat.ui.components.library.LibrarySelection
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowSelectionAction
-import app.deadhat.ui.components.shared.FlowSelectionToolbar
-import app.deadhat.ui.components.shared.FlowSidePanes
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatSelectionAction
+import app.deadhat.ui.components.shared.DeadHatSelectionToolbar
+import app.deadhat.ui.components.shared.DeadHatSidePanes
 import app.deadhat.ui.components.shared.MediaKind
 import app.deadhat.ui.components.shared.dismissKeyboardOnPress
 import app.deadhat.ui.components.shared.flowGridColumns
 import app.deadhat.ui.components.shared.quickactions.QuickActionUndo
 import app.deadhat.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import app.deadhat.ui.components.shared.rememberFlowPaneState
+import app.deadhat.ui.components.shared.rememberDeadHatPaneState
 import app.deadhat.ui.components.shared.shareMediaFiles
 import app.deadhat.ui.screens.music.sharedMusicPlayerViewModel
 
@@ -183,7 +183,7 @@ fun LocalMediaScreen(
         if (selectionMode) exitSelection() else viewModel.openFolder(null)
     }
 
-    val panes = rememberFlowPaneState()
+    val panes = rememberDeadHatPaneState()
     val twoPaneFolders = state.selection.view == LocalView.FOLDERS && panes.showsSidePane
     val searching =
         state.selection.filters.query
@@ -283,11 +283,11 @@ fun LocalMediaScreen(
                         }
 
                         state.isLoading -> {
-                            FlowLoadingIndicator()
+                            DeadHatLoadingIndicator()
                         }
 
                         state.failed -> {
-                            FlowErrorState(error = stringResource(R.string.local_load_failed), onRetry = viewModel::refresh)
+                            DeadHatErrorState(error = stringResource(R.string.local_load_failed), onRetry = viewModel::refresh)
                         }
 
                         else -> {
@@ -312,7 +312,7 @@ fun LocalMediaScreen(
                                 )
                             }
                             if (twoPaneFolders) {
-                                FlowSidePanes(
+                                DeadHatSidePanes(
                                     panes = panes,
                                     sidePaneWidth = FolderPaneWidth,
                                     sidePane = { LocalFolderList(state, isVideos, onOpenFolder = viewModel::openFolder) },
@@ -325,19 +325,19 @@ fun LocalMediaScreen(
                     }
                 }
             }
-            FlowSelectionToolbar(
+            DeadHatSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.QueuePlayNext, stringResource(R.string.add_to_queue)) {
+                        DeadHatSelectionAction(Icons.Outlined.QueuePlayNext, stringResource(R.string.add_to_queue)) {
                             state.items.filter { it.mediaId in selectedIds }.forEach(fileActions.onAddToQueue)
                             exitSelection()
                         },
-                        FlowSelectionAction(Icons.Outlined.Share, stringResource(R.string.share)) {
+                        DeadHatSelectionAction(Icons.Outlined.Share, stringResource(R.string.share)) {
                             shareFiles(state.items.filter { it.mediaId in selectedIds })
                         },
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
+                        DeadHatSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
                             deleteFiles(state.items.filter { it.mediaId in selectedIds })
                         },
                     ),
@@ -362,7 +362,7 @@ private fun LocalMediaTopBar(
     onToggleGrid: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    FlowTopBar(
+    DeadHatTopBar(
         title = title,
         onBack = onBack,
         actions = {
@@ -370,7 +370,7 @@ private fun LocalMediaTopBar(
                 IconButton(
                     onClick = onSelectAll,
                 ) { Icon(Icons.Default.SelectAll, contentDescription = stringResource(R.string.select_all)) }
-                return@FlowTopBar
+                return@DeadHatTopBar
             }
             if (showGridToggle) {
                 IconButton(onClick = onToggleGrid) {

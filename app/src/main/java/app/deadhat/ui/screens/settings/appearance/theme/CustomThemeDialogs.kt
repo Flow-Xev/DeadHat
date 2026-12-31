@@ -17,10 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.theme.CustomTheme
 import app.deadhat.ui.theme.ThemeCatalog
 import app.deadhat.ui.theme.ThemeCatalogEntry
@@ -46,7 +46,7 @@ internal fun ThemeNameDialog(
     var pickingBase by rememberSaveable { mutableStateOf(false) }
     val trimmed = name.trim()
 
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -59,7 +59,7 @@ internal fun ThemeNameDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (palettes != null) {
-                    FlowNavRow(
+                    DeadHatNavRow(
                         title = stringResource(R.string.settings_custom_theme_start_from),
                         supportingText = stringResource(ThemeCatalog.nameRes(base)),
                         leadingIcon = Icons.Outlined.Palette,
@@ -76,9 +76,9 @@ internal fun ThemeNameDialog(
     )
 
     if (pickingBase && palettes != null) {
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.settings_custom_theme_start_from),
-            options = palettes.map { FlowChoice(it.mode, stringResource(it.nameRes), stringResource(it.descriptionRes)) },
+            options = palettes.map { DeadHatChoice(it.mode, stringResource(it.nameRes), stringResource(it.descriptionRes)) },
             selected = base,
             onSelect = { base = it },
             onDismiss = { pickingBase = false },
@@ -92,7 +92,7 @@ internal fun DeleteThemeDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_custom_theme_delete_title, name)) },
         text = { Text(stringResource(R.string.settings_custom_theme_delete_body)) },

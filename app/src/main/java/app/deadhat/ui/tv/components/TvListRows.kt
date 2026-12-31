@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import app.deadhat.ui.components.shared.FlowSwitch
+import app.deadhat.ui.components.shared.DeadHatSwitch
 
 /** Selectable option row for TV pickers (quality, speed, tracks, chapters, …). */
 @Composable
@@ -96,7 +96,7 @@ fun TvToggleRow(
                     )
                 }
             }
-            FlowSwitch(checked = checked, onCheckedChange = null)
+            DeadHatSwitch(checked = checked, onCheckedChange = null)
         }
     }
 }

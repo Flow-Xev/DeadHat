@@ -9,7 +9,7 @@ import app.deadhat.data.local.CachedHomeVideo
 import app.deadhat.data.local.HomeFeedCacheRepository
 import app.deadhat.data.local.ViewHistory
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.InteractionType
 import app.deadhat.data.repository.YouTubeRepository
 import app.deadhat.data.stats.VideoStatsRecorder
@@ -336,7 +336,7 @@ internal class WatchSessionTracker(
         lastReportedVideoId = video.id
 
         // Engine-scope dispatch: survives ViewModel teardown.
-        FlowNeuroEngine.onVideoInteractionAsync(
+        DeadHatNeuroEngine.onVideoInteractionAsync(
             context,
             video,
             signal.type,

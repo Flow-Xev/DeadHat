@@ -12,7 +12,7 @@ private const val ANY = "*/*"
 private val CsvTypes = arrayOf("text/comma-separated-values", "text/csv", "text/plain")
 private val ZipTypes = arrayOf(ZIP, BINARY, ANY)
 
-/** Something Flow can export, with the file type and name the system save dialog is offered. */
+/** Something DeadHat can export, with the file type and name the system save dialog is offered. */
 enum class ExportKind(
     @StringRes val titleRes: Int,
     @StringRes val descriptionRes: Int,
@@ -53,7 +53,7 @@ enum class ExportKind(
 }
 
 /**
- * Something Flow can import, and the file types the system picker should offer for it. With
+ * Something DeadHat can import, and the file types the system picker should offer for it. With
  * [takesSeveralFiles], the picker lets the viewer choose several files that make up one import.
  */
 enum class ImportKind(
@@ -62,7 +62,7 @@ enum class ImportKind(
     val mimeTypes: Array<String>,
     val takesSeveralFiles: Boolean = false,
 ) {
-    FLOW_BACKUP(R.string.import_flow_backup_item_title, R.string.import_flow_backup_desc, arrayOf(JSON, ZIP, BINARY, ANY)),
+    FLOW_BACKUP(R.string.import_deadhat_backup_item_title, R.string.import_deadhat_backup_desc, arrayOf(JSON, ZIP, BINARY, ANY)),
     MASTER(R.string.import_master_backup_title, R.string.import_master_backup_desc, ZipTypes),
     ENGINE(R.string.import_engine_data, R.string.import_engine_data_desc, arrayOf(JSON)),
     MUSIC_BRAIN(R.string.import_music_brain_title, R.string.import_music_brain_desc, arrayOf(JSON)),
@@ -99,7 +99,7 @@ enum class ImportKind(
         coordinator: BackupCoordinator,
         uri: Uri,
     ) = when (this) {
-        FLOW_BACKUP -> coordinator.importFlowBackup(uri)
+        FLOW_BACKUP -> coordinator.importDeadHatBackup(uri)
         MASTER -> coordinator.importMasterEverything(uri)
         ENGINE -> coordinator.importEngine(uri)
         MUSIC_BRAIN -> coordinator.importMusicBrain(uri)

@@ -17,7 +17,7 @@ import app.deadhat.data.localmedia.LocalSubtitles
 import app.deadhat.data.model.Comment
 import app.deadhat.data.model.Video
 import app.deadhat.data.music.model.MusicTrack
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.repository.LiveChatRepository
 import app.deadhat.data.repository.SponsorBlockRepository
 import app.deadhat.data.repository.YouTubeRepository
@@ -143,9 +143,9 @@ internal class VideoPlayerViewModelHarness(
         mockkObject(PlayerDiagnostics)
         every { PlayerDiagnostics.logWarning(any(), any()) } just Runs
 
-        mockkObject(FlowNeuroEngine.Companion)
-        coEvery { FlowNeuroEngine.onVideoInteraction(any<Context>(), any(), any(), any()) } just Runs
-        every { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
+        mockkObject(DeadHatNeuroEngine.Companion)
+        coEvery { DeadHatNeuroEngine.onVideoInteraction(any<Context>(), any(), any(), any()) } just Runs
+        every { DeadHatNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
 
         every { context.applicationContext } returns context
         every { context.getString(any()) } answers { "res:${firstArg<Int>()}" }

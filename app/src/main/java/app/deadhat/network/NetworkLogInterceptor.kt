@@ -2,8 +2,8 @@ package app.deadhat.network
 
 import android.os.SystemClock
 import android.util.Log
-import app.deadhat.utils.FlowLogger
-import app.deadhat.utils.FlowTrace
+import app.deadhat.utils.DeadHatLogger
+import app.deadhat.utils.DeadHatTrace
 import okhttp3.Headers
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
@@ -58,7 +58,7 @@ internal object NetworkLogInterceptor : Interceptor {
         )
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        if (!FlowLogger.isEnabled) return chain.proceed(chain.request())
+        if (!DeadHatLogger.isEnabled) return chain.proceed(chain.request())
         val request = chain.request()
         val what = describe(request)
         val tag = tagFor(request.url)
@@ -90,12 +90,12 @@ internal object NetworkLogInterceptor : Interceptor {
         val host = url.host
         val path = url.encodedPath
         return when {
-            path.contains("/youtubei/") || host.contains("youtubei") -> FlowTrace.INNERTUBE
+            path.contains("/youtubei/") || host.contains("youtubei") -> DeadHatTrace.INNERTUBE
 
-            host.endsWith("googlevideo.com") -> FlowTrace.YOUTUBE
+            host.endsWith("googlevideo.com") -> DeadHatTrace.YOUTUBE
 
             host.endsWith("youtube.com") || host.endsWith("youtu.be") || host.endsWith("ytimg.com") ||
-                host.endsWith("youtube-nocookie.com") || host.endsWith("googleapis.com") -> FlowTrace.YOUTUBE
+                host.endsWith("youtube-nocookie.com") || host.endsWith("googleapis.com") -> DeadHatTrace.YOUTUBE
 
             else -> TAG
         }

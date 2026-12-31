@@ -34,9 +34,9 @@ import app.deadhat.data.local.LocalDataManager.AutoBackupFrequency
 import app.deadhat.data.local.LocalDataManager.AutoBackupType
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.SettingsTabs
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowProgressBanner
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatProgressBanner
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -161,10 +161,10 @@ internal fun BackupScreen(
             running = operation is BackupOperation.Running,
             frequencyOptions =
                 listOf(
-                    FlowToggleOption(AutoBackupFrequency.NONE, stringResource(R.string.auto_backup_frequency_none)),
-                    FlowToggleOption(AutoBackupFrequency.DAILY, stringResource(R.string.auto_backup_frequency_daily)),
-                    FlowToggleOption(AutoBackupFrequency.WEEKLY, stringResource(R.string.auto_backup_frequency_weekly)),
-                    FlowToggleOption(AutoBackupFrequency.MONTHLY, stringResource(R.string.auto_backup_frequency_monthly)),
+                    DeadHatToggleOption(AutoBackupFrequency.NONE, stringResource(R.string.auto_backup_frequency_none)),
+                    DeadHatToggleOption(AutoBackupFrequency.DAILY, stringResource(R.string.auto_backup_frequency_daily)),
+                    DeadHatToggleOption(AutoBackupFrequency.WEEKLY, stringResource(R.string.auto_backup_frequency_weekly)),
+                    DeadHatToggleOption(AutoBackupFrequency.MONTHLY, stringResource(R.string.auto_backup_frequency_monthly)),
                 ),
             typeLabels =
                 mapOf(
@@ -181,20 +181,20 @@ internal fun BackupScreen(
         snackbarHostState = snackbarHostState,
         header = {
             Column {
-                FlowConnectedToggleGroup(
+                DeadHatConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(
+                            DeadHatToggleOption(
                                 SettingsTabs.BACKUP_EXPORT,
                                 stringResource(R.string.settings_backup_tab_export),
                                 Icons.Outlined.FileUpload,
                             ),
-                            FlowToggleOption(
+                            DeadHatToggleOption(
                                 SettingsTabs.BACKUP_IMPORT,
                                 stringResource(R.string.settings_backup_tab_import),
                                 Icons.Outlined.FileDownload,
                             ),
-                            FlowToggleOption(
+                            DeadHatToggleOption(
                                 SettingsTabs.BACKUP_AUTO,
                                 stringResource(R.string.settings_backup_tab_auto),
                                 Icons.Outlined.Schedule,
@@ -205,7 +205,7 @@ internal fun BackupScreen(
                     modifier = Modifier.padding(bottom = HeaderSpacing),
                 )
                 (operation as? BackupOperation.Running)?.let { running ->
-                    FlowProgressBanner(
+                    DeadHatProgressBanner(
                         headline = running.headline,
                         current = running.current,
                         total = running.total,

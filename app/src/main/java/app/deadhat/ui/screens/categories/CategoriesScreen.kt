@@ -39,13 +39,13 @@ import app.deadhat.ui.components.categories.CategoryPagedGrid
 import app.deadhat.ui.components.categories.CategoryShelfPage
 import app.deadhat.ui.components.categories.CategorySubTabMenu
 import app.deadhat.ui.components.categories.CategoryTabBar
-import app.deadhat.ui.components.layout.navigation.FlowTab
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.navigation.DeadHatTab
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.rememberFeedGridLayout
 import app.deadhat.ui.components.shared.FeedGridSkeleton
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowErrorState
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatErrorState
 import app.deadhat.utils.RegionCatalog
 
 /**
@@ -70,7 +70,7 @@ fun CategoriesScreen(
 
     val shelfState = rememberLazyGridState()
     val gridState = rememberLazyGridState()
-    OnTabReselected(FlowTab.Explore.route) {
+    OnTabReselected(DeadHatTab.Explore.route) {
         val isGridSection =
             uiState.sectionKind == ExploreSectionKind.CHART || uiState.sectionKind == ExploreSectionKind.GRID
         if (uiState.openShelfTitle == null && isGridSection) gridState.animateScrollToItem(0) else shelfState.animateScrollToItem(0)
@@ -80,7 +80,7 @@ fun CategoriesScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = uiState.openShelfTitle ?: stringResource(R.string.categories_title),
                 onBack = uiState.openShelfTitle?.let { { viewModel.closeShelf() } },
                 actions = {
@@ -131,7 +131,7 @@ fun CategoriesScreen(
                     }
 
                     uiState.error != null -> {
-                        FlowErrorState(error = uiState.error!!, onRetry = viewModel::refresh)
+                        DeadHatErrorState(error = uiState.error!!, onRetry = viewModel::refresh)
                     }
 
                     uiState.sectionKind == ExploreSectionKind.CHART -> {
@@ -174,8 +174,8 @@ fun CategoriesScreen(
     }
 
     if (showRegionDialog) {
-        val regionOptions = remember { RegionCatalog.sorted().map { (code, name) -> FlowChoice(code, name) } }
-        FlowChoiceDialog(
+        val regionOptions = remember { RegionCatalog.sorted().map { (code, name) -> DeadHatChoice(code, name) } }
+        DeadHatChoiceDialog(
             title = stringResource(R.string.settings_region_dialog_title),
             options = regionOptions,
             selected = trendingRegion,

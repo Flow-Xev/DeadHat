@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.local.ContentType
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 
 /**
  * The type chips above the results, in the order YouTube shows them — Shorts second, so the one
@@ -40,7 +40,7 @@ fun SearchFilterBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(types) { type ->
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = stringResource(type.labelRes()),
                 selected = selected == type,
                 onClick = { onContentTypeSelected(type) },

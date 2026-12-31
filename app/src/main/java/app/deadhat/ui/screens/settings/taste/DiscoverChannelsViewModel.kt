@@ -8,7 +8,7 @@ import app.deadhat.data.local.SubscriptionRepository
 import app.deadhat.data.model.Channel
 import app.deadhat.data.paging.ChannelSearch
 import app.deadhat.data.recommendation.ChannelMemoryRepository
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.RememberedChannel
 import app.deadhat.data.repository.ChannelAvatarRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -64,7 +64,7 @@ internal class DiscoverChannelsViewModel
 
         private val local =
             flow {
-                val brain = FlowNeuroEngine.getBrainSnapshot()
+                val brain = DeadHatNeuroEngine.getBrainSnapshot()
                 val topics =
                     (
                         brain.preferredTopics +

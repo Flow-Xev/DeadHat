@@ -35,7 +35,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.data.backup.BackupOperation
 import app.deadhat.data.backup.ImportKind
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
 import app.deadhat.ui.utils.LocalWindowSizeClass
 import app.deadhat.ui.utils.isExpandedWidth
 import kotlinx.coroutines.launch
@@ -116,7 +116,7 @@ fun OnboardingScreen(
                 val besideList = LocalWindowSizeClass.current.isExpandedWidth && state.step.showsProgress
                 Box(Modifier.fillMaxWidth(), contentAlignment = if (besideList) Alignment.CenterEnd else Alignment.Center) {
                     OnboardingBottomBar(
-                        modifier = Modifier.widthIn(max = FlowMaxContentWidth),
+                        modifier = Modifier.widthIn(max = DeadHatMaxContentWidth),
                         state = state,
                         onBack = { viewModel.back() },
                         onNext = {

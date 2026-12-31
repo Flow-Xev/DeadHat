@@ -12,7 +12,7 @@ import app.deadhat.data.localmedia.LocalMediaIds
 import app.deadhat.data.localmedia.LocalSubtitles
 import app.deadhat.data.model.SponsorBlockSegment
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.InteractionType
 import app.deadhat.data.repository.SponsorBlockRepository
 import app.deadhat.data.repository.YouTubeRepository
@@ -226,7 +226,7 @@ internal class PlaybackSessionApplier(
     private fun recordWatchClick(video: Video) {
         scope.launch(ioDispatcher) {
             try {
-                FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.CLICK)
+                DeadHatNeuroEngine.onVideoInteraction(context, video, InteractionType.CLICK)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to record interaction", e)
             }
@@ -537,7 +537,7 @@ internal class PlaybackSessionApplier(
                 .orEmpty()
                 .ifBlank { e.javaClass.simpleName }
         withContext(Dispatchers.Main) {
-            runCatching { Toast.makeText(context, context.getString(R.string.flow_ai_chapters_failed, reason), Toast.LENGTH_LONG).show() }
+            runCatching { Toast.makeText(context, context.getString(R.string.deadhat_ai_chapters_failed, reason), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -619,7 +619,7 @@ internal class PlaybackSessionApplier(
 
     /**
      * Adds the subtitle file at [uri] to the device file or download that is playing and remembers
-     * it for that video; false when it is not a subtitle file Flow can read.
+     * it for that video; false when it is not a subtitle file DeadHat can read.
      */
     suspend fun addSubtitleFile(uri: Uri): Boolean {
         val videoId = playerManager.playerState.value.currentVideoId ?: return false

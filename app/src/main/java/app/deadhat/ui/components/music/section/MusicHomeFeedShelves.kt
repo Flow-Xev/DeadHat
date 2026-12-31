@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -383,7 +383,7 @@ internal fun LazyListScope.newReleases(
 }
 
 /**
- * The titles InnerTube's dynamic home shares with shelves Flow already renders itself.
+ * The titles InnerTube's dynamic home shares with shelves DeadHat already renders itself.
  */
 internal fun String.isDuplicateOfADedicatedShelf(): Boolean =
     listOf(

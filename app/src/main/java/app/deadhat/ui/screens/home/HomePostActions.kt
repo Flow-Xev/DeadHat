@@ -38,7 +38,7 @@ import app.deadhat.account.AccountActions
 import app.deadhat.data.model.Comment
 import app.deadhat.innertube.YouTube
 import app.deadhat.innertube.pages.renderer.CommunityPost
-import app.deadhat.ui.components.shared.FlowCommentsBottomSheet
+import app.deadhat.ui.components.shared.DeadHatCommentsBottomSheet
 import app.deadhat.ui.components.shared.rememberCommentPoster
 import kotlinx.coroutines.launch
 
@@ -163,7 +163,7 @@ internal fun HomePostCommentsSheet(
     viewModel: HomeViewModel,
 ) {
     if (activePost == null) return
-    FlowCommentsBottomSheet(
+    DeadHatCommentsBottomSheet(
         comments = comments,
         isLoading = isLoading,
         onDismiss = viewModel::closePostComments,

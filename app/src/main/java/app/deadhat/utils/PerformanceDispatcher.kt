@@ -1,8 +1,8 @@
 /*
- * Copyright (C) 2026 Flow | A-EDev
+ * Copyright (C) 2026 DeadHat | A-EDev
  *
  *
- * Flow is free software: you can redistribute it and/or modify
+ * DeadHat is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * any later version.

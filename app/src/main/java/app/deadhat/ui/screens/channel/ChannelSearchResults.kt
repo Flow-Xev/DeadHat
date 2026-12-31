@@ -23,8 +23,8 @@ import app.deadhat.R
 import app.deadhat.data.local.HomeFeedColumns
 import app.deadhat.data.model.Video
 import app.deadhat.ui.components.rememberFeedGridLayout
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.card.MediaVideoCard
 import app.deadhat.ui.components.shared.card.VideoCardLayout
 import app.deadhat.ui.components.shared.rememberFeedGridPlan
@@ -48,7 +48,7 @@ internal fun ChannelSearchResults(
                         .fillMaxSize()
                         .padding(top = topInset),
                 contentAlignment = Alignment.Center,
-            ) { FlowLoadingIndicator() }
+            ) { DeadHatLoadingIndicator() }
         }
 
         uiState.searchErrorLog != null -> {
@@ -75,7 +75,7 @@ internal fun ChannelSearchResults(
                         .padding(top = topInset),
                 contentAlignment = Alignment.Center,
             ) {
-                FlowEmptyState(title = stringResource(R.string.channel_search_no_results, uiState.searchQuery))
+                DeadHatEmptyState(title = stringResource(R.string.channel_search_no_results, uiState.searchQuery))
             }
         }
 

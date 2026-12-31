@@ -47,9 +47,9 @@ import app.deadhat.data.model.VideoCollaborator
 import app.deadhat.notification.UpcomingVideoReminderWorker
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
 import app.deadhat.ui.components.shared.ChannelAvatarStack
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.components.shared.MediaThumbnail
 import app.deadhat.ui.components.shared.SaveVideoSheet
 import app.deadhat.ui.components.shared.card.LocalVideoCardPreferences
@@ -286,7 +286,7 @@ private fun channelRow(
     }
 
     return QuickActionRow("channel") { shape ->
-        FlowNavRow(
+        DeadHatNavRow(
             title = channelLabel,
             onClick = {
                 if (isCollaboration) {
@@ -311,11 +311,11 @@ private fun channelRow(
                 } else {
                     {
                         val toggle = { viewModel.toggleSubscription(video.channelId, video.channelName, video.channelThumbnailUrl) }
-                        FlowSubscribeButton(
+                        DeadHatSubscribeButton(
                             isSubscribed = video.channelId in subscribedChannelIds,
                             onSubscribeClick = toggle,
                             onUnsubscribeClick = toggle,
-                            size = FlowSubscribeButtonSize.Compact,
+                            size = DeadHatSubscribeButtonSize.Compact,
                         )
                     }
                 },
@@ -343,7 +343,7 @@ private fun feedRows(
             onDismiss()
         },
         QuickActionRow("watched") { shape ->
-            FlowNavRow(
+            DeadHatNavRow(
                 title = stringResource(if (isWatched) R.string.mark_as_unwatched else R.string.mark_as_watched),
                 leadingIcon = if (isWatched) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
                 onClick = {
@@ -383,7 +383,7 @@ private fun moreRows(
     val downloadedLabel = stringResource(R.string.downloaded)
     return listOf(
         QuickActionRow("download") { shape ->
-            FlowNavRow(
+            DeadHatNavRow(
                 title = if (isDownloaded) downloadedLabel else stringResource(R.string.download),
                 leadingIcon = if (isDownloaded) Icons.Filled.CheckCircle else Icons.Outlined.Download,
                 onClick = {
@@ -404,7 +404,7 @@ private fun moreRows(
             }
         },
         QuickActionRow("details") { shape ->
-            FlowNavRow(
+            DeadHatNavRow(
                 title = stringResource(R.string.details_metadata),
                 leadingIcon = Icons.Outlined.Info,
                 onClick = onOpenDetails,
@@ -424,7 +424,7 @@ internal fun actionRow(
     onClick: () -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowNavRow(
+        DeadHatNavRow(
             title = title,
             supportingText = supporting,
             leadingIcon = icon,

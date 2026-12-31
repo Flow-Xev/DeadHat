@@ -31,18 +31,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.data.music.model.PlaylistDetails
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.common.rememberMusicCollectionColorScheme
 import app.deadhat.ui.components.music.sheet.LocalMusicMenus
 import app.deadhat.ui.components.music.sheet.musicCollectionShareUrl
 import app.deadhat.ui.components.music.sheet.toCollectionActionItem
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowSelectionToolbar
-import app.deadhat.ui.components.shared.FlowSidePanes
-import app.deadhat.ui.components.shared.FlowSortChip
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatSelectionToolbar
+import app.deadhat.ui.components.shared.DeadHatSidePanes
+import app.deadhat.ui.components.shared.DeadHatSortChip
 import app.deadhat.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import app.deadhat.ui.components.shared.rememberFlowPaneState
+import app.deadhat.ui.components.shared.rememberDeadHatPaneState
 import app.deadhat.ui.components.shared.rememberReorderableLazyListState
 import app.deadhat.ui.components.shared.rememberShareLinksWithoutText
 import app.deadhat.utils.PLAYLIST_FILE_MIME_TYPE
@@ -89,16 +89,16 @@ fun MusicCollectionScreen(
         }
 
         state.isLoading -> {
-            FlowLoadingIndicator()
+            DeadHatLoadingIndicator()
         }
 
         else -> {
             Scaffold(
-                topBar = { FlowTopBar(title = "", onBack = callbacks.onBackClick) },
+                topBar = { DeadHatTopBar(title = "", onBack = callbacks.onBackClick) },
                 contentWindowInsets = WindowInsets(0.dp),
                 containerColor = MaterialTheme.colorScheme.background,
             ) { padding ->
-                FlowErrorState(
+                DeadHatErrorState(
                     error = stringResource(R.string.error_failed_to_load_playlist),
                     onRetry = viewModel::retry,
                     modifier = Modifier.padding(padding),
@@ -134,7 +134,7 @@ private fun CollectionContent(
     var selectedKeys by rememberSaveable { mutableStateOf<Set<String>?>(null) }
     val isSearching = searchQuery != null
     val listState = rememberLazyListState()
-    val panes = rememberFlowPaneState()
+    val panes = rememberDeadHatPaneState()
     val twoPane = panes.showsSidePane
 
     val sorted =
@@ -234,7 +234,7 @@ private fun CollectionContent(
                 ),
         )
     val sortChip: @Composable () -> Unit = {
-        FlowSortChip(
+        DeadHatSortChip(
             options = MusicSortOrder.availableFor(state.kind, state.addedAt.isNotEmpty(), details.tracks.any { it.album.isNotBlank() }),
             selected = sortOrder,
             default = MusicSortOrder.COLLECTION,
@@ -316,7 +316,7 @@ private fun CollectionContent(
                         onReachedEnd = { if (state.showsSuggestions && !isSearching) viewModel.requestSuggestions() },
                     )
                 }
-                FlowSidePanes(
+                DeadHatSidePanes(
                     panes = panes,
                     sidePaneWidth = HeaderPaneWidth,
                     sidePane = { MusicCollectionHeaderPane(headerState, headerActions) },
@@ -339,7 +339,7 @@ private fun CollectionContent(
                         }
                     },
                 )
-                FlowSelectionToolbar(
+                DeadHatSelectionToolbar(
                     visible = selected != null && selected.isNotEmpty(),
                     summary = pluralStringResource(R.plurals.selected_count_template, selected?.size ?: 0, selected?.size ?: 0),
                     actions =

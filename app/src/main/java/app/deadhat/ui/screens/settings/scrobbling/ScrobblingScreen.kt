@@ -24,7 +24,7 @@ import app.deadhat.ui.components.settings.SettingsGroupScope
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.ScrobblingIndex
 
 /** Last.fm, Libre.fm and ListenBrainz accounts, the viewer's own Last.fm key, and what gets sent. */
@@ -163,7 +163,7 @@ private fun SettingsGroupScope.account(
                 !ready -> labels.needsKey
                 else -> labels.notSignedIn
             }
-        FlowNavRow(
+        DeadHatNavRow(
             title = stringResource(ScrobblingIndex.account(service).title),
             supportingText = value,
             enabled = account != null || ready,

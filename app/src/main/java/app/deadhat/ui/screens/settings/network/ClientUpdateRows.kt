@@ -35,9 +35,9 @@ import app.deadhat.innertube.update.ClientUpdateSettings
 import app.deadhat.innertube.update.ClientUpdateWorker
 import app.deadhat.innertube.update.ClientUpdater
 import app.deadhat.ui.components.settings.SettingsGroupScope
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import kotlinx.coroutines.launch
 
 /** Rows for the "YouTube client updates" group: mode, new-feature policy, manual check, reset. */
@@ -62,7 +62,7 @@ private fun ModeRow(shape: Shape) {
     remember { ClientUpdateSettings.ensureLoaded() }
     val cfg by ClientUpdateSettings.state.collectAsStateWithLifecycle()
     var dialog by rememberSaveable { mutableStateOf(false) }
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(R.string.client_updates_mode_title),
         supportingText = stringResource(modeLabel(cfg.mode)),
         leadingIcon = Icons.Outlined.SystemUpdateAlt,
@@ -71,10 +71,10 @@ private fun ModeRow(shape: Shape) {
         onClick = { dialog = true },
     )
     if (dialog) {
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.client_updates_mode_title),
             description = stringResource(R.string.client_updates_mode_body),
-            options = ClientUpdateMode.entries.map { FlowChoice(it, stringResource(modeLabel(it))) },
+            options = ClientUpdateMode.entries.map { DeadHatChoice(it, stringResource(modeLabel(it))) },
             selected = cfg.mode,
             onSelect = { mode ->
                 ClientUpdateSettings.update { it.copy(mode = mode) }
@@ -90,7 +90,7 @@ private fun ModeRow(shape: Shape) {
 private fun FeaturesRow(shape: Shape) {
     val cfg by ClientUpdateSettings.state.collectAsStateWithLifecycle()
     val waiting = cfg.pending.values.sumOf { it.size }
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(R.string.client_updates_features_title),
         supportingText =
             when {
@@ -126,14 +126,14 @@ private fun CheckRow(shape: Shape) {
         } else {
             stringResource(R.string.client_updates_last, DateUtils.getRelativeTimeSpanString(cfg.lastCheck).toString())
         }
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(R.string.client_updates_check_title),
         supportingText = if (busy) stringResource(R.string.client_updates_checking) else result ?: idle,
         leadingIcon = Icons.Outlined.Refresh,
         showChevron = false,
         shape = shape,
         onClick = {
-            if (busy) return@FlowNavRow
+            if (busy) return@DeadHatNavRow
             scope.launch {
                 busy = true
                 val report = ClientUpdater.check(apply = true)
@@ -157,7 +157,7 @@ private fun ResetRow(shape: Shape) {
     val cfg by ClientUpdateSettings.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var confirm by rememberSaveable { mutableStateOf(false) }
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(R.string.client_updates_reset_title),
         supportingText =
             stringResource(
@@ -192,7 +192,7 @@ private fun LogRow(shape: Shape) {
     val cfg by ClientUpdateSettings.state.collectAsStateWithLifecycle()
     var open by rememberSaveable { mutableStateOf(false) }
     val probation = cfg.probation
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(R.string.client_updates_log_title),
         supportingText =
             if (probation != null) {

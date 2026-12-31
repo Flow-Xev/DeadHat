@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import app.deadhat.R
 import app.deadhat.data.local.dao.DownloadCollectionSummary
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 import app.deadhat.ui.components.shared.animateMediaListItem
 
 /**
@@ -65,7 +65,7 @@ internal fun RemoveDownloadCollectionDialog(
     onKeepFiles: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.download_collection_remove_title, title)) },
         text = { Text(stringResource(R.string.download_collection_remove_body)) },

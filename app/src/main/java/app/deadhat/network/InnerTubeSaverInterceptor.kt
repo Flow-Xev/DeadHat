@@ -117,7 +117,7 @@ object InnerTubeSaverInterceptor : Interceptor {
             .protocol(okhttp3.Protocol.HTTP_2)
             .code(e.code)
             .message(e.message.ifEmpty { "OK" })
-            .header("X-Flow-Saved", "1")
+            .header("X-DeadHat-Saved", "1")
             .header("Content-Type", e.type ?: "application/json; charset=utf-8")
             .body(e.bytes.toResponseBody((e.type ?: "application/json; charset=utf-8").toMediaTypeOrNull()))
             .build()

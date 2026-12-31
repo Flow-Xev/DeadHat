@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.data.model.Channel
 import app.deadhat.ui.components.shared.ChannelAvatarImage
 import app.deadhat.ui.components.shared.ChannelGroupBadge
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.components.shared.titleMarquee
 
 private val RowPadding = 12.dp
@@ -85,7 +85,7 @@ internal fun SubscriptionManagerItem(
             }
         }
 
-        FlowSubscribeButton(
+        DeadHatSubscribeButton(
             isSubscribed = true,
             onSubscribeClick = {},
             isNotificationsEnabled = isNotificationsEnabled,
@@ -93,7 +93,7 @@ internal fun SubscriptionManagerItem(
             onNotificationChange = onNotificationChange,
             areShortsExcluded = areShortsExcluded,
             onShortsExcludeChange = onShortsExcludeChange,
-            size = FlowSubscribeButtonSize.Small,
+            size = DeadHatSubscribeButtonSize.Small,
         )
     }
 }

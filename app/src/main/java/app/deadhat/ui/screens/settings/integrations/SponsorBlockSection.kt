@@ -31,7 +31,7 @@ import app.deadhat.data.local.SponsorBlockAction
 import app.deadhat.data.model.SponsorBlockCategories
 import app.deadhat.ui.components.settings.SettingsListScope
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.IntegrationsIndex
 import app.deadhat.ui.theme.defaultSponsorBlockColor
 import app.deadhat.utils.sponsorCategoryLabelRes
@@ -54,7 +54,7 @@ internal fun SettingsListScope.sponsorBlockSection(
         switch(IntegrationsIndex.contribute, viewModel.submitButton, viewModel::setSubmitButton, enabled = enabled)
         if (submitButton) {
             row(IntegrationsIndex.userId.key) { shape ->
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(IntegrationsIndex.userId.title),
                     supportingText =
                         userId?.let { stringResource(R.string.settings_truncated, it.take(USER_ID_PREVIEW_LENGTH)) }

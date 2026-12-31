@@ -26,8 +26,8 @@ import app.deadhat.data.backup.BackupOperation
 import app.deadhat.ui.components.settings.SettingsDestination
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.SettingsTarget
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.screens.settings.home.deepFlowStatus
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -36,7 +36,7 @@ private val LoadingHeight = 240.dp
 
 private enum class ResetKind { VIDEO, MUSIC }
 
-/** How Flow sees the viewer, with the levers that change it. */
+/** How DeadHat sees the viewer, with the levers that change it. */
 @Composable
 internal fun TasteScreen(
     onBack: (() -> Unit)?,
@@ -116,7 +116,7 @@ internal fun TasteScreen(
         snackbarHostState = snackbarHostState,
     ) {
         if (state.loading) {
-            item("taste.loading") { FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
+            item("taste.loading") { DeadHatLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
         } else {
             pausedStatus?.let { learningPaused(pausedLabel, it) }
             tasteContent(state, hiddenLabel, noQueriesLabel, actions)
@@ -127,7 +127,7 @@ internal fun TasteScreen(
         val video = kind == ResetKind.VIDEO
         val title = if (video) R.string.reset_profile_dialog_title else R.string.taste_reset_music_title
         val body = if (video) R.string.taste_reset_video_body else R.string.taste_reset_music_body
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { confirmReset = null },
             title = { Text(stringResource(title)) },
             text = { Text(stringResource(body)) },

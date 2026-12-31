@@ -36,8 +36,8 @@ import app.deadhat.R
 import app.deadhat.data.model.Channel
 import app.deadhat.data.model.Video
 import app.deadhat.ui.components.shared.ChannelAvatarImage
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.components.shared.MediaArtworkTint
 import app.deadhat.ui.components.shared.card.MediaVideoCard
 import app.deadhat.ui.components.shared.feedStripCardWidth
@@ -180,11 +180,11 @@ private fun ChannelActions(
         horizontalArrangement = Arrangement.spacedBy(ActionSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FlowSubscribeButton(
+        DeadHatSubscribeButton(
             isSubscribed = isSubscribed,
             onSubscribeClick = onSubscribeToggle,
             onUnsubscribeClick = onSubscribeToggle,
-            size = FlowSubscribeButtonSize.Wide,
+            size = DeadHatSubscribeButtonSize.Wide,
             tint = tint,
             modifier = if (isSubscribed) Modifier else Modifier.weight(1f),
         )

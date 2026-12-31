@@ -8,7 +8,7 @@
         <activity
             android:name="app.deadhat.discord.DiscordLoginActivity"
             android:exported="false"
-            android:theme="@style/Theme.Flow" />
+            android:theme="@style/Theme.DeadHat" />
 
         <receiver
             android:name="app.deadhat.updater.UpdateInstallReceiver"

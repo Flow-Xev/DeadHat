@@ -23,7 +23,7 @@ import app.deadhat.ui.tv.components.TvToggleRow
 import kotlinx.coroutines.launch
 
 @Composable
-fun TvFlowEngineSettingsPane(
+fun TvDeadHatEngineSettingsPane(
     playerPreferences: PlayerPreferences,
     modifier: Modifier = Modifier,
 ) {

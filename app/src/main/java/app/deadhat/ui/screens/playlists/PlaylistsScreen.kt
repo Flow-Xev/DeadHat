@@ -41,9 +41,9 @@ import app.deadhat.R
 import app.deadhat.data.model.PlaylistInfo
 import app.deadhat.data.playlist.PlaylistImport
 import app.deadhat.data.playlist.PlaylistListOrder
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.library.PlaylistCreationFabMenu
 import app.deadhat.ui.components.library.PlaylistCreationTarget
 import app.deadhat.ui.components.library.PlaylistLibraryFilterRow
@@ -146,7 +146,7 @@ fun PlaylistsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title =
                     stringResource(
                         when {
@@ -251,7 +251,7 @@ fun PlaylistsScreen(
                     modifier =
                         Modifier
                             .align(Alignment.BottomEnd)
-                            .floatAboveBottomChrome(LocalFlowBottomInsets.current)
+                            .floatAboveBottomChrome(LocalDeadHatBottomInsets.current)
                             .padding(FabMenuPadding),
                 )
             }

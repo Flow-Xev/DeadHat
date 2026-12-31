@@ -7,7 +7,7 @@ import app.deadhat.data.local.CustomThemeCodec
 import app.deadhat.data.local.LocalDataManager
 import app.deadhat.ui.screens.settings.SettingsViewModel
 import app.deadhat.ui.theme.CustomTheme
-import app.deadhat.ui.theme.FlowPalettes
+import app.deadhat.ui.theme.DeadHatPalettes
 import app.deadhat.ui.theme.ThemeMode
 import app.deadhat.ui.theme.ThemeVariant
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -72,7 +72,7 @@ class CustomThemesViewModel
                 _message.value = CustomThemeMessage.LimitReached
                 return null
             }
-            val theme = CustomTheme.from(newId(), name, FlowPalettes.forMode(base))
+            val theme = CustomTheme.from(newId(), name, DeadHatPalettes.forMode(base))
             write { dataManager.saveCustomTheme(theme) }
             return theme.id
         }
@@ -120,7 +120,7 @@ class CustomThemesViewModel
                     }
             }
 
-        /** Writes [exported] to [uri]: one theme as an object, several as a list, as Flow Desktop stores them. */
+        /** Writes [exported] to [uri]: one theme as an object, several as a list, as DeadHat Desktop stores them. */
         fun export(
             uri: Uri,
             exported: List<CustomTheme>,

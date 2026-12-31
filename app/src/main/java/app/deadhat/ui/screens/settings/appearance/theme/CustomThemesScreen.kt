@@ -45,7 +45,7 @@ import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.notice
-import app.deadhat.ui.components.shared.FlowEmptyState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
 import app.deadhat.ui.screens.settings.index.CustomThemeIndex
 import app.deadhat.ui.theme.CustomTheme
 import app.deadhat.ui.theme.ThemeCatalog
@@ -76,7 +76,7 @@ private sealed interface CustomThemeAction {
 
 /**
  * The user's own themes, up to [CustomTheme.MAX_COUNT]: make one from any palette, edit, copy or
- * delete it, and move themes to and from Flow Desktop as JSON files in desktop's own format.
+ * delete it, and move themes to and from DeadHat Desktop as JSON files in desktop's own format.
  */
 @Composable
 internal fun CustomThemesScreen(
@@ -141,7 +141,7 @@ internal fun CustomThemesScreen(
         if (themes != null && list.isEmpty()) {
             item("custom_themes.empty") {
                 Box(Modifier.fillMaxWidth().height(EmptyStateHeight)) {
-                    FlowEmptyState(
+                    DeadHatEmptyState(
                         title = stringResource(R.string.settings_custom_theme_empty),
                         subtitle = stringResource(R.string.settings_custom_theme_empty_body),
                         icon = Icons.Outlined.Palette,

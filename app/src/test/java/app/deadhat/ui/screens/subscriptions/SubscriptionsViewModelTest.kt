@@ -6,7 +6,7 @@ import app.deadhat.data.local.SubscriptionRepository
 import app.deadhat.data.local.ViewHistory
 import app.deadhat.data.local.dao.SubscriptionGroupDao
 import app.deadhat.data.recommendation.FeedExclusions
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.subscriptions.SubscriptionFeedRepository
 import app.deadhat.data.subscriptions.SubscriptionRefreshPlan
 import app.deadhat.data.subscriptions.SubscriptionWatchedVideos
@@ -36,7 +36,7 @@ class SubscriptionsViewModelTest {
     private val database: AppDatabase = mockk(relaxed = true)
     private val playerPreferences: PlayerPreferences = mockk(relaxed = true)
     private val subscriptionGroupDao: SubscriptionGroupDao = mockk(relaxed = true)
-    private val neuroEngine: FlowNeuroEngine = mockk(relaxed = true)
+    private val neuroEngine: DeadHatNeuroEngine = mockk(relaxed = true)
 
     private lateinit var viewModel: SubscriptionsViewModel
 

@@ -12,7 +12,7 @@ import app.deadhat.ui.theme.ThemeCatalog
 import app.deadhat.ui.theme.ThemeCatalogEntry
 import app.deadhat.ui.theme.ThemeMode
 import app.deadhat.ui.theme.ThemeVariant
-import app.deadhat.ui.theme.resolveFlowColorScheme
+import app.deadhat.ui.theme.resolveDeadHatColorScheme
 import app.deadhat.ui.theme.toColorScheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -90,7 +90,7 @@ class ThemeViewModel
             mode: ThemeMode,
             variant: ThemeVariant,
         ): ThemeSwatch =
-            resolveFlowColorScheme(
+            resolveDeadHatColorScheme(
                 context = context,
                 isSystemDark = variant != ThemeVariant.LIGHT,
                 themeMode = mode,

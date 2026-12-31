@@ -27,10 +27,10 @@ import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.notice
 import app.deadhat.ui.components.settings.option
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.QualityIndex
 
 private val TabsBottomPadding = 8.dp
@@ -77,9 +77,9 @@ internal fun QualitySettingsScreen(
 
     val tabs =
         listOf(
-            FlowToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), Icons.Outlined.SmartDisplay),
-            FlowToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Outlined.Slideshow),
-            FlowToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), Icons.Outlined.MusicNote),
+            DeadHatToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), Icons.Outlined.SmartDisplay),
+            DeadHatToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Outlined.Slideshow),
+            DeadHatToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), Icons.Outlined.MusicNote),
         )
     val videoWifiLabel = stringResource(videoQualityLabel(videoWifi))
     val videoMobileLabel = stringResource(videoQualityLabel(videoMobile))
@@ -101,7 +101,7 @@ internal fun QualitySettingsScreen(
         onBack = onBack,
         highlight = highlight,
         header = {
-            FlowConnectedToggleGroup(
+            DeadHatConnectedToggleGroup(
                 options = tabs,
                 selected = selectedTab,
                 onSelected = { selectedTab = it },
@@ -259,9 +259,9 @@ private fun QualityPickerDialog(
         options: List<VideoQuality>,
         selected: VideoQuality,
         onSelect: (VideoQuality) -> Unit,
-    ) = FlowChoiceDialog(
+    ) = DeadHatChoiceDialog(
         title = stringResource(title),
-        options = options.map { FlowChoice(it, stringResource(videoQualityLabel(it))) },
+        options = options.map { DeadHatChoice(it, stringResource(videoQualityLabel(it))) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,
@@ -272,11 +272,11 @@ private fun QualityPickerDialog(
         title: Int,
         selected: ThumbnailQuality,
         onSelect: (ThumbnailQuality) -> Unit,
-    ) = FlowChoiceDialog(
+    ) = DeadHatChoiceDialog(
         title = stringResource(title),
         options =
             ThumbnailQualities.map {
-                FlowChoice(it, stringResource(thumbnailQualityLabel(it)), stringResource(thumbnailQualityDescription(it)))
+                DeadHatChoice(it, stringResource(thumbnailQualityLabel(it)), stringResource(thumbnailQualityDescription(it)))
             },
         selected = selected,
         onSelect = onSelect,
@@ -301,11 +301,11 @@ private fun QualityPickerDialog(
         }
 
         QualityPicker.AUTO_FLOOR -> {
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.auto_quality_floor_title),
                 description = stringResource(R.string.auto_quality_floor_dialog_body),
                 options =
-                    autoFloorChoices(state.autoCeiling, state.autoFloor).map { FlowChoice(it, stringResource(autoFloorLabelRes(it))) },
+                    autoFloorChoices(state.autoCeiling, state.autoFloor).map { DeadHatChoice(it, stringResource(autoFloorLabelRes(it))) },
                 selected = state.autoFloor,
                 onSelect = viewModel::setAutoFloor,
                 onDismiss = onDismiss,
@@ -313,11 +313,11 @@ private fun QualityPickerDialog(
         }
 
         QualityPicker.AUTO_CEILING -> {
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.auto_quality_ceiling_title),
                 description = stringResource(R.string.auto_quality_ceiling_dialog_body),
                 options =
-                    autoCeilingChoices(state.autoFloor, state.autoCeiling).map { FlowChoice(it, stringResource(autoCeilingLabelRes(it))) },
+                    autoCeilingChoices(state.autoFloor, state.autoCeiling).map { DeadHatChoice(it, stringResource(autoCeilingLabelRes(it))) },
                 selected = state.autoCeiling,
                 onSelect = viewModel::setAutoCeiling,
                 onDismiss = onDismiss,
@@ -325,12 +325,12 @@ private fun QualityPickerDialog(
         }
 
         QualityPicker.SHORTS_AUTO_FLOOR -> {
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.auto_quality_shorts_floor_title),
                 description = stringResource(R.string.auto_quality_floor_dialog_body),
                 options =
                     autoFloorChoices(state.shortsAutoCeiling, state.shortsAutoFloor).map {
-                        FlowChoice(it, stringResource(autoFloorLabelRes(it)))
+                        DeadHatChoice(it, stringResource(autoFloorLabelRes(it)))
                     },
                 selected = state.shortsAutoFloor,
                 onSelect = viewModel::setShortsAutoFloor,
@@ -339,12 +339,12 @@ private fun QualityPickerDialog(
         }
 
         QualityPicker.SHORTS_AUTO_CEILING -> {
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.auto_quality_shorts_ceiling_title),
                 description = stringResource(R.string.auto_quality_ceiling_dialog_body),
                 options =
                     autoCeilingChoices(state.shortsAutoFloor, state.shortsAutoCeiling).map {
-                        FlowChoice(it, stringResource(autoCeilingLabelRes(it)))
+                        DeadHatChoice(it, stringResource(autoCeilingLabelRes(it)))
                     },
                 selected = state.shortsAutoCeiling,
                 onSelect = viewModel::setShortsAutoCeiling,
@@ -362,10 +362,10 @@ private fun QualityPickerDialog(
 
         QualityPicker.CODEC -> {
             val autoDescription = stringResource(R.string.player_settings_video_codec_auto_desc)
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_settings_video_codec_dialog_title),
                 description = stringResource(R.string.player_settings_video_codec_dialog_body),
-                options = VideoCodec.entries.map { FlowChoice(it, codecLabel(it), autoDescription.takeIf { _ -> it == VideoCodec.AUTO }) },
+                options = VideoCodec.entries.map { DeadHatChoice(it, codecLabel(it), autoDescription.takeIf { _ -> it == VideoCodec.AUTO }) },
                 selected = state.codec,
                 onSelect = viewModel::setCodec,
                 onDismiss = onDismiss,
@@ -374,12 +374,12 @@ private fun QualityPickerDialog(
 
         QualityPicker.FALLBACK_CODEC -> {
             val autoDescription = stringResource(R.string.player_settings_video_codec_fallback_auto_desc)
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_settings_video_codec_fallback),
                 description = stringResource(R.string.player_settings_video_codec_fallback_dialog_body),
                 options =
                     fallbackCodecs(state.codec).map {
-                        FlowChoice(
+                        DeadHatChoice(
                             it,
                             codecLabel(it),
                             autoDescription.takeIf { _ ->

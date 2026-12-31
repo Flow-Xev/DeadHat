@@ -1,15 +1,15 @@
 package app.deadhat.ui.screens.crash
 
-import app.deadhat.utils.FlowCrashReportFormatter
-import app.deadhat.utils.FlowCrashReportSnapshot
+import app.deadhat.utils.DeadHatCrashReportFormatter
+import app.deadhat.utils.DeadHatCrashReportSnapshot
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import java.time.LocalDateTime
 
 class CrashSummaryTest {
     private val report =
-        FlowCrashReportFormatter.build(
-            FlowCrashReportSnapshot(
+        DeadHatCrashReportFormatter.build(
+            DeadHatCrashReportSnapshot(
                 timestampMs = 0,
                 threadName = "main",
                 threadId = 2,

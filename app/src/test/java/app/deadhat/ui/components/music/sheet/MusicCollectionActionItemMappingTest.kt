@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -20,14 +20,14 @@ import org.junit.Test
 class MusicCollectionActionItemMappingTest {
     @Test
     fun aPlaylistModelKeepsItsIdentityAndKind() {
-        val playlist = MusicPlaylist(id = "PL1", title = "Mix", thumbnailUrl = "thumb", author = "Flow", trackCount = 12)
+        val playlist = MusicPlaylist(id = "PL1", title = "Mix", thumbnailUrl = "thumb", author = "DeadHat", trackCount = 12)
 
         val album = playlist.toCollectionActionItem(isAlbum = true)
         val list = playlist.toCollectionActionItem(isAlbum = false)
 
         assertThat(album.id).isEqualTo("PL1")
         assertThat(album.title).isEqualTo("Mix")
-        assertThat(album.subtitle).isEqualTo("Flow")
+        assertThat(album.subtitle).isEqualTo("DeadHat")
         assertThat(album.thumbnailUrl).isEqualTo("thumb")
         assertThat(album.isAlbum).isTrue()
         assertThat(list.isAlbum).isFalse()

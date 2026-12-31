@@ -46,7 +46,7 @@ import app.deadhat.data.video.DownloadedVideo
 import app.deadhat.ui.components.music.sheet.LocalMusicMenus
 import app.deadhat.ui.components.shared.ArtworkThumbnail
 import app.deadhat.ui.components.shared.ExplicitBadge
-import app.deadhat.ui.components.shared.FlowEmptyState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
 import app.deadhat.ui.components.shared.MediaKind
 import app.deadhat.ui.components.shared.MediaRow
 import app.deadhat.ui.components.shared.MediaRowAction
@@ -305,7 +305,7 @@ internal fun DownloadsEmptyState(
 ) {
     val label = stringResource(kind.labelRes)
     Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        FlowEmptyState(
+        DeadHatEmptyState(
             title = stringResource(R.string.empty_offline_title, label),
             subtitle = stringResource(R.string.empty_offline_body, label),
             icon = kind.icon,

@@ -24,8 +24,8 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.model.PlaylistInfo
 import app.deadhat.data.playlist.PlaylistListOrder
-import app.deadhat.ui.components.shared.FlowFilterChip
-import app.deadhat.ui.components.shared.FlowSortChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
+import app.deadhat.ui.components.shared.DeadHatSortChip
 import app.deadhat.ui.components.shared.MediaKind
 
 private val FilterRowPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
@@ -69,7 +69,7 @@ internal fun PlaylistLibraryFilterRow(
             items = if (showKinds) MediaKind.entries else emptyList(),
             key = { it.name },
         ) { kind ->
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = stringResource(kind.labelRes),
                 selected = selectedKind == kind,
                 onClick = { onKindSelected(kind) },
@@ -78,7 +78,7 @@ internal fun PlaylistLibraryFilterRow(
 
         item(key = "ownership-filter") {
             Box {
-                FlowFilterChip(
+                DeadHatFilterChip(
                     label = selectedOwnership.label(),
                     selected = selectedOwnership != PlaylistOwnershipFilter.All,
                     onClick = { ownershipExpanded = true },
@@ -113,7 +113,7 @@ internal fun PlaylistLibraryFilterRow(
         }
 
         item(key = "order") {
-            FlowSortChip(
+            DeadHatSortChip(
                 options = PlaylistListOrder.entries,
                 selected = selectedOrder,
                 default = PlaylistListOrder.NEWEST,

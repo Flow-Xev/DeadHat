@@ -45,7 +45,7 @@ private val PLAIN_TOKEN = Regex("(https?://[^\\s)]+)|(\\b\\d{1,2}:\\d{2}(?::\\d{
 private const val TRAILING_PUNCTUATION = ".,;:!?"
 
 /**
- * The small markdown subset Flow AI is told to use: headings, bullets, numbered lists, code, bold,
+ * The small markdown subset DeadHat AI is told to use: headings, bullets, numbered lists, code, bold,
  * italic, inline code, links and timestamps. Anything else is shown as the plain text it arrived as,
  * so an unexpected reply degrades to readable text rather than breaking.
  */

@@ -28,8 +28,8 @@ import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.shared.FeedGridSkeleton
 import app.deadhat.ui.components.shared.FeedGridTopPadding
 import app.deadhat.ui.components.shared.FeedPagingFooter
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
 import app.deadhat.ui.components.shared.card.MediaVideoCard
 import app.deadhat.ui.components.shared.card.VideoCardDefaults
 import app.deadhat.ui.components.shared.card.VideoCardLayout
@@ -58,7 +58,7 @@ internal fun CategoryPagedGrid(
             }
 
             refresh is LoadState.Error -> {
-                FlowErrorState(
+                DeadHatErrorState(
                     error = stringResource(categoryErrorRes(refresh.error)),
                     onRetry = pagingItems::retry,
                     modifier = modifier,
@@ -66,7 +66,7 @@ internal fun CategoryPagedGrid(
             }
 
             refresh.endOfPaginationReached -> {
-                FlowEmptyState(
+                DeadHatEmptyState(
                     title = stringResource(R.string.error_no_videos_for_category),
                     modifier = modifier,
                 )

@@ -61,7 +61,7 @@ class AiChapterGenerator
     internal constructor(
         private val client: GeminiClient,
         private val settings: GeminiSettingsStore,
-        private val tools: FlowAiTools,
+        private val tools: DeadHatAiTools,
         private val store: AiChapterStore,
         private val inspector: AiChapterInspector,
     ) {

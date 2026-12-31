@@ -19,8 +19,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,11 +75,11 @@ internal fun PlayerModeSwitch(
     onSelect: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowConnectedToggleGroup(
+    DeadHatConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(false, stringResource(R.string.music_player_mode_song)),
-                FlowToggleOption(true, stringResource(R.string.music_player_mode_video)),
+                DeadHatToggleOption(false, stringResource(R.string.music_player_mode_song)),
+                DeadHatToggleOption(true, stringResource(R.string.music_player_mode_video)),
             ),
         selected = showsVideo,
         onSelected = onSelect,

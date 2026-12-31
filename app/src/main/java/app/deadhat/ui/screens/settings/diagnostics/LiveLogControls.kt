@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 
 private val ChipSpacing = 8.dp
 private val EdgePadding = 4.dp
@@ -30,14 +30,14 @@ internal fun LiveLogControls(
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
     ) {
         LogFilter.entries.forEach { option ->
-            FlowFilterChip(label = stringResource(option.label()), selected = filter == option, onClick = { onFilter(option) })
+            DeadHatFilterChip(label = stringResource(option.label()), selected = filter == option, onClick = { onFilter(option) })
         }
-        FlowFilterChip(
+        DeadHatFilterChip(
             label = stringResource(if (paused) R.string.diagnostics_paused else R.string.diagnostics_live),
             selected = paused,
             onClick = onTogglePaused,
         )
-        FlowFilterChip(label = stringResource(R.string.diagnostics_follow), selected = follow, onClick = onToggleFollow)
+        DeadHatFilterChip(label = stringResource(R.string.diagnostics_follow), selected = follow, onClick = onToggleFollow)
     }
 }
 

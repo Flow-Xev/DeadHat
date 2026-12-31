@@ -3,7 +3,7 @@ package app.deadhat.data.shorts.queue
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.data.local.PlaylistRepository
 import app.deadhat.data.local.SubscriptionRepository
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.shorts.ShortsFeedRepository
 import app.deadhat.data.subscriptions.SubscriptionFeedRepository
 import app.deadhat.data.subscriptions.SubscriptionWatchedVideos
@@ -22,7 +22,7 @@ class ShortsQueueLoaderFactory
         private val subscriptionWatchedVideos: SubscriptionWatchedVideos,
         private val playerPreferences: PlayerPreferences,
         private val handoff: ShortsQueueHandoff,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: DeadHatNeuroEngine,
     ) {
         fun create(source: ShortsQueueSource): ShortsQueueController {
             val resolved = resolve(source)

@@ -38,16 +38,16 @@ import app.deadhat.R
 import app.deadhat.data.local.VideoHistoryEntry
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.data.shorts.queue.ShortsQueueSource
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
-import app.deadhat.ui.components.layout.topbar.FlowTopBarMenuItem
-import app.deadhat.ui.components.layout.topbar.FlowTopBarOverflow
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBarMenuItem
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBarOverflow
 import app.deadhat.ui.components.library.HistoryFilterRow
 import app.deadhat.ui.components.library.HistoryList
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowSearchField
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatSearchField
 import kotlinx.coroutines.launch
 
 private val SearchFieldPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
@@ -116,7 +116,7 @@ fun HistoryScreen(
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
             )
-            FlowSearchField(
+            DeadHatSearchField(
                 query = searchQuery,
                 onQueryChange = viewModel::setSearchQuery,
                 placeholder = stringResource(R.string.search_watch_history),
@@ -148,16 +148,16 @@ fun HistoryScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = if (titleInBar) stringResource(R.string.library_history_label) else "",
                 onBack = onBackClick,
                 actions = {
-                    FlowTopBarOverflow(
+                    DeadHatTopBarOverflow(
                         items =
                             buildList {
                                 if (uiState.shortsEnabled) {
                                     add(
-                                        FlowTopBarMenuItem(
+                                        DeadHatTopBarMenuItem(
                                             label = stringResource(R.string.history_delete_shorts),
                                             enabled = uiState.historyEntries.any { it.isShort },
                                             onClick = { showClearShortsDialog = true },
@@ -166,26 +166,26 @@ fun HistoryScreen(
                                 }
                                 if (youtubeSignedIn) {
                                     add(
-                                        FlowTopBarMenuItem(
+                                        DeadHatTopBarMenuItem(
                                             label = "Clear YouTube watch history",
                                             onClick = { showClearYoutubeDialog = true },
                                         ),
                                     )
                                     add(
-                                        FlowTopBarMenuItem(
+                                        DeadHatTopBarMenuItem(
                                             label = "Pause YouTube history",
                                             onClick = { viewModel.setYoutubeHistoryPaused(true) },
                                         ),
                                     )
                                     add(
-                                        FlowTopBarMenuItem(
+                                        DeadHatTopBarMenuItem(
                                             label = "Resume YouTube history",
                                             onClick = { viewModel.setYoutubeHistoryPaused(false) },
                                         ),
                                     )
                                 }
                                 add(
-                                    FlowTopBarMenuItem(
+                                    DeadHatTopBarMenuItem(
                                         label = stringResource(R.string.clear_all),
                                         enabled = uiState.historyEntries.isNotEmpty(),
                                         onClick = { showClearDialog = true },
@@ -197,7 +197,7 @@ fun HistoryScreen(
             )
         },
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalDeadHatBottomInsets.current))
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) { paddingValues ->
@@ -221,7 +221,7 @@ fun HistoryScreen(
 
                 displayEntries.isEmpty() -> {
                     headerContent()
-                    FlowEmptyState(
+                    DeadHatEmptyState(
                         modifier = Modifier.fillMaxSize(),
                         title =
                             if (uiState.historyEntries.isEmpty()) {
@@ -257,7 +257,7 @@ fun HistoryScreen(
     }
 
     if (showClearDialog) {
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { showClearDialog = false },
             title = { Text(stringResource(R.string.clear_watch_history_alert_title)) },
             text = { Text(stringResource(R.string.clear_watch_history_alert_body)) },
@@ -280,7 +280,7 @@ fun HistoryScreen(
     }
 
     if (showClearYoutubeDialog) {
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { showClearYoutubeDialog = false },
             title = { Text("Clear YouTube watch history?") },
             text = { Text("This permanently deletes the watch history of your YouTube account, on every device. It can't be undone.") },
@@ -303,7 +303,7 @@ fun HistoryScreen(
     }
 
     if (showClearShortsDialog) {
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { showClearShortsDialog = false },
             title = { Text(stringResource(R.string.history_delete_shorts_title)) },
             text = { Text(stringResource(R.string.history_delete_shorts_body)) },

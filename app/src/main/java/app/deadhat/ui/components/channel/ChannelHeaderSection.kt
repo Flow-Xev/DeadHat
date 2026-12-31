@@ -45,9 +45,9 @@ import app.deadhat.R
 import app.deadhat.innertube.pages.channel.ChannelHeader
 import app.deadhat.innertube.pages.channel.ChannelLink
 import app.deadhat.ui.components.shared.ChannelAvatarImage
-import app.deadhat.ui.components.shared.FlowNoteCard
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatNoteCard
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.components.shared.FullSizeImageDialog
 import app.deadhat.ui.theme.extendedColors
 import app.deadhat.utils.ThumbnailUrlResolver
@@ -204,7 +204,7 @@ internal fun ChannelHeaderSection(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            FlowSubscribeButton(
+            DeadHatSubscribeButton(
                 isSubscribed = isSubscribed,
                 isNotificationsEnabled = isNotificationsEnabled,
                 onSubscribeClick = onSubscribeClick,
@@ -212,7 +212,7 @@ internal fun ChannelHeaderSection(
                 onNotificationChange = onNotificationChange,
                 onManageGroups = onManageGroups,
                 onAddNote = onEditNote,
-                size = FlowSubscribeButtonSize.Wide,
+                size = DeadHatSubscribeButtonSize.Wide,
                 modifier = Modifier.weight(1f),
             )
             if (onStoreClick != null) {
@@ -237,7 +237,7 @@ internal fun ChannelHeaderSection(
         }
 
         if (!note.isNullOrBlank() && onEditNote != null) {
-            FlowNoteCard(
+            DeadHatNoteCard(
                 text = note,
                 onEdit = onEditNote,
                 modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp),

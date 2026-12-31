@@ -3,16 +3,16 @@ package app.deadhat.data.local
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import app.deadhat.ui.theme.CustomTheme
-import app.deadhat.ui.theme.FlowPalettes
+import app.deadhat.ui.theme.DeadHatPalettes
 import app.deadhat.ui.theme.ThemeMode
 import app.deadhat.ui.theme.ThemeVariant
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class CustomThemeCodecTest {
-    private val theme = CustomTheme.from("custom-test", "Ocean", FlowPalettes.forMode(ThemeMode.TIDE))
+    private val theme = CustomTheme.from("custom-test", "Ocean", DeadHatPalettes.forMode(ThemeMode.TIDE))
 
-    /** A theme as Flow Desktop's `createCustomTheme` stores it: Flow Default cloned, derived steps as `color-mix`. */
+    /** A theme as DeadHat Desktop's `createCustomTheme` stores it: DeadHat Default cloned, derived steps as `color-mix`. */
     private val desktopTheme =
         """
         {
@@ -160,7 +160,7 @@ class CustomThemeCodecTest {
         assertThat(migrated.light.primary).isEqualTo(Color(0xFF00FF00))
         assertThat(migrated.dark.primary).isEqualTo(Color(0xFF0000FF))
         assertThat(migrated.dark.outline).isEqualTo(Color(0xFF444444))
-        assertThat(migrated.amoled).isEqualTo(FlowPalettes.default.colorsFor(ThemeVariant.AMOLED))
+        assertThat(migrated.amoled).isEqualTo(DeadHatPalettes.default.colorsFor(ThemeVariant.AMOLED))
         assertThat(CustomThemeCodec.decode(CustomThemeCodec.encodeOne(migrated))).hasSize(1)
     }
 

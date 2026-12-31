@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.data.backup.BackupOperation
 import app.deadhat.data.backup.ImportKind
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
 import app.deadhat.ui.utils.LocalWindowSizeClass
 import app.deadhat.ui.utils.isExpandedWidth
 
@@ -194,7 +194,7 @@ private fun StepBody(
 @Composable
 private fun Readable(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.widthIn(max = FlowMaxContentWidth).fillMaxSize()) { content() }
+        Box(Modifier.widthIn(max = DeadHatMaxContentWidth).fillMaxSize()) { content() }
     }
 }
 

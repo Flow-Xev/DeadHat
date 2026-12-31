@@ -7,8 +7,8 @@ import app.deadhat.BuildConfig
 import app.deadhat.account.AccountManager
 import app.deadhat.account.AccountProfile
 import app.deadhat.data.local.PlayerPreferences
-import app.deadhat.data.recommendation.FlowNeuroEngine
-import app.deadhat.data.recommendation.FlowPersona
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
+import app.deadhat.data.recommendation.DeadHatPersona
 import app.deadhat.data.update.AppRelease
 import app.deadhat.data.update.UpdateRepository
 import app.deadhat.player.DeepFlowManager
@@ -78,8 +78,8 @@ class SettingsHomeViewModel
                 DeepFlowState(active, activatedAt, expireHours, saveToHistory, scrobble)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFlowState())
 
-        private val _persona = MutableStateFlow<FlowPersona?>(null)
-        val persona: StateFlow<FlowPersona?> = _persona.asStateFlow()
+        private val _persona = MutableStateFlow<DeadHatPersona?>(null)
+        val persona: StateFlow<DeadHatPersona?> = _persona.asStateFlow()
 
         private val _updateCheck = MutableStateFlow<UpdateCheckState>(UpdateCheckState.Idle)
         val updateCheck: StateFlow<UpdateCheckState> = _updateCheck.asStateFlow()
@@ -91,7 +91,7 @@ class SettingsHomeViewModel
         /** Re-reads the persona; the engine exposes no stream, so the list refreshes it when shown. */
         fun refreshPersona() {
             viewModelScope.launch {
-                _persona.value = runCatching { FlowNeuroEngine.getPersona(FlowNeuroEngine.getBrainSnapshot()) }.getOrNull()
+                _persona.value = runCatching { DeadHatNeuroEngine.getPersona(DeadHatNeuroEngine.getBrainSnapshot()) }.getOrNull()
             }
         }
 

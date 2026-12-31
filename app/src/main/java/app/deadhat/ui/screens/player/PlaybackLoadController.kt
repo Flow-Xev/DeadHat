@@ -8,7 +8,7 @@ import app.deadhat.data.localmedia.LocalMediaDetails
 import app.deadhat.data.localmedia.LocalMediaIds
 import app.deadhat.data.model.Video
 import app.deadhat.data.recommendation.FeedExclusions
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.video.AutoDownloadResolution
 import app.deadhat.data.video.AutoDownloadTrigger
 import app.deadhat.player.EnhancedPlayerManager
@@ -279,7 +279,7 @@ internal class PlaybackLoadController(
 
     private fun refreshFeedExclusions() {
         scope.launch(ioDispatcher) {
-            runCatching { FlowNeuroEngine.getInstance(context).feedExclusions() }.onSuccess { exclusions = it }
+            runCatching { DeadHatNeuroEngine.getInstance(context).feedExclusions() }.onSuccess { exclusions = it }
         }
     }
 }

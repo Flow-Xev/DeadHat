@@ -4,10 +4,10 @@ import androidx.compose.ui.res.stringResource
 import app.deadhat.R
 import app.deadhat.ui.components.settings.SettingsListScope
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.IntegrationsIndex
 
-/** The provider, key and model the Flow AI assistant runs on. */
+/** The provider, key and model the DeadHat AI assistant runs on. */
 internal fun SettingsListScope.aiSection(
     viewModel: IntegrationsViewModel,
     enabled: Boolean,
@@ -20,11 +20,11 @@ internal fun SettingsListScope.aiSection(
     onEditModel: () -> Unit,
     onEditInspectorKey: () -> Unit,
 ) {
-    group(key = "integrations.ai.group", header = R.string.flow_ai_settings_header) {
+    group(key = "integrations.ai.group", header = R.string.deadhat_ai_settings_header) {
         switch(IntegrationsIndex.aiEnabled, viewModel.aiEnabled, viewModel::setAiEnabled)
         switch(IntegrationsIndex.aiLocalMusicAccess, viewModel.aiLocalMusicAccess, viewModel::setAiLocalMusicAccess, enabled = enabled)
         row("integrations.ai.reset_permissions") { shape ->
-            FlowNavRow(
+            DeadHatNavRow(
                 title = "Reset AI data permissions",
                 supportingText = "Ask again before reading music or search history",
                 enabled = enabled,
@@ -34,17 +34,17 @@ internal fun SettingsListScope.aiSection(
         }
         switch(IntegrationsIndex.aiChapters, viewModel.aiChapters, viewModel::setAiChapters, enabled = enabled)
         row(IntegrationsIndex.geminiKey.key) { shape ->
-            FlowNavRow(
-                title = stringResource(R.string.flow_ai_key_title_provider, providerLabel),
-                supportingText = stringResource(if (hasKey) R.string.flow_ai_key_set else R.string.flow_ai_key_not_set),
+            DeadHatNavRow(
+                title = stringResource(R.string.deadhat_ai_key_title_provider, providerLabel),
+                supportingText = stringResource(if (hasKey) R.string.deadhat_ai_key_set else R.string.deadhat_ai_key_not_set),
                 enabled = enabled,
                 onClick = onEditKey,
                 shape = shape,
             )
         }
         row(IntegrationsIndex.geminiModel.key) { shape ->
-            FlowNavRow(
-                title = stringResource(R.string.flow_ai_model_title_provider, providerLabel),
+            DeadHatNavRow(
+                title = stringResource(R.string.deadhat_ai_model_title_provider, providerLabel),
                 supportingText = model,
                 enabled = enabled,
                 onClick = onEditModel,
@@ -53,11 +53,11 @@ internal fun SettingsListScope.aiSection(
         }
         switch(IntegrationsIndex.aiInspector, viewModel.aiInspector, viewModel::setAiInspector, enabled = enabled)
         row(IntegrationsIndex.inspectorKey.key) { shape ->
-            FlowNavRow(
+            DeadHatNavRow(
                 title = stringResource(IntegrationsIndex.inspectorKey.title),
                 supportingText =
                     stringResource(
-                        if (hasInspectorKey) R.string.flow_ai_key_set else R.string.flow_ai_inspector_key_not_set,
+                        if (hasInspectorKey) R.string.deadhat_ai_key_set else R.string.deadhat_ai_inspector_key_not_set,
                     ),
                 enabled = enabled && inspectorEnabled,
                 onClick = onEditInspectorKey,

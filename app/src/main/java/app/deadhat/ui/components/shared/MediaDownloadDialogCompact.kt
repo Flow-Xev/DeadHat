@@ -212,10 +212,10 @@ fun MediaDownloadDialogCompact(
             Column(
                 modifier =
                     Modifier.padding(
-                        start = FlowDialogDefaults.ContentPadding,
-                        top = FlowDialogDefaults.ContentPadding,
-                        end = FlowDialogDefaults.ContentPadding,
-                        bottom = FlowDialogDefaults.BottomPadding,
+                        start = DeadHatDialogDefaults.ContentPadding,
+                        top = DeadHatDialogDefaults.ContentPadding,
+                        end = DeadHatDialogDefaults.ContentPadding,
+                        bottom = DeadHatDialogDefaults.BottomPadding,
                     ),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -244,15 +244,15 @@ fun MediaDownloadDialogCompact(
                 Spacer(Modifier.height(16.dp))
 
                 if (hasVideo && hasAudio) {
-                    FlowConnectedToggleGroup(
+                    DeadHatConnectedToggleGroup(
                         options =
                             listOf(
-                                FlowToggleOption(
+                                DeadHatToggleOption(
                                     value = false,
                                     label = stringResource(R.string.video),
                                     icon = Icons.Outlined.VideoLibrary,
                                 ),
-                                FlowToggleOption(
+                                DeadHatToggleOption(
                                     value = true,
                                     label = stringResource(R.string.download_audio),
                                     icon = Icons.Outlined.MusicNote,
@@ -351,7 +351,7 @@ fun MediaDownloadDialogCompact(
                     }
                 }
 
-                Spacer(Modifier.height(FlowDialogDefaults.ActionsSpacing))
+                Spacer(Modifier.height(DeadHatDialogDefaults.ActionsSpacing))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

@@ -3,7 +3,7 @@ package app.deadhat.data.model
 import app.deadhat.data.local.SponsorBlockAction
 
 /**
- * The SponsorBlock categories Flow fetches, configures and submits, in the order settings list them.
+ * The SponsorBlock categories DeadHat fetches, configures and submits, in the order settings list them.
  * Chapters and highlights (`chapter`, `poi_highlight`) are left out: they are not ranges to act on.
  */
 object SponsorBlockCategories {

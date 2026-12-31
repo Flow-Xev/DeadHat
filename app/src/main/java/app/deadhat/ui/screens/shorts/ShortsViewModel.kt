@@ -17,7 +17,7 @@ import app.deadhat.data.model.ShortLinkedVideo
 import app.deadhat.data.model.ShortVideo
 import app.deadhat.data.model.Video
 import app.deadhat.data.model.toVideo
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.InteractionType
 import app.deadhat.data.repository.YouTubeRepository
 import app.deadhat.data.shorts.ShortAudioTrack
@@ -463,7 +463,7 @@ class ShortsViewModel
                 } else {
                     playlistRepository.addToSavedShorts(video)
                     runCatching {
-                        FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), InteractionType.SAVED)
+                        DeadHatNeuroEngine.onVideoInteraction(video.copy(isShort = true), InteractionType.SAVED)
                     }
                 }
             }
@@ -525,8 +525,8 @@ class ShortsViewModel
                 YouTubeAccountReporter.onWatchStopped(short.id, positionMs, durationMs.takeIf { it > 0L } ?: short.durationMs)
                 signal ?: return@launch
                 runCatching {
-                    FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
-                    FlowNeuroEngine.recordSeenShorts(listOf(video.id))
+                    DeadHatNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
+                    DeadHatNeuroEngine.recordSeenShorts(listOf(video.id))
                 }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in FlowNeuro", e) }
             }
         }
@@ -544,8 +544,8 @@ class ShortsViewModel
                 YouTubeAccountReporter.onWatchStopped(short.id, signal.position, signal.safeDuration)
 
                 runCatching {
-                    FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
-                    FlowNeuroEngine.recordSeenShorts(listOf(video.id))
+                    DeadHatNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
+                    DeadHatNeuroEngine.recordSeenShorts(listOf(video.id))
                 }.onFailure { e -> Log.w(TAG, "Failed to record watched short in FlowNeuro", e) }
             }
         }
@@ -596,7 +596,7 @@ class ShortsViewModel
         fun wantMoreLikeThis(short: ShortVideo) {
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
                 try {
-                    FlowNeuroEngine.onVideoInteraction(short.toVideo(), InteractionType.LIKED)
+                    DeadHatNeuroEngine.onVideoInteraction(short.toVideo(), InteractionType.LIKED)
                     val page = feed.chainFrom(short)
                     if (queue?.mergeDiscovery(page) != ShortsQueueChange.None) publishQueue()
                     _snackbarMessage.value = context.getString(R.string.shorts_showing_more_like_this)
@@ -623,7 +623,7 @@ class ShortsViewModel
                 try {
                     val channelId = short.channelId
                     check(channelId.isNotBlank()) { context.getString(R.string.channel_metadata_unavailable) }
-                    FlowNeuroEngine.blockChannel(context, channelId)
+                    DeadHatNeuroEngine.blockChannel(context, channelId)
                     videoStats.onAction(LedgerAction.BLOCK_CHANNEL)
                     dropChannel(channelId)
                     FeedInvalidationBus.emit(FeedInvalidationBus.Event.ChannelBlocked(channelId, short.id))
@@ -644,7 +644,7 @@ class ShortsViewModel
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
                 try {
                     val video = short.toVideo()
-                    FlowNeuroEngine.markNotInterested(video)
+                    DeadHatNeuroEngine.markNotInterested(video)
                     videoStats.onAction(LedgerAction.NOT_INTERESTED)
                     FeedInvalidationBus.emit(FeedInvalidationBus.Event.NotInterested(video.id, video.channelId))
 

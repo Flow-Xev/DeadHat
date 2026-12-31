@@ -1,4 +1,4 @@
-# Flow AI: screen context and permission boundaries
+# DeadHat AI: screen context and permission boundaries
 
 ## Screen context
 
@@ -8,11 +8,11 @@ The app shell currently supplies only the navigation route. Individual screens s
 
 ## Music library
 
-The existing `get_music_library` tool is read-only. It is gated by the Flow AI local-music opt-in and Android media permission. It can list metadata; it cannot change, upload, or delete files.
+The existing `get_music_library` tool is read-only. It is gated by the DeadHat AI local-music opt-in and Android media permission. It can list metadata; it cannot change, upload, or delete files.
 
 ## Consent and sensitive actions
 
-The current app does not expose general device-control actions through Flow AI, so there is no safe basis for a universal Allow once / Always allow / Don't allow broker yet. The existing music-library toggle is a persistent opt-in, not a grant for unrelated actions. Future sensitive or destructive actions must have their own confirmation and must not inherit an Always allow choice.
+The current app does not expose general device-control actions through DeadHat AI, so there is no safe basis for a universal Allow once / Always allow / Don't allow broker yet. The existing music-library toggle is a persistent opt-in, not a grant for unrelated actions. Future sensitive or destructive actions must have their own confirmation and must not inherit an Always allow choice.
 
 ## Token efficiency
 

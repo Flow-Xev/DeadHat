@@ -29,8 +29,8 @@ import app.deadhat.R
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.ui.components.music.item.MusicItemDensity
 import app.deadhat.ui.components.music.item.MusicTrackItem
-import app.deadhat.ui.components.shared.FlowSearchField
-import app.deadhat.ui.components.shared.FlowSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatSearchField
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
 import app.deadhat.ui.components.shared.flowSegmentShape
 import app.deadhat.ui.theme.Dimensions
 
@@ -56,7 +56,7 @@ internal fun MusicAddSongsSheet(
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
         )
-        FlowSearchField(
+        DeadHatSearchField(
             query = search.query,
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.ui_search_songs_to_add),
@@ -81,7 +81,7 @@ internal fun MusicAddSongsSheet(
                 }
 
                 else -> {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(DeadHatSegmentedGap)) {
                         itemsIndexed(search.results, key = { index, track -> "${track.videoId}#$index" }) { index, track ->
                             val added = track.videoId in inPlaylist
                             val tint = if (added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant

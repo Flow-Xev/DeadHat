@@ -350,7 +350,7 @@ private fun InactiveTimerContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                FlowSwitch(
+                DeadHatSwitch(
                     checked = closeAppOnExpiry,
                     onCheckedChange = onCloseAppToggle,
                 )

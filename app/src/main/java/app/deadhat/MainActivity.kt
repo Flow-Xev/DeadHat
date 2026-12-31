@@ -33,7 +33,7 @@ import app.deadhat.data.local.AppUiModePreferences
 import app.deadhat.data.local.LocalDataManager
 import app.deadhat.data.playlist.PlaylistImport
 import app.deadhat.data.playlist.PlaylistTransfer
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.discord.DiscordPresenceRuntime
 import app.deadhat.notification.NotificationActionReceiver
 import app.deadhat.notification.NotificationHelper
@@ -48,7 +48,7 @@ import app.deadhat.player.LifecyclePlaybackPreferences
 import app.deadhat.player.MemoryPressurePolicy
 import app.deadhat.player.PictureInPictureHelper
 import app.deadhat.player.PipQueueNavigation
-import app.deadhat.ui.FlowApp
+import app.deadhat.ui.DeadHatApp
 import app.deadhat.ui.LinkDestination
 import app.deadhat.ui.components.library.message
 import app.deadhat.ui.components.shared.ProvideChannelGroupLabels
@@ -59,17 +59,17 @@ import app.deadhat.ui.linkTextOf
 import app.deadhat.ui.musicCollectionRoute
 import app.deadhat.ui.screens.crash.CrashReportScreen
 import app.deadhat.ui.screens.update.UPDATE_ROUTE
-import app.deadhat.ui.startup.FlowTheme
+import app.deadhat.ui.startup.DeadHatTheme
 import app.deadhat.ui.startup.SplashController
 import app.deadhat.ui.startup.ThemeSettings
 import app.deadhat.ui.startup.splashTone
 import app.deadhat.ui.startup.themeSettings
-import app.deadhat.ui.theme.FlowFontFamily
-import app.deadhat.ui.theme.FlowTheme
-import app.deadhat.ui.tv.FlowTvApp
+import app.deadhat.ui.theme.DeadHatFontFamily
+import app.deadhat.ui.theme.DeadHatTheme
+import app.deadhat.ui.tv.DeadHatTvApp
 import app.deadhat.ui.utils.ProvideWindowSizeClass
 import app.deadhat.utils.AppLanguageManager
-import app.deadhat.utils.FlowCrashHandler
+import app.deadhat.utils.DeadHatCrashHandler
 import app.deadhat.utils.PLAYLIST_FILE_MIME_TYPE
 import app.deadhat.utils.parseYouTubeLink
 import dagger.hilt.android.AndroidEntryPoint
@@ -202,13 +202,13 @@ class MainActivity : ComponentActivity() {
 
         // Initialize Neuro Engine (Recommendation System)
         lifecycleScope.launch(Dispatchers.IO) {
-            FlowNeuroEngine.initialize(applicationContext)
+            DeadHatNeuroEngine.initialize(applicationContext)
         }
 
         val dataManager = LocalDataManager(applicationContext)
 
         lifecycleScope.launch {
-            app.deadhat.widget.core.FlowWidgets
+            app.deadhat.widget.core.DeadHatWidgets
                 .observeThemeChanges(applicationContext)
         }
         lifecycleScope.launch(Dispatchers.Default) {
@@ -243,16 +243,16 @@ class MainActivity : ComponentActivity() {
             // Check for a crash that happened last session.
             // If found, show the CrashReportScreen instead of the normal UI.
             var pendingCrashLog by remember {
-                mutableStateOf(FlowCrashHandler.getLastCrash(applicationContext))
+                mutableStateOf(DeadHatCrashHandler.getLastCrash(applicationContext))
             }
 
             if (pendingCrashLog != null) {
                 SideEffect { splashController.contentReady = true }
-                FlowTheme(theme.copy(fontFamily = FlowFontFamily)) {
+                DeadHatTheme(theme.copy(fontFamily = DeadHatFontFamily)) {
                     CrashReportScreen(
                         report = pendingCrashLog!!,
                         onContinue = {
-                            FlowCrashHandler.clearLastCrash(applicationContext)
+                            DeadHatCrashHandler.clearLastCrash(applicationContext)
                             pendingCrashLog = null
                         },
                     )
@@ -260,13 +260,13 @@ class MainActivity : ComponentActivity() {
                 return@setContent
             }
 
-            // Initialize Flow Neuro Engine
+            // Initialize DeadHat Neuro Engine
             LaunchedEffect(Unit) {
-                app.deadhat.data.recommendation.FlowNeuroEngine
+                app.deadhat.data.recommendation.DeadHatNeuroEngine
                     .initialize(applicationContext)
             }
 
-            FlowTheme(theme) {
+            DeadHatTheme(theme) {
                 val splashTone = splashTone(MaterialTheme.colorScheme.background)
                 LaunchedEffect(splashTone) { splashController.rememberTheme(splashTone, appIconController.activeSuffix()) }
 
@@ -294,14 +294,14 @@ class MainActivity : ComponentActivity() {
 
                                 if (appUiRoot == AppUiRoot.TV) {
                                     SideEffect { splashController.contentReady = true }
-                                    FlowTvApp(
+                                    DeadHatTvApp(
                                         deeplinkVideoId = deeplinkVideoId,
                                         isShort = isDeeplinkShort,
                                         onDeeplinkConsumed = { consumeDeeplink() },
                                     )
                                 } else {
                                     ProvideChannelGroupLabels {
-                                        FlowApp(
+                                        DeadHatApp(
                                             currentTheme = theme.themeMode,
                                             themeVariant = theme.themeVariant,
                                             systemLightThemeMode = theme.systemLightThemeMode,
@@ -561,7 +561,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        FlowCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
+        DeadHatCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
         videoLifecycleLog("onResume")
         // GlobalPlayerState outlives this Activity, so an instance destroyed straight out of PiP
         // without an onPictureInPictureModeChanged(false) would leave the flag latched true for
@@ -623,7 +623,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         DiscordPresenceRuntime.setAppForeground(false)
         super.onStop()
-        FlowCrashHandler.recordPhase(
+        DeadHatCrashHandler.recordPhase(
             "activity",
             "onStop pip=$isInPictureInPictureMode " +
                 "backgroundPlay=${lifecyclePlaybackPreferences.settings.backgroundPlayEnabled} " +
@@ -661,7 +661,7 @@ class MainActivity : ComponentActivity() {
         if (cachedAppUiRoot == AppUiRoot.TV) return
         val explicitBackgroundPlaybackActive =
             GlobalPlayerState.isExplicitBackgroundPlaybackActive.value
-        FlowCrashHandler.recordPhase(
+        DeadHatCrashHandler.recordPhase(
             "activity",
             "onUserLeaveHint autoPip=${lifecyclePlaybackPreferences.settings.autoPipEnabled} " +
                 "explicitBackground=$explicitBackgroundPlaybackActive",
@@ -709,7 +709,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        FlowCrashHandler.recordPhase("memory", "MainActivity.onTrimMemory level=$level")
+        DeadHatCrashHandler.recordPhase("memory", "MainActivity.onTrimMemory level=$level")
         videoPlayerManager.get().handleMemoryPressure(
             trimLevel = level,
             videoVisible = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || isInPictureInPictureMode,
@@ -747,7 +747,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handOffVideoPlaybackToBackground() {
-        FlowCrashHandler.recordPhase("background-handoff", "handOffVideoPlaybackToBackground")
+        DeadHatCrashHandler.recordPhase("background-handoff", "handOffVideoPlaybackToBackground")
         videoLifecycleLog("handOffVideoPlaybackToBackground")
         val playerManager =
             app.deadhat.player.EnhancedPlayerManager
@@ -769,7 +769,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleBackgroundPlaybackOnStop() {
-        FlowCrashHandler.recordPhase("background-handoff", "handleBackgroundPlaybackOnStop")
+        DeadHatCrashHandler.recordPhase("background-handoff", "handleBackgroundPlaybackOnStop")
         videoLifecycleLog("handleBackgroundPlaybackOnStop")
         val playerManager =
             app.deadhat.player.EnhancedPlayerManager

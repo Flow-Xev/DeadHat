@@ -93,17 +93,17 @@ import app.deadhat.innertube.pages.channel.ChannelHeader
 import app.deadhat.innertube.pages.channel.ChannelTabKind
 import app.deadhat.innertube.pages.renderer.CommunityPost
 import app.deadhat.ui.components.channel.ChannelBanner
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.shared.ChannelAvatarImage
 import app.deadhat.ui.components.shared.CollectionEditDialog
 import app.deadhat.ui.components.shared.CollectionSheetEntry
 import app.deadhat.ui.components.shared.CommentSortFilter
-import app.deadhat.ui.components.shared.FlowCommentsBottomSheet
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowNoteEditorDialog
-import app.deadhat.ui.components.shared.FlowSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatCommentsBottomSheet
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatNoteEditorDialog
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
 import app.deadhat.ui.components.shared.FullSizeImageDialog
 import app.deadhat.ui.components.shared.SaveToCollectionSheet
 import app.deadhat.ui.components.shared.sortCommentsByFilter
@@ -174,7 +174,7 @@ fun ChannelScreen(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background),
         ) {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = {
                     androidx.compose.animation.AnimatedVisibility(
                         visible = showCollapsedChannelTitle && collapsedChannelTitle.isNotBlank(),
@@ -225,11 +225,11 @@ fun ChannelScreen(
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     uiState.isLoading -> {
-                        FlowLoadingIndicator()
+                        DeadHatLoadingIndicator()
                     }
 
                     uiState.error != null -> {
-                        FlowErrorState(
+                        DeadHatErrorState(
                             error = uiState.error ?: stringResource(R.string.failed_to_load_channel),
                             onRetry = { viewModel.loadChannel(channelUrl) },
                             modifier = Modifier.align(Alignment.Center),
@@ -292,7 +292,7 @@ fun ChannelScreen(
         }
 
         if (communityUiState.activePost != null) {
-            FlowCommentsBottomSheet(
+            DeadHatCommentsBottomSheet(
                 comments = sortedCommunityComments,
                 isLoading = communityUiState.isLoadingComments,
                 onDismiss = viewModel::closeCommunityPostComments,
@@ -343,7 +343,7 @@ fun ChannelScreen(
     }
 
     if (showNoteEditor && notesEnabled) {
-        FlowNoteEditorDialog(
+        DeadHatNoteEditorDialog(
             initialText = channelNote.orEmpty(),
             title = stringResource(R.string.note_channel_title),
             onSave = viewModel::saveChannelNote,

@@ -15,7 +15,7 @@ import androidx.glance.color.ColorProviders
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.widget.core.image.WidgetImageLoader
 import app.deadhat.widget.core.state.nowPlayingSnapshotFlow
-import app.deadhat.widget.core.theme.FlowGlanceTheme
+import app.deadhat.widget.core.theme.DeadHatGlanceTheme
 import app.deadhat.widget.core.theme.artworkColorProviders
 import app.deadhat.widget.core.theme.bakedCornerRadiusPx
 import app.deadhat.widget.core.theme.dpToPx
@@ -35,7 +35,7 @@ class NowPlayingWidget : GlanceAppWidget() {
     ) {
         val snapshot = context.nowPlayingSnapshotFlow { NowPlayingWidgetPublisher.hasPublished }.first()?.copy(isPlaying = false)
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { NowPlayingContent(snapshot = snapshot, artwork = null) } }
+        provideContent { DeadHatGlanceTheme(colors) { NowPlayingContent(snapshot = snapshot, artwork = null) } }
     }
 
     override suspend fun provideGlance(
@@ -66,7 +66,7 @@ class NowPlayingWidget : GlanceAppWidget() {
             }
             // Read so each progress tick recomposes; the bar itself is placed from the clock right now.
             NowPlayingProgressTicker.clock.collectAsState().value
-            FlowGlanceTheme(artworkColors ?: colors) {
+            DeadHatGlanceTheme(artworkColors ?: colors) {
                 NowPlayingContent(snapshot = snapshot, artwork = artwork, nowElapsedMs = SystemClock.elapsedRealtime())
             }
         }

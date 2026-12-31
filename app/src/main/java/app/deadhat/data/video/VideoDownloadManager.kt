@@ -89,8 +89,8 @@ class VideoDownloadManager
     ) {
         companion object {
             private const val TAG = "VideoDownloadManager"
-            const val VIDEO_DIR = "Flow"
-            const val AUDIO_DIR = "Flow"
+            const val VIDEO_DIR = "DeadHat"
+            const val AUDIO_DIR = "DeadHat"
             private const val STAGING_DIR = "staging"
             private const val INTERNAL_DIR = "downloads"
 
@@ -420,7 +420,7 @@ class VideoDownloadManager
          * Based on NewPipe's deletion order:
          *  1. Collect file paths                    (before DB removal)
          *  2. Guard paths against scanner re-insert (ConcurrentHashMap set)
-         *  3. Delete DB entry                       (UI disappears instantly via Room Flow)
+         *  3. Delete DB entry                       (UI disappears instantly via Room DeadHat)
          *  4. Delete files in app-scoped ioScope    (immune to ViewModel back-press cancellation)
          *  5. Notify MediaScanner each file is gone (removes stale index on Android 10+)
          */

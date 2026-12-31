@@ -15,10 +15,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowSelectionRow
-import app.deadhat.ui.components.shared.FlowSwitchRow
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatSelectionRow
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -34,7 +34,7 @@ fun SettingsGroupScope.switch(
     icon: ImageVector? = null,
     @DrawableRes iconRes: Int? = null,
 ) = row(entry.key) { shape ->
-    FlowSwitchRow(
+    DeadHatSwitchRow(
         title = stringResource(entry.title),
         supportingText = summary ?: entry.summaryText(),
         checked = checked,
@@ -59,7 +59,7 @@ fun SettingsGroupScope.switch(
     @DrawableRes iconRes: Int? = null,
 ) = row(entry.key) { shape ->
     val checked by state.collectAsStateWithLifecycle()
-    FlowSwitchRow(
+    DeadHatSwitchRow(
         title = stringResource(entry.title),
         supportingText = entry.summaryText(),
         checked = checked,
@@ -82,7 +82,7 @@ fun SettingsGroupScope.choice(
     icon: ImageVector? = null,
     valueText: @Composable () -> String?,
 ) = row(entry.key) { shape ->
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(entry.title),
         supportingText = valueText() ?: entry.summaryText(),
         onClick = onClick,
@@ -107,7 +107,7 @@ fun SettingsGroupScope.nav(
     icon: ImageVector? = null,
     @DrawableRes iconRes: Int? = null,
 ) = row(entry.key) { shape ->
-    FlowNavRow(
+    DeadHatNavRow(
         title = stringResource(entry.title),
         supportingText = value ?: entry.summaryText(),
         onClick = onClick,
@@ -163,7 +163,7 @@ fun SettingsGroupScope.option(
     supportingText: String? = null,
     enabled: Boolean = true,
 ) = row(key) { shape ->
-    FlowSelectionRow(
+    DeadHatSelectionRow(
         title = label,
         supportingText = supportingText,
         selected = selected,
@@ -176,7 +176,7 @@ fun SettingsGroupScope.option(
 /** A choice between two to four values, answered in place with a connected toggle group. */
 fun <T> SettingsGroupScope.toggleGroup(
     entry: SettingEntry,
-    options: List<FlowToggleOption<T>>,
+    options: List<DeadHatToggleOption<T>>,
     selected: T,
     onSelected: (T) -> Unit,
     enabled: Boolean = true,
@@ -198,7 +198,7 @@ fun <T> SettingsGroupScope.toggleGroup(
 /** A toggle group that collects its own [state]; see the state-backed [switch]. */
 fun <T> SettingsGroupScope.toggleGroup(
     entry: SettingEntry,
-    options: List<FlowToggleOption<T>>,
+    options: List<DeadHatToggleOption<T>>,
     state: StateFlow<T>,
     onSelected: (T) -> Unit,
     enabled: Boolean = true,

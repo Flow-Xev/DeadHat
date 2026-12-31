@@ -22,12 +22,12 @@ import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 import app.deadhat.ui.screens.settings.index.IntegrationsIndex
 
 /**
- * The outside services Flow can talk to: SponsorBlock, DeArrow, Return YouTube Dislike and, in
+ * The outside services DeadHat can talk to: SponsorBlock, DeArrow, Return YouTube Dislike and, in
  * builds that include it, Discord Rich Presence. Each service's first row is its own switch, and
  * the rows that depend on it wait for it.
  */
@@ -97,14 +97,14 @@ internal fun IntegrationsScreen(
                 enabled = commentGifsOn,
             )
             row(IntegrationsIndex.giphyKey.key) { shape ->
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(IntegrationsIndex.giphyKey.title),
                     supportingText =
                         stringResource(
                             when {
-                                giphyKey.isNotBlank() -> R.string.flow_ai_key_set
+                                giphyKey.isNotBlank() -> R.string.deadhat_ai_key_set
                                 BuildConfig.GIPHY_API_KEY.isNotBlank() -> R.string.gif_key_built_in
-                                else -> R.string.flow_ai_key_not_set
+                                else -> R.string.deadhat_ai_key_not_set
                             },
                         ),
                     onClick = { dialog = IntegrationsDialog.GIPHY_KEY },
@@ -112,7 +112,7 @@ internal fun IntegrationsScreen(
                 )
             }
             row(IntegrationsIndex.gifSendFormat.key) { shape ->
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(IntegrationsIndex.gifSendFormat.title),
                     supportingText =
                         stringResource(if (gifTemplate.isBlank()) R.string.gif_format_default else R.string.gif_format_custom),

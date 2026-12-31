@@ -34,7 +34,7 @@ import app.deadhat.widget.core.component.coverSizeFor
 import app.deadhat.widget.core.image.WidgetImageSpec
 import app.deadhat.widget.core.image.preloadWidgetImages
 import app.deadhat.widget.core.image.rememberWidgetImages
-import app.deadhat.widget.core.theme.FlowGlanceTheme
+import app.deadhat.widget.core.theme.DeadHatGlanceTheme
 import app.deadhat.widget.core.theme.WidgetDimens
 import app.deadhat.widget.core.theme.bakedCornerRadiusPx
 import app.deadhat.widget.core.theme.dpToPx
@@ -58,7 +58,7 @@ class OnRepeatWidget : GlanceAppWidget() {
     ) {
         val tracks = withContext(Dispatchers.IO) { widgetEntryPoint(context).onRepeatSource().tracks() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { OnRepeatContent(tracks.map { it.toItem(context, emptyMap()) }) } }
+        provideContent { DeadHatGlanceTheme(colors) { OnRepeatContent(tracks.map { it.toItem(context, emptyMap()) }) } }
     }
 
     override suspend fun provideGlance(
@@ -80,7 +80,7 @@ class OnRepeatWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val images by rememberWidgetImages(context, specs, preloaded)
-            FlowGlanceTheme(colors) {
+            DeadHatGlanceTheme(colors) {
                 OnRepeatContent(tracks.map { it.toItem(context, images) })
             }
         }

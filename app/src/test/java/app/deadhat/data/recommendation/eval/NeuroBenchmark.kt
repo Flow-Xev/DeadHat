@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  * Test-source-set only — never shipped in the APK.
  */
@@ -8,7 +8,7 @@ package app.deadhat.data.recommendation.eval
 
 import app.deadhat.data.recommendation.ContentVector
 import app.deadhat.data.recommendation.FeedEntry
-import app.deadhat.data.recommendation.FlowPersona
+import app.deadhat.data.recommendation.DeadHatPersona
 import app.deadhat.data.recommendation.NeuroDiscovery
 import app.deadhat.data.recommendation.NeuroScoring
 import app.deadhat.data.recommendation.NeuroTokenizer
@@ -276,7 +276,7 @@ internal object NeuroBenchmark {
             // 1. Discovery decides what to search for (the real production selector),
             //    with cluster rotation advanced between refreshes as the engine does.
             val discoveryBrain = brain.copy(clusterRotation = clusterRotation)
-            val discoveryQueries = discovery.generateQueries(discoveryBrain, now) { FlowPersona.EXPLORER }.take(8)
+            val discoveryQueries = discovery.generateQueries(discoveryBrain, now) { DeadHatPersona.EXPLORER }.take(8)
             val queries =
                 discoveryQueries.map { it.query }.ifEmpty { universe.groups.take(4).map { it.topics[0] } }
             queriesPerRefresh += queries
@@ -407,7 +407,7 @@ internal object NeuroBenchmark {
         repeat(sessions) { round ->
             val discoveryBrain = brain.copy(clusterRotation = clusterRotation)
             // Round index doubles as tree depth — models refresh + successive pages.
-            val sessionResult = discovery.generateQueries(discoveryBrain, now, depth = round) { FlowPersona.EXPLORER }
+            val sessionResult = discovery.generateQueries(discoveryBrain, now, depth = round) { DeadHatPersona.EXPLORER }
             val queries = sessionResult.map { it.query }
             val servedClusters = sessionResult.mapNotNull { it.clusterKey }.toSet()
             if (servedClusters.isNotEmpty()) {

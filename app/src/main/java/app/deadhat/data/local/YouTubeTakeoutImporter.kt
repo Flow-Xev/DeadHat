@@ -7,7 +7,7 @@ import app.deadhat.R
 import app.deadhat.data.local.entity.PlaylistEntity
 import app.deadhat.data.local.entity.PlaylistVideoCrossRef
 import app.deadhat.data.local.entity.VideoEntity
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.utils.ThumbnailUrlResolver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -257,7 +257,7 @@ internal class YouTubeTakeoutImporter(
         }
         subscriptions.subscribeAll(imported)
         val names = rows.map { it.channelName }.filter { it.isNotEmpty() }
-        if (names.isNotEmpty()) runCatching { FlowNeuroEngine.bootstrapFromSubscriptions(context, names) }
+        if (names.isNotEmpty()) runCatching { DeadHatNeuroEngine.bootstrapFromSubscriptions(context, names) }
         return imported.size
     }
 

@@ -9,7 +9,7 @@ import androidx.media3.common.util.UnstableApi
 import app.deadhat.R
 import app.deadhat.data.model.Comment
 import app.deadhat.data.model.Video
-import app.deadhat.ui.components.shared.FlowNoteEditorDialog
+import app.deadhat.ui.components.shared.DeadHatNoteEditorDialog
 import app.deadhat.ui.screens.player.dialogs.PlayerBottomSheetsContainer
 import app.deadhat.ui.screens.player.dialogs.PlayerDialogsContainer
 import app.deadhat.ui.screens.player.dialogs.SbSubmitSegmentDialog
@@ -71,7 +71,7 @@ internal fun VideoPlayerDialogs(
     if (screenState.activeSheet == PlayerSheet.Note) {
         val note by playerViewModel.videoNote.collectAsStateWithLifecycle()
         val insertPositionMs = remember { screenState.currentPosition.takeUnless { video.isLive } }
-        FlowNoteEditorDialog(
+        DeadHatNoteEditorDialog(
             initialText = note.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> playerViewModel.saveVideoNote(video.id, text) },

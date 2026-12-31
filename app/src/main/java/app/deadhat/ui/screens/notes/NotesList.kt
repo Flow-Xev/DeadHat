@@ -39,11 +39,11 @@ import app.deadhat.data.notes.NoteKind
 import app.deadhat.data.notes.NoteMoments
 import app.deadhat.ui.components.layout.flowContentPadding
 import app.deadhat.ui.components.shared.ChannelAvatarImage
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowSearchField
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatSearchField
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.components.shared.MediaThumbnail
 import app.deadhat.utils.formatDurationMillis
 
@@ -73,7 +73,7 @@ internal fun NotesListPane(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        FlowSearchField(
+        DeadHatSearchField(
             query = state.query,
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.notes_search_placeholder),
@@ -84,12 +84,12 @@ internal fun NotesListPane(
             leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null) },
             releaseFocusWithKeyboard = true,
         )
-        FlowConnectedToggleGroup(
+        DeadHatConnectedToggleGroup(
             options =
                 listOf(
-                    FlowToggleOption(NotesFilter.All, stringResource(R.string.notes_filter_all)),
-                    FlowToggleOption(NotesFilter.Videos, stringResource(R.string.notes_filter_videos)),
-                    FlowToggleOption(NotesFilter.Channels, stringResource(R.string.notes_filter_channels)),
+                    DeadHatToggleOption(NotesFilter.All, stringResource(R.string.notes_filter_all)),
+                    DeadHatToggleOption(NotesFilter.Videos, stringResource(R.string.notes_filter_videos)),
+                    DeadHatToggleOption(NotesFilter.Channels, stringResource(R.string.notes_filter_channels)),
                 ),
             selected = state.filter,
             onSelected = onFilterChange,
@@ -98,11 +98,11 @@ internal fun NotesListPane(
 
         when {
             state.all == null -> {
-                FlowLoadingIndicator()
+                DeadHatLoadingIndicator()
             }
 
             state.all.isEmpty() -> {
-                FlowEmptyState(
+                DeadHatEmptyState(
                     title = stringResource(R.string.notes_empty_title),
                     subtitle = stringResource(R.string.notes_empty_body),
                     icon = Icons.Outlined.StickyNote2,
@@ -110,7 +110,7 @@ internal fun NotesListPane(
             }
 
             state.visible.isEmpty() -> {
-                FlowEmptyState(
+                DeadHatEmptyState(
                     title = stringResource(R.string.notes_no_match_title),
                     subtitle = stringResource(R.string.notes_no_match_body),
                     icon = Icons.Default.Search,

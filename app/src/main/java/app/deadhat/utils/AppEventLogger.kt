@@ -10,7 +10,7 @@ import android.util.Log
 /**
  * Logs what the app itself is doing that nothing else writes down: screens opening and closing,
  * the app going to the background and coming back, and the system asking it to free memory.
- * Everything goes through [Log], so [FlowLogger] records it with the rest.
+ * Everything goes through [Log], so [DeadHatLogger] records it with the rest.
  */
 object AppEventLogger {
     private const val TAG = "FlowEvents"
@@ -43,15 +43,15 @@ object AppEventLogger {
         app.registerComponentCallbacks(
             object : ComponentCallbacks2 {
                 override fun onLowMemory() {
-                    if (FlowLogger.isEnabled) Log.w(TAG, "System is low on memory")
+                    if (DeadHatLogger.isEnabled) Log.w(TAG, "System is low on memory")
                 }
 
                 override fun onTrimMemory(level: Int) {
-                    if (FlowLogger.isEnabled) Log.w(TAG, "System asked the app to trim memory (level $level)")
+                    if (DeadHatLogger.isEnabled) Log.w(TAG, "System asked the app to trim memory (level $level)")
                 }
 
                 override fun onConfigurationChanged(newConfig: Configuration) {
-                    if (FlowLogger.isEnabled) {
+                    if (DeadHatLogger.isEnabled) {
                         Log.i(
                             TAG,
                             "Configuration changed: orientation=${newConfig.orientation} locales=${newConfig.locales}",
@@ -64,7 +64,7 @@ object AppEventLogger {
 
     /** A navigation destination became the current screen. */
     fun screen(route: String?) {
-        if (!FlowLogger.isEnabled) return
+        if (!DeadHatLogger.isEnabled) return
         Log.i(TAG, "Screen: ${route ?: "unknown"}")
     }
 
@@ -72,7 +72,7 @@ object AppEventLogger {
         activity: Activity,
         what: String,
     ) {
-        if (!FlowLogger.isEnabled) return
+        if (!DeadHatLogger.isEnabled) return
         Log.i(TAG, "${activity.javaClass.simpleName} $what")
     }
 }

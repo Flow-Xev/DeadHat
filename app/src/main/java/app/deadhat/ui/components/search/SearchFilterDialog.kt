@@ -37,8 +37,8 @@ import app.deadhat.data.local.SearchFeature
 import app.deadhat.data.local.SearchFilter
 import app.deadhat.data.local.SortType
 import app.deadhat.data.local.UploadDate
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 
 /**
  * Search filters, laid out the way YouTube's own dialog is: one row per single-choice group with
@@ -57,7 +57,7 @@ fun SearchFilterDialog(
     var draft by remember(filter) { mutableStateOf(filter) }
     val videoFilters = draft.contentType != ContentType.CHANNELS && draft.contentType != ContentType.PLAYLISTS
 
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.search_filters_title)) },
         text = {
@@ -112,7 +112,7 @@ fun SearchFilterDialog(
                     ) {
                         SearchFeature.entries.forEach { feature ->
                             val selected = feature in draft.features
-                            FlowFilterChip(
+                            DeadHatFilterChip(
                                 label = stringResource(feature.labelRes()),
                                 selected = selected,
                                 onClick = {

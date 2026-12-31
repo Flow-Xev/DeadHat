@@ -33,14 +33,14 @@ import app.deadhat.innertube.models.PlaylistItem
 import app.deadhat.innertube.models.SongItem
 import app.deadhat.innertube.models.YTItem
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.item.MusicCardOverflowButton
 import app.deadhat.ui.components.music.item.MusicCollectionCard
 import app.deadhat.ui.components.music.item.MusicTrackItem
 import app.deadhat.ui.components.music.sheet.LocalMusicMenus
 import app.deadhat.ui.components.music.sheet.toCollectionActionItem
-import app.deadhat.ui.components.shared.FlowFeedProgress
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatFeedProgress
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.flowArtistShape
 
 private val GridCellMinWidth = 150.dp
@@ -98,7 +98,7 @@ fun ArtistItemsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = artistItemsPage?.title ?: "",
                 onBack = onBackClick,
             )
@@ -111,7 +111,7 @@ fun ArtistItemsScreen(
                     .fillMaxSize(),
         ) {
             if (isLoading) {
-                FlowLoadingIndicator()
+                DeadHatLoadingIndicator()
             } else if (artistItemsPage != null) {
                 if (artistItemsPage.items.firstOrNull() is SongItem) {
                     LazyColumn(
@@ -131,7 +131,7 @@ fun ArtistItemsScreen(
                             }
                         }
                         if (isMoreLoading) {
-                            item(key = "more_loading") { FlowFeedProgress() }
+                            item(key = "more_loading") { DeadHatFeedProgress() }
                         }
                     }
                 } else {
@@ -169,7 +169,7 @@ fun ArtistItemsScreen(
                             )
                         }
                         if (isMoreLoading) {
-                            item(key = "more_loading") { FlowFeedProgress() }
+                            item(key = "more_loading") { DeadHatFeedProgress() }
                         }
                     }
                 }

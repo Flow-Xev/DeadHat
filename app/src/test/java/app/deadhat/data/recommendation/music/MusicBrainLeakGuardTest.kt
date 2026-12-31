@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -18,7 +18,7 @@ import java.io.File
 class MusicBrainLeakGuardTest {
     private val forbidden =
         listOf(
-            "FlowNeuroEngine",
+            "DeadHatNeuroEngine",
             "NeuroScoring",
             "NeuroDiscovery",
             "NeuroStorage",

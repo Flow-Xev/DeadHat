@@ -52,15 +52,15 @@ import app.deadhat.R
 import app.deadhat.data.audio.eq.EqMode
 import app.deadhat.data.audio.eq.EqState
 import app.deadhat.ui.components.equalizer.EqBandEditor
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
-import app.deadhat.ui.components.layout.topbar.FlowGlobalActionsMode
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
-import app.deadhat.ui.components.layout.topbar.FlowTopBarMenuItem
-import app.deadhat.ui.components.layout.topbar.FlowTopBarOverflow
-import app.deadhat.ui.components.shared.FlowModalSheetDefaults
-import app.deadhat.ui.components.shared.rememberFlowPaneState
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.layout.topbar.DeadHatGlobalActionsMode
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBarMenuItem
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBarOverflow
+import app.deadhat.ui.components.shared.DeadHatModalSheetDefaults
+import app.deadhat.ui.components.shared.rememberDeadHatPaneState
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 import app.deadhat.utils.shareLink
 import kotlinx.coroutines.launch
 
@@ -87,7 +87,7 @@ fun EqualizerScreen(
     var dialog by remember { mutableStateOf<EqDialog?>(null) }
     val systemEqualizer = remember { viewModel.systemEqualizerIntent() }
     val undoLabel = stringResource(R.string.undo)
-    val panes = rememberFlowPaneState()
+    val panes = rememberDeadHatPaneState()
     val twoPane = !inSettings && panes.showsSidePane
 
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(viewModel::importFromFile) }
@@ -114,44 +114,44 @@ fun EqualizerScreen(
         modifier = modifier,
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = MaterialTheme.colorScheme.background,
-        snackbarHost = { SnackbarHost(snackbar, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) },
+        snackbarHost = { SnackbarHost(snackbar, Modifier.floatAboveBottomChrome(LocalDeadHatBottomInsets.current)) },
         topBar = {
             if (showPresets) {
-                FlowTopBar(
+                DeadHatTopBar(
                     title = stringResource(R.string.eq_presets),
                     onBack = { showPresets = false },
-                    globalActions = FlowGlobalActionsMode.None,
+                    globalActions = DeadHatGlobalActionsMode.None,
                 )
             } else {
-                FlowTopBar(
+                DeadHatTopBar(
                     title = stringResource(R.string.equalizer),
                     onBack = onBack,
-                    globalActions = FlowGlobalActionsMode.None,
+                    globalActions = DeadHatGlobalActionsMode.None,
                     actions = {
                         IconButton(onClick = viewModel::undo, enabled = canUndo) {
                             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = undoLabel)
                         }
                         CompareButton(onBypass = viewModel::setBypass)
-                        FlowTopBarOverflow(
+                        DeadHatTopBarOverflow(
                             items =
                                 listOf(
-                                    FlowTopBarMenuItem(
+                                    DeadHatTopBarMenuItem(
                                         stringResource(R.string.eq_presets),
                                         { showPresets = true },
                                         icon = Icons.Outlined.LibraryMusic,
                                     ),
-                                    FlowTopBarMenuItem(
+                                    DeadHatTopBarMenuItem(
                                         stringResource(R.string.eq_import_file),
                                         { openFile.launch(IMPORT_TYPES) },
                                         icon = Icons.Outlined.UploadFile,
                                     ),
-                                    FlowTopBarMenuItem(
+                                    DeadHatTopBarMenuItem(
                                         stringResource(R.string.eq_paste_text),
                                         { dialog = EqDialog.Paste },
                                         icon = Icons.Outlined.ContentPaste,
                                     ),
-                                    FlowTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Outlined.IosShare),
-                                    FlowTopBarMenuItem(
+                                    DeadHatTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Outlined.IosShare),
+                                    DeadHatTopBarMenuItem(
                                         stringResource(R.string.reset),
                                         viewModel::resetCurve,
                                         icon = Icons.Outlined.RestartAlt,
@@ -218,9 +218,9 @@ private fun BandSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
-        modifier = FlowModalSheetDefaults.modifier,
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        sheetState = rememberDeadHatSheetState(),
+        modifier = DeadHatModalSheetDefaults.modifier,
+        contentWindowInsets = DeadHatModalSheetDefaults.contentWindowInsets,
     ) {
         EqBandEditor(
             index = index,

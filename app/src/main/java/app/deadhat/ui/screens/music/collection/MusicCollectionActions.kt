@@ -15,7 +15,7 @@ import androidx.compose.material.icons.rounded.SaveAs
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowSelectionAction
+import app.deadhat.ui.components.shared.DeadHatSelectionAction
 
 /** The header's ⋮ menu: add songs, edit or delete your own playlist, or add all of these to one of yours. */
 @Composable
@@ -81,16 +81,16 @@ internal fun selectionActions(
     onAddTo: () -> Unit,
     onDownload: () -> Unit,
     onRemove: () -> Unit,
-): List<FlowSelectionAction> =
+): List<DeadHatSelectionAction> =
     buildList {
-        add(FlowSelectionAction(Icons.Rounded.QueuePlayNext, stringResource(R.string.play_next), onClick = onPlayNext))
-        add(FlowSelectionAction(Icons.Rounded.AddToQueue, stringResource(R.string.add_to_queue), onClick = onAddToQueue))
-        add(FlowSelectionAction(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddTo))
-        add(FlowSelectionAction(Icons.Rounded.Download, stringResource(R.string.download), onClick = onDownload))
+        add(DeadHatSelectionAction(Icons.Rounded.QueuePlayNext, stringResource(R.string.play_next), onClick = onPlayNext))
+        add(DeadHatSelectionAction(Icons.Rounded.AddToQueue, stringResource(R.string.add_to_queue), onClick = onAddToQueue))
+        add(DeadHatSelectionAction(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddTo))
+        add(DeadHatSelectionAction(Icons.Rounded.Download, stringResource(R.string.download), onClick = onDownload))
         when (state.kind) {
             MusicCollectionKind.OWN -> {
                 add(
-                    FlowSelectionAction(
+                    DeadHatSelectionAction(
                         Icons.Rounded.RemoveCircleOutline,
                         stringResource(R.string.remove),
                         onClick = onRemove,
@@ -99,7 +99,7 @@ internal fun selectionActions(
             }
 
             MusicCollectionKind.LIKED -> {
-                add(FlowSelectionAction(Icons.Rounded.HeartBroken, stringResource(R.string.unlike), onClick = onRemove))
+                add(DeadHatSelectionAction(Icons.Rounded.HeartBroken, stringResource(R.string.unlike), onClick = onRemove))
             }
 
             else -> {

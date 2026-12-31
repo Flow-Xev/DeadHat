@@ -34,7 +34,7 @@ import app.deadhat.R
 import app.deadhat.widget.core.action.WidgetDeepLink
 import app.deadhat.widget.core.image.ShapeDecor
 import app.deadhat.widget.core.image.WidgetShape
-import app.deadhat.widget.core.theme.FlowGlanceTheme
+import app.deadhat.widget.core.theme.DeadHatGlanceTheme
 import app.deadhat.widget.core.theme.WidgetDimens
 import app.deadhat.widget.core.theme.WidgetText
 import app.deadhat.widget.core.theme.widgetColorsFlow
@@ -50,7 +50,7 @@ class RecognizeWidget : GlanceAppWidget() {
         widgetCategory: Int,
     ) {
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { RecognizeContent() } }
+        provideContent { DeadHatGlanceTheme(colors) { RecognizeContent() } }
     }
 
     override suspend fun provideGlance(
@@ -61,7 +61,7 @@ class RecognizeWidget : GlanceAppWidget() {
         val initialColors = colorsFlow.first()
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
-            FlowGlanceTheme(colors) {
+            DeadHatGlanceTheme(colors) {
                 RecognizeContent()
             }
         }

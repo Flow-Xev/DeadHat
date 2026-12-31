@@ -52,7 +52,7 @@ import app.deadhat.data.music.DownloadedTrack
 import app.deadhat.data.video.DownloadedVideo
 import app.deadhat.data.model.Video
 import app.deadhat.data.video.storage.StorageAccess
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.library.ActiveDownloadActions
 import app.deadhat.ui.components.library.DownloadCollectionsShelf
 import app.deadhat.ui.components.library.DownloadsRecoveryCard
@@ -63,10 +63,10 @@ import app.deadhat.ui.components.library.MusicDownloadsList
 import app.deadhat.ui.components.library.RemoveDownloadCollectionDialog
 import app.deadhat.ui.components.library.VideosDownloadsList
 import app.deadhat.ui.components.library.libraryHeaderIsOneRow
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowSelectionAction
-import app.deadhat.ui.components.shared.FlowSelectionToolbar
-import app.deadhat.ui.components.shared.FlowSortChip
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatSelectionAction
+import app.deadhat.ui.components.shared.DeadHatSelectionToolbar
+import app.deadhat.ui.components.shared.DeadHatSortChip
 import app.deadhat.ui.components.shared.MediaKind
 import app.deadhat.ui.components.shared.dismissKeyboardOnPress
 import app.deadhat.ui.components.shared.flowGridColumns
@@ -146,7 +146,7 @@ fun DownloadsScreen(
             onCancelAll = { removeIncompleteOf = selectedKind },
         )
     val sortChip: @Composable () -> Unit = {
-        FlowSortChip(
+        DeadHatSortChip(
             options = DownloadSort.entries,
             selected = uiState.sort,
             default = DownloadSort.NEWEST,
@@ -172,7 +172,7 @@ fun DownloadsScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title =
                     if (selectionMode) {
                         pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size)
@@ -296,12 +296,12 @@ fun DownloadsScreen(
                     }
                 }
             }
-            FlowSelectionToolbar(
+            DeadHatSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
+                        DeadHatSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
                             pendingDeletion = PendingDeletion(selectedIds, title = null)
                         },
                     ),
@@ -338,7 +338,7 @@ fun DownloadsScreen(
 
     removeIncompleteOf?.let { kind ->
         val count = if (kind == MediaKind.Videos) uiState.incompleteVideoDownloads.size else uiState.incompleteMusicDownloads.size
-        FlowAlertDialog(
+        DeadHatAlertDialog(
             onDismissRequest = { removeIncompleteOf = null },
             title = { Text(stringResource(R.string.remove_incomplete_downloads)) },
             text = { Text(pluralStringResource(R.plurals.remove_incomplete_downloads_message, count, count)) },
@@ -361,7 +361,7 @@ private fun DeleteDownloadsDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.delete_download_dialog_title)) },
         text = {

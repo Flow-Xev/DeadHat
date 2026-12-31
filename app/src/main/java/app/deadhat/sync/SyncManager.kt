@@ -376,7 +376,7 @@ class SyncManager
                     }
 
                     QrCodec.QrError.MALFORMED, QrCodec.QrError.BAD_KEY, QrCodec.QrError.BAD_SESSION -> {
-                        R.string.sync_error_qr_not_flow
+                        R.string.sync_error_qr_not_deadhat
                     }
 
                     QrCodec.QrError.BAD_ADDRESS -> {

@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.local.ThumbnailQuality
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.LocalThumbnailQuality
 import app.deadhat.ui.components.shared.VideoThumbnailImage
 import app.deadhat.ui.theme.PlayerScrim
@@ -205,7 +205,7 @@ internal fun ShortsBufferingIndicator(
         exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
         modifier = modifier,
     ) {
-        FlowLoadingIndicator(modifier = Modifier.size(ShortsOverlayDefaults.BufferingIndicatorSize))
+        DeadHatLoadingIndicator(modifier = Modifier.size(ShortsOverlayDefaults.BufferingIndicatorSize))
     }
 }
 

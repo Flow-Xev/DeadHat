@@ -26,11 +26,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.model.Channel
-import app.deadhat.ui.components.shared.FlowPopIn
-import app.deadhat.ui.components.shared.FlowQuickSearchChips
-import app.deadhat.ui.components.shared.FlowSearchField
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatPopIn
+import app.deadhat.ui.components.shared.DeadHatQuickSearchChips
+import app.deadhat.ui.components.shared.DeadHatSearchField
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
 import app.deadhat.ui.components.shared.MediaChannelSubscribeRow
 import app.deadhat.ui.components.shared.dismissKeyboardOnPress
 import app.deadhat.ui.components.shared.flowSegmentShape
@@ -58,7 +58,7 @@ internal fun ChannelsStep(
     ) {
         header()
         item(key = "search") {
-            FlowSearchField(
+            DeadHatSearchField(
                 query = state.query,
                 onQueryChange = onQueryChange,
                 placeholder = stringResource(R.string.onboarding_channels_search_placeholder),
@@ -69,7 +69,7 @@ internal fun ChannelsStep(
             )
         }
         item(key = "quick") {
-            FlowQuickSearchChips(
+            DeadHatQuickSearchChips(
                 searches = state.topics.take(MAX_QUICK_SEARCHES),
                 query = state.query,
                 onQueryChange = onQueryChange,
@@ -105,7 +105,7 @@ private fun LazyListScope.channelResults(
         }
 
         state.results.isNotEmpty() -> {
-            item(key = "results") { FlowSectionHeader(stringResource(R.string.onboarding_channels_results_header)) }
+            item(key = "results") { DeadHatSectionHeader(stringResource(R.string.onboarding_channels_results_header)) }
             itemsIndexed(state.results, key = { _, channel -> channel.id }) { index, channel ->
                 val row: @Composable () -> Unit = {
                     MediaChannelSubscribeRow(
@@ -122,8 +122,8 @@ private fun LazyListScope.channelResults(
                         onNotificationsChange = { onNotificationsChange(channel.id, it) },
                     )
                 }
-                val modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap)
-                if (index < MAX_POPPED_ROWS) FlowPopIn(index, modifier) { row() } else Box(modifier) { row() }
+                val modifier = Modifier.animateItem().padding(bottom = DeadHatSegmentedGap)
+                if (index < MAX_POPPED_ROWS) DeadHatPopIn(index, modifier) { row() } else Box(modifier) { row() }
             }
         }
     }

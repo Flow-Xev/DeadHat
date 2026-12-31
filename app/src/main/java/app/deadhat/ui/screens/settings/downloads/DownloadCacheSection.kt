@@ -41,9 +41,9 @@ import app.deadhat.data.local.MediaCacheSizes
 import app.deadhat.data.repository.MediaCacheType
 import app.deadhat.data.repository.MediaCacheUsage
 import app.deadhat.ui.components.settings.SettingsListScope
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.DownloadsIndex
 
 private val UsageSpacing = 8.dp
@@ -104,10 +104,10 @@ internal fun DownloadCacheLimitDialog(
     val selected by state.collectAsStateWithLifecycle()
     val artwork = type == MediaCacheType.ARTWORK
     val options = if (artwork) MediaCacheSizes.ARTWORK_OPTIONS_MB else MediaCacheSizes.MEDIA_OPTIONS_MB
-    FlowChoiceDialog(
+    DeadHatChoiceDialog(
         title = stringResource(type.sizeTitle()),
         description = stringResource(R.string.cache_size_applies_on_restart),
-        options = options.map { FlowChoice(it, stringResource(cacheSizeLabel(it, artwork))) },
+        options = options.map { DeadHatChoice(it, stringResource(cacheSizeLabel(it, artwork))) },
         selected = selected,
         onSelect = { viewModel.setLimit(type, it) },
         onDismiss = onDismiss,
@@ -232,7 +232,7 @@ private fun CacheRow(
         TextButton(onClick = { viewModel.clear(type) }) { Text(stringResource(R.string.clear)) }
     }
     if (onClick != null) {
-        FlowNavRow(
+        DeadHatNavRow(
             title = stringResource(type.title()),
             supportingText = summary,
             onClick = onClick,

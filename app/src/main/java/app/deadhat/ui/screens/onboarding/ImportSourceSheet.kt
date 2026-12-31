@@ -14,11 +14,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.data.backup.ImportKind
 import app.deadhat.data.backup.ImportSource
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowRowGroup
-import app.deadhat.ui.components.shared.FlowSheetHeader
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatRowGroup
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
 import app.deadhat.ui.components.shared.flowRowGroupShape
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 
 private val SheetBottomPadding = 16.dp
 
@@ -32,17 +32,17 @@ internal fun ImportSourceSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberDeadHatSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        DeadHatSheetHeader(
             title = stringResource(source.titleRes),
             onClose = onDismiss,
             showDragHandle = false,
         )
-        FlowRowGroup(Modifier.verticalScroll(rememberScrollState()).padding(bottom = SheetBottomPadding)) {
+        DeadHatRowGroup(Modifier.verticalScroll(rememberScrollState()).padding(bottom = SheetBottomPadding)) {
             source.kinds.forEachIndexed { index, kind ->
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(kind.titleRes),
                     supportingText = stringResource(kind.descriptionRes),
                     leadingIcon = Icons.Outlined.FileOpen,

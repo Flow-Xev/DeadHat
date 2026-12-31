@@ -35,16 +35,16 @@ import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.data.music.model.audioMusicOnly
 import app.deadhat.innertube.pages.MoodAndGenres
 import app.deadhat.ui.TabScrollEventBus
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
 import app.deadhat.ui.components.layout.floatAboveBottomChrome
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.section.HomeSectionType
 import app.deadhat.ui.components.music.section.MusicHomeLibrary
 import app.deadhat.ui.components.music.section.musicHomeFeed
 import app.deadhat.ui.components.music.sheet.LocalMusicMenus
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowPullToRefreshBox
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatPullToRefreshBox
 import app.deadhat.ui.components.shared.MusicScreenShimmerLoading
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
@@ -146,11 +146,11 @@ fun EnhancedMusicScreen(
     }
     val musicMenus = LocalMusicMenus.current
 
-    val bottomInsets = LocalFlowBottomInsets.current
+    val bottomInsets = LocalDeadHatBottomInsets.current
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = stringResource(R.string.screen_title_music),
                 actions = {
                     IconButton(onClick = onSearchClick) {
@@ -184,7 +184,7 @@ fun EnhancedMusicScreen(
                 }
 
                 uiState.error != null && uiState.trendingSongs.isEmpty() -> {
-                    FlowErrorState(
+                    DeadHatErrorState(
                         error = uiState.error ?: stringResource(R.string.error_occurred),
                         onRetry = { viewModel.retry() },
                     )
@@ -213,7 +213,7 @@ fun EnhancedMusicScreen(
                         }
                     val pullState = rememberPullToRefreshState()
 
-                    FlowPullToRefreshBox(
+                    DeadHatPullToRefreshBox(
                         isRefreshing = uiState.isLoading,
                         onRefresh = { viewModel.refresh() },
                         state = pullState,

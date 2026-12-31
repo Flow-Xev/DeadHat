@@ -18,13 +18,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
-import app.deadhat.ui.components.layout.navigation.resolveDefaultFlowTab
-import app.deadhat.ui.components.layout.navigation.visibleFlowTabs
+import app.deadhat.ui.components.layout.navigation.resolveDefaultDeadHatTab
+import app.deadhat.ui.components.layout.navigation.visibleDeadHatTabs
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.switch
 import app.deadhat.ui.screens.settings.index.NavigationBarIndex
 
-/** Which tabs the navigation bar shows, in what order, and which one Flow opens on. */
+/** Which tabs the navigation bar shows, in what order, and which one DeadHat opens on. */
 @Composable
 internal fun NavigationBarScreen(
     onBack: (() -> Unit)?,
@@ -38,8 +38,8 @@ internal fun NavigationBarScreen(
     val defaultIndex by viewModel.defaultNavTabIndex.collectAsStateWithLifecycle()
 
     val effectiveVisibility = visibility.copy(shorts = visibility.shorts && shortsContent)
-    val visibleTabs = visibleFlowTabs(order, effectiveVisibility)
-    val defaultTab = resolveDefaultFlowTab(defaultIndex, order, effectiveVisibility)
+    val visibleTabs = visibleDeadHatTabs(order, effectiveVisibility)
+    val defaultTab = resolveDefaultDeadHatTab(defaultIndex, order, effectiveVisibility)
     val shortsHiddenSummary = stringResource(R.string.settings_shorts_tab_disabled_summary)
 
     SettingsPage(

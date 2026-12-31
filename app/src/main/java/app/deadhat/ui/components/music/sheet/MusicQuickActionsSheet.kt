@@ -35,7 +35,7 @@ import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
 import app.deadhat.ui.components.shared.ArtworkThumbnail
 import app.deadhat.ui.components.shared.ChannelAvatarStack
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.components.shared.quickactions.MediaDetailsPage
 import app.deadhat.ui.components.shared.quickactions.MediaDetailsSubject
 import app.deadhat.ui.components.shared.quickactions.QuickActionRow
@@ -148,7 +148,7 @@ fun MusicQuickActionsSheet(
                     rows =
                         listOf(
                             QuickActionRow("details") { shape ->
-                                FlowNavRow(
+                                DeadHatNavRow(
                                     title = stringResource(R.string.details_metadata),
                                     leadingIcon = Icons.Outlined.Info,
                                     onClick = { page = SongMenuPage.Details },
@@ -300,7 +300,7 @@ private fun goToRows(
             val several = artists.size > 1
             add(
                 QuickActionRow("artist") { shape ->
-                    FlowNavRow(
+                    DeadHatNavRow(
                         title = if (several) artists.joinToString { it.name } else artists.first().name.ifBlank { track.artist },
                         onClick = {
                             if (several) {
@@ -345,7 +345,7 @@ private fun artistRow(
     val navigator = LocalMediaNavigator.current
     val ringColor = MaterialTheme.colorScheme.surfaceContainerHigh
     return QuickActionRow(artist.id.orEmpty()) { shape ->
-        FlowNavRow(
+        DeadHatNavRow(
             title = artist.name,
             onClick = {
                 navigator.openArtist(artist.id.orEmpty())

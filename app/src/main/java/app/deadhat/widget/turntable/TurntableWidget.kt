@@ -40,7 +40,7 @@ import app.deadhat.widget.core.image.WidgetImageLoader
 import app.deadhat.widget.core.image.WidgetShape
 import app.deadhat.widget.core.state.NowPlayingSnapshot
 import app.deadhat.widget.core.state.nowPlayingSnapshotFlow
-import app.deadhat.widget.core.theme.FlowGlanceTheme
+import app.deadhat.widget.core.theme.DeadHatGlanceTheme
 import app.deadhat.widget.core.theme.artworkColorProviders
 import app.deadhat.widget.core.theme.dpToPx
 import app.deadhat.widget.core.theme.widgetColorsFlow
@@ -65,7 +65,7 @@ class TurntableWidget : GlanceAppWidget() {
     ) {
         val snapshot = context.nowPlayingSnapshotFlow { NowPlayingWidgetPublisher.hasPublished }.first()?.copy(isPlaying = true)
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { TurntableContent(snapshot = snapshot, disc = null) } }
+        provideContent { DeadHatGlanceTheme(colors) { TurntableContent(snapshot = snapshot, disc = null) } }
     }
 
     override suspend fun provideGlance(
@@ -96,7 +96,7 @@ class TurntableWidget : GlanceAppWidget() {
             val artworkColors by produceState<ColorProviders?>(initialArtworkColors, snapshot?.artworkUrl, style, colors) {
                 value = artworkColorProviders(context, snapshot?.artworkUrl, style, colors)
             }
-            FlowGlanceTheme(artworkColors ?: colors) {
+            DeadHatGlanceTheme(artworkColors ?: colors) {
                 TurntableContent(snapshot = snapshot, disc = disc)
             }
         }

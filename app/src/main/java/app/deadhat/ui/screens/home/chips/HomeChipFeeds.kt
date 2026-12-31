@@ -14,7 +14,7 @@ import app.deadhat.data.model.Playlist
 import app.deadhat.data.model.Video
 import app.deadhat.data.recommendation.ChannelMemoryRepository
 import app.deadhat.data.recommendation.FeedExclusions
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.GraphSeedInput
 import app.deadhat.data.recommendation.GraphSeedSelector
 import app.deadhat.data.recommendation.InterestChip
@@ -164,7 +164,7 @@ class HomeChipFeeds
                 return
             }
             (chip as? HomeChip.Interest)?.let { interest ->
-                scope.launch { FlowNeuroEngine.noteSessionTopics(interest.interest.topics.take(HomeChipParams.SESSION_TOPICS)) }
+                scope.launch { DeadHatNeuroEngine.noteSessionTopics(interest.interest.topics.take(HomeChipParams.SESSION_TOPICS)) }
             }
             chipsState.update { it.copy(selected = chip.key, feed = cache.get(chip, System.currentTimeMillis()) ?: ChipFeed.Loading) }
             load(chip, force = false)
@@ -252,7 +252,7 @@ class HomeChipFeeds
                     .filter { !it.isShort }
                     .filterWatched(context.watched())
                     .filterNot(exclusions::hidesFromRecommendations)
-            return if (pool.isEmpty()) pool else withSubscriptionAvatars(FlowNeuroEngine.rank(pool, userSubs()))
+            return if (pool.isEmpty()) pool else withSubscriptionAvatars(DeadHatNeuroEngine.rank(pool, userSubs()))
         }
 
         /** Subscription-store rows carry no avatar; the subscription list already knows each one. */
@@ -371,12 +371,12 @@ class HomeChipFeeds
 
         private suspend fun interestVideos(interest: InterestChip): List<Video> {
             val history = feedSources.historySeedInputs()
-            val clusterOf = FlowNeuroEngine.clusterKeys(history.map { it.asVideo() })
+            val clusterOf = DeadHatNeuroEngine.clusterKeys(history.map { it.asVideo() })
             val seeds =
                 GraphSeedSelector
                     .select(history.filter { clusterOf[it.id] == interest.representative }, HomeChipParams.RELATED_SEEDS)
             val stored = storedUploads().filter { !it.isShort }
-            val storedClusters = FlowNeuroEngine.clusterKeys(stored)
+            val storedClusters = DeadHatNeuroEngine.clusterKeys(stored)
             val pool =
                 search(interestQueries(interest)) +
                     related(seeds) +
@@ -386,8 +386,8 @@ class HomeChipFeeds
 
         private suspend fun newToYou(): List<Video> {
             val strongSeeds = GraphSeedSelector.select(feedSources.historySeedInputs(), HomeChipParams.RELATED_SEEDS)
-            val pool = search(FlowNeuroEngine.explorationQueries(HomeChipParams.QUERIES_PER_INTEREST)) + related(strongSeeds)
-            val brain = FlowNeuroEngine.getBrainSnapshot()
+            val pool = search(DeadHatNeuroEngine.explorationQueries(HomeChipParams.QUERIES_PER_INTEREST)) + related(strongSeeds)
+            val brain = DeadHatNeuroEngine.getBrainSnapshot()
             val known =
                 buildSet {
                     viewHistory.getRecentVideoHistory(HomeChipParams.HISTORY_LOOKBACK, includeShorts = true).mapTo(this) { it.channelId }
@@ -401,7 +401,7 @@ class HomeChipFeeds
                     runCatching { channelMemory.remembered() }.getOrDefault(emptyList()).mapTo(this) { it.channelId }
                 }
             val unknown = fromUnknownChannels(ranked(pool), known)
-            val rejected = FlowNeuroEngine.rejectedByPattern(unknown)
+            val rejected = DeadHatNeuroEngine.rejectedByPattern(unknown)
             return unknown.filterNot { it.id in rejected }.take(HomeChipParams.MAX_VIDEOS)
         }
 
@@ -521,7 +521,7 @@ class HomeChipFeeds
             runCatching { videoStats.snapshot() }.getOrNull()?.months?.values?.forEach { month ->
                 month.videoViews.forEach { (id, views) -> rewatches.merge(id, views, Int::plus) }
             }
-            val taste = FlowNeuroEngine.tasteAffinity(history.map { it.toResumeVideo() })
+            val taste = DeadHatNeuroEngine.tasteAffinity(history.map { it.toResumeVideo() })
             val disliked = runCatching { likedVideos.dislikedVideoIds() }.getOrDefault(emptySet())
             val exclusions = context.exclusions()
             val ordered =
@@ -557,7 +557,7 @@ class HomeChipFeeds
                         ) to it.likedAt
                     }
             if (videos.isEmpty()) return emptyList()
-            val clusters = FlowNeuroEngine.clusterKeys(videos.map { it.first })
+            val clusters = DeadHatNeuroEngine.clusterKeys(videos.map { it.first })
             val likedIds = likes.mapTo(HashSet()) { it.videoId }
             val candidates =
                 videos.map { (video, at) ->
@@ -571,7 +571,7 @@ class HomeChipFeeds
                         longTerm = liked || now - at > RECENT_SEED_MS,
                     )
                 }
-            val brain = FlowNeuroEngine.getBrainSnapshot()
+            val brain = DeadHatNeuroEngine.getBrainSnapshot()
             val disliked = runCatching { likedVideos.dislikedVideoIds() }.getOrDefault(emptySet())
             return mixSeeds(candidates, disliked + brain.suppressedVideoIds.keys, brain.blockedChannels + brain.suppressedChannels.keys)
         }

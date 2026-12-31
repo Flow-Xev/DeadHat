@@ -3,7 +3,7 @@ package app.deadhat.data.repository
 import android.content.Context
 import android.os.SystemClock
 import app.deadhat.network.AppProxyManager
-import app.deadhat.utils.FlowTrace
+import app.deadhat.utils.DeadHatTrace
 import okhttp3.OkHttpClient
 import org.schabi.newpipe.extractor.downloader.Downloader
 import org.schabi.newpipe.extractor.downloader.Request
@@ -91,20 +91,20 @@ class NewPipeDownloader private constructor(
             builder.get()
         }
 
-        FlowTrace.d(FlowTrace.NEWPIPE) {
+        DeadHatTrace.d(DeadHatTrace.NEWPIPE) {
             "extractor request: $httpMethod ${url.substringBefore('?')} (query ${if ('?' in url) "present" else "none"}, " +
                 "${headers.size} headers, body ${dataToSend?.size ?: 0} bytes)"
         }
         val started = SystemClock.elapsedRealtime()
         return client.newCall(builder.build()).execute().use { response ->
             if (response.code == 429) {
-                FlowTrace.w(FlowTrace.NEWPIPE) { "extractor request got 429, asking for reCaptcha: ${url.substringBefore('?')}" }
+                DeadHatTrace.w(DeadHatTrace.NEWPIPE) { "extractor request got 429, asking for reCaptcha: ${url.substringBefore('?')}" }
                 throw ReCaptchaException("reCaptcha Challenge requested", url)
             }
 
             val responseString = response.body?.string() ?: ""
             val responseHeaders = response.headers.toMultimap()
-            FlowTrace.d(FlowTrace.NEWPIPE) {
+            DeadHatTrace.d(DeadHatTrace.NEWPIPE) {
                 "extractor response: ${response.code} ${response.message} for ${url.substringBefore('?')} - " +
                     "${responseString.length} chars in ${SystemClock.elapsedRealtime() - started} ms, final url " +
                     response.request.url.let { it.host + it.encodedPath }

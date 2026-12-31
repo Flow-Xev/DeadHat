@@ -31,8 +31,8 @@ import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
 import app.deadhat.ui.components.settings.toggleGroup
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.appearance.themeVariantLabel
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 import app.deadhat.ui.screens.settings.index.ThemeIndex
@@ -48,7 +48,7 @@ private val PaletteDialogSpacing = 8.dp
 private enum class SystemSlot { LIGHT, DARK }
 
 /**
- * The theme picker. With Follow system on, Flow switches between a light-mode and a dark-mode
+ * The theme picker. With Follow system on, DeadHat switches between a light-mode and a dark-mode
  * theme with the device; with it off, one theme is shown in the chosen style. Custom themes sit
  * beside the built-in palettes and are managed on their own page.
  */
@@ -65,7 +65,7 @@ internal fun ThemeScreen(
     var slotDialog by rememberSaveable { mutableStateOf<SystemSlot?>(null) }
 
     val styleOptions =
-        ThemeVariant.entries.map { FlowToggleOption(it, stringResource(themeVariantLabel(it))) }
+        ThemeVariant.entries.map { DeadHatToggleOption(it, stringResource(themeVariantLabel(it))) }
     val darkStyleOptions = styleOptions.filter { it.value != ThemeVariant.LIGHT }
     val activeCustomName = settings.customThemes.firstOrNull { it.id == settings.activeCustomId }?.name
     val lightSlotName = themeName(settings.systemLightMode, activeCustomName)
@@ -200,7 +200,7 @@ private fun ThemePaletteDialog(
     items: List<ThemeCardItem>,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {

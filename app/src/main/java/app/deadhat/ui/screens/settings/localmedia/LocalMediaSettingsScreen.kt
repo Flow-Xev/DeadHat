@@ -21,9 +21,9 @@ import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.choice
 import app.deadhat.ui.components.settings.info
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.LocalMediaIndex
 
 /** What Local media leaves out: voice notes and recordings, short audio, and folders the viewer hid. */
@@ -55,7 +55,7 @@ internal fun LocalMediaSettingsScreen(
             } else {
                 hidden.forEach { folder ->
                     row("local_media.folder.${folder.id}") { shape ->
-                        FlowNavRow(
+                        DeadHatNavRow(
                             title = folder.name,
                             onClick = { viewModel.showFolder(folder.id) },
                             leadingIcon = Icons.Outlined.FolderOff,
@@ -73,9 +73,9 @@ internal fun LocalMediaSettingsScreen(
     }
 
     if (pickingMinimum) {
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.local_setting_min_audio),
-            options = LocalMediaSettings.MIN_AUDIO_CHOICES.map { FlowChoice(it, minimumLabel(it)) },
+            options = LocalMediaSettings.MIN_AUDIO_CHOICES.map { DeadHatChoice(it, minimumLabel(it)) },
             selected = settings.minAudioSeconds,
             onSelect = viewModel::setMinAudioSeconds,
             onDismiss = { pickingMinimum = false },

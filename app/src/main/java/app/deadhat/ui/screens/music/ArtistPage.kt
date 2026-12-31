@@ -34,7 +34,7 @@ import app.deadhat.data.music.model.MusicPlaylist
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.data.recommendation.music.MusicArtistInsights
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.common.rememberMusicCollectionColorScheme
 import app.deadhat.ui.components.music.detail.ArtistBio
 import app.deadhat.ui.components.music.detail.ArtistHero
@@ -48,8 +48,8 @@ import app.deadhat.ui.components.music.section.MusicCollectionShelf
 import app.deadhat.ui.components.music.section.MusicShelf
 import app.deadhat.ui.components.music.sheet.LocalMusicMenus
 import app.deadhat.ui.components.music.sheet.toCollectionActionItem
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
 import app.deadhat.ui.components.shared.flowSegmentShape
 import app.deadhat.ui.theme.Dimensions
 import app.deadhat.utils.formatViewCount
@@ -69,9 +69,9 @@ fun ArtistPageError(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { FlowTopBar(title = "", onBack = onBackClick) },
+        topBar = { DeadHatTopBar(title = "", onBack = onBackClick) },
     ) { padding ->
-        FlowErrorState(
+        DeadHatErrorState(
             error = stringResource(R.string.error_failed_to_load_artist),
             onRetry = onRetry,
             modifier = Modifier.padding(padding),
@@ -308,7 +308,7 @@ private fun LazyListScope.segmentedTracks(
             modifier =
                 Modifier
                     .padding(horizontal = Dimensions.ContentPaddingHorizontal)
-                    .padding(bottom = FlowSegmentedGap),
+                    .padding(bottom = DeadHatSegmentedGap),
         )
     }
 }

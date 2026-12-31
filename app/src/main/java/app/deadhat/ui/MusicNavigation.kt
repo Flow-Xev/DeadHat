@@ -15,7 +15,7 @@ import app.deadhat.data.localmedia.toVideo
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.data.music.model.toMusicTrack
 import app.deadhat.data.music.model.toVideo
-import app.deadhat.ui.components.layout.navigation.FlowTab
+import app.deadhat.ui.components.layout.navigation.DeadHatTab
 import app.deadhat.ui.components.layout.navigation.MediaNavigator
 import app.deadhat.ui.screens.music.ArtistPage
 import app.deadhat.ui.screens.music.EnhancedMusicScreen
@@ -64,8 +64,8 @@ internal fun NavGraphBuilder.musicRoutes(
                 navController.navigate("playlists?kind=${app.deadhat.ui.components.shared.MediaKind.Music.name}")
             },
             onAllSubscriptionsClick = {
-                currentRoute.value = FlowTab.Subscriptions.route
-                navController.navigateToTab(FlowTab.Subscriptions, defaultStartRoute)
+                currentRoute.value = DeadHatTab.Subscriptions.route
+                navController.navigateToTab(DeadHatTab.Subscriptions, defaultStartRoute)
                 navController.currentBackStackEntry?.savedStateHandle?.set(OPEN_MUSIC_SUBSCRIPTIONS, true)
             },
             onMoodsClick = { item ->

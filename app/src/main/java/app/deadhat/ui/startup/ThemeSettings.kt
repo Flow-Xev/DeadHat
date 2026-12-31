@@ -6,8 +6,8 @@ import androidx.compose.ui.text.font.FontFamily
 import app.deadhat.data.local.AppFontPreferences
 import app.deadhat.data.local.LocalDataManager
 import app.deadhat.ui.theme.CustomTheme
-import app.deadhat.ui.theme.FlowFontFamily
-import app.deadhat.ui.theme.FlowTheme
+import app.deadhat.ui.theme.DeadHatFontFamily
+import app.deadhat.ui.theme.DeadHatTheme
 import app.deadhat.ui.theme.ThemeMode
 import app.deadhat.ui.theme.ThemeVariant
 import kotlinx.coroutines.flow.Flow
@@ -22,7 +22,7 @@ data class ThemeSettings(
     val systemLightThemeMode: ThemeMode = ThemeMode.DARK,
     val systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
     val systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
-    val fontFamily: FontFamily = FlowFontFamily,
+    val fontFamily: FontFamily = DeadHatFontFamily,
 )
 
 fun LocalDataManager.themeSettings(fonts: AppFontPreferences): Flow<ThemeSettings> =
@@ -32,10 +32,10 @@ fun LocalDataManager.themeSettings(fonts: AppFontPreferences): Flow<ThemeSetting
         .combine(fonts.fontFamily) { settings, family -> settings.copy(fontFamily = family) }
 
 @Composable
-fun FlowTheme(
+fun DeadHatTheme(
     settings: ThemeSettings,
     content: @Composable () -> Unit,
-) = FlowTheme(
+) = DeadHatTheme(
     themeMode = settings.themeMode,
     themeVariant = settings.themeVariant,
     customTheme = settings.customTheme,

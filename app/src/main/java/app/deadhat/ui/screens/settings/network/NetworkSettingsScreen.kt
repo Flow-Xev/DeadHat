@@ -46,7 +46,7 @@ import app.deadhat.ui.components.settings.info
 import app.deadhat.ui.components.settings.notice
 import app.deadhat.ui.components.settings.switch
 import app.deadhat.ui.components.settings.toggleGroup
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.NetworkIndex
 import kotlinx.coroutines.launch
 
@@ -68,8 +68,8 @@ internal fun NetworkSettingsScreen(
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val types =
         listOf(
-            FlowToggleOption(AppProxyType.HTTP, stringResource(R.string.proxy_type_http)),
-            FlowToggleOption(AppProxyType.SOCKS5, stringResource(R.string.proxy_type_socks5)),
+            DeadHatToggleOption(AppProxyType.HTTP, stringResource(R.string.proxy_type_http)),
+            DeadHatToggleOption(AppProxyType.SOCKS5, stringResource(R.string.proxy_type_socks5)),
         )
     val hostError = stringResource(R.string.proxy_settings_invalid_host)
     val portError = stringResource(R.string.proxy_settings_invalid_port)

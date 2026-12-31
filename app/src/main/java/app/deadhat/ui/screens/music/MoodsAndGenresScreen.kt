@@ -22,10 +22,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import app.deadhat.R
 import app.deadhat.innertube.pages.MoodAndGenres
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.music.section.MoodCategorySection
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
 import app.deadhat.ui.components.shared.ShimmerHost
 import app.deadhat.ui.components.shared.ShimmerMoodButton
 import app.deadhat.ui.components.shared.flowGridColumns
@@ -45,7 +45,7 @@ fun MoodsAndGenresScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = stringResource(R.string.section_moods_and_genres),
                 onBack = onBackClick,
             )
@@ -93,14 +93,14 @@ fun MoodsAndGenresScreen(
                 }
 
                 error != null && moodAndGenresList == null -> {
-                    FlowErrorState(
+                    DeadHatErrorState(
                         error = error ?: stringResource(R.string.unknown_error),
                         onRetry = { viewModel.retry() },
                     )
                 }
 
                 moodAndGenresList.isNullOrEmpty() -> {
-                    FlowEmptyState(title = stringResource(R.string.empty_moods_genres))
+                    DeadHatEmptyState(title = stringResource(R.string.empty_moods_genres))
                 }
 
                 else -> {

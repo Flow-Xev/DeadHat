@@ -36,9 +36,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.deadhat.R
 import app.deadhat.notification.BackgroundWorkPolicy
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowSegmentedGap
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.components.shared.flowRowGroupShape
 
 private val FootnotePadding = 16.dp
@@ -71,9 +71,9 @@ internal fun AlertsStep(
     LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
         header()
         item(key = "rows") {
-            Column(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
+            Column(verticalArrangement = Arrangement.spacedBy(DeadHatSegmentedGap)) {
                 if (asksPermission) {
-                    FlowNavRow(
+                    DeadHatNavRow(
                         title = stringResource(R.string.onboarding_alerts_allow),
                         supportingText =
                             if (notificationsAllowed) {
@@ -95,7 +95,7 @@ internal fun AlertsStep(
                         },
                     )
                 }
-                FlowSwitchRow(
+                DeadHatSwitchRow(
                     title = stringResource(R.string.onboarding_alerts_new_videos),
                     supportingText = stringResource(R.string.onboarding_alerts_new_videos_summary),
                     leadingIcon = Icons.Outlined.NewReleases,
@@ -103,7 +103,7 @@ internal fun AlertsStep(
                     onCheckedChange = onNewVideoAlertsChange,
                     shape = flowRowGroupShape(offset, rowCount),
                 )
-                FlowNavRow(
+                DeadHatNavRow(
                     title = stringResource(R.string.onboarding_alerts_background),
                     supportingText = if (backgroundAllowed) allowedText else stringResource(R.string.onboarding_alerts_background_summary),
                     leadingIcon = Icons.Outlined.BatterySaver,

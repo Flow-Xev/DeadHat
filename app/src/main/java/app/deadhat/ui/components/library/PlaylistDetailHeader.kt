@@ -60,9 +60,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowActionButtonPair
-import app.deadhat.ui.components.shared.FlowPairAction
-import app.deadhat.ui.components.shared.FlowSortChip
+import app.deadhat.ui.components.shared.DeadHatActionButtonPair
+import app.deadhat.ui.components.shared.DeadHatPairAction
+import app.deadhat.ui.components.shared.DeadHatSortChip
 import app.deadhat.ui.components.shared.connectedButtonShapes
 import app.deadhat.ui.components.shared.thumbnailUrlOrNull
 import coil3.compose.AsyncImage
@@ -203,9 +203,9 @@ private fun ColumnScope.PlaylistTitleBlock(state: PlaylistHeaderState) {
 
 @Composable
 private fun PlaylistPrimaryActions(actions: PlaylistHeaderActions) {
-    FlowActionButtonPair(
-        primary = FlowPairAction(Icons.Filled.PlayArrow, stringResource(R.string.play_all), actions.onPlayAll),
-        secondary = FlowPairAction(Icons.Filled.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
+    DeadHatActionButtonPair(
+        primary = DeadHatPairAction(Icons.Filled.PlayArrow, stringResource(R.string.play_all), actions.onPlayAll),
+        secondary = DeadHatPairAction(Icons.Filled.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
     )
 }
 
@@ -298,7 +298,7 @@ internal fun PlaylistSortChip(
     modifier: Modifier = Modifier,
     default: PlaylistSortOrder = PlaylistSortOrder.MANUAL,
 ) {
-    FlowSortChip(
+    DeadHatSortChip(
         options = options,
         selected = selected,
         default = default,

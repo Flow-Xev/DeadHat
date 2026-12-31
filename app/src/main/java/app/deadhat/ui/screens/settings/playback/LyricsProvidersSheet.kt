@@ -35,10 +35,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowSheetHeader
-import app.deadhat.ui.components.shared.FlowSwitch
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
+import app.deadhat.ui.components.shared.DeadHatSwitch
 import app.deadhat.ui.components.shared.ReorderHandle
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 import sh.calvin.reorderable.ReorderableColumn
 
 private val RowPadding = 24.dp
@@ -71,10 +71,10 @@ internal fun LyricsProvidersSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberDeadHatSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        DeadHatSheetHeader(
             title = stringResource(R.string.lyrics_provider_title),
             subtitle = stringResource(R.string.settings_lyrics_provider_order_description),
             onClose = onDismiss,
@@ -136,7 +136,7 @@ internal fun LyricsProvidersSheet(
                                 style = MaterialTheme.typography.bodyLarge,
                                 modifier = Modifier.weight(1f),
                             )
-                            FlowSwitch(
+                            DeadHatSwitch(
                                 checked = provider.enabled,
                                 onCheckedChange = { viewModel.setLyricsProviderEnabled(provider.name, it) },
                             )

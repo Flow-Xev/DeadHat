@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -78,7 +78,7 @@ import app.deadhat.ui.components.music.item.MusicCollectionCard
 import app.deadhat.ui.components.music.item.MusicItemDensity
 import app.deadhat.ui.components.music.item.MusicTrackItem
 import app.deadhat.ui.components.shared.ChartRankBadge
-import app.deadhat.ui.components.shared.FlowFilterChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
 import app.deadhat.ui.components.shared.flowArtistShape
 import app.deadhat.ui.components.shared.flowGridCellWidth
 import app.deadhat.ui.components.shared.flowGridColumns
@@ -572,7 +572,7 @@ fun MusicHomeChipRow(
     ) {
         items(items = chips.distinctBy { it.title }, key = { it.title }) { chip ->
             val isSelected = selectedChipTitle == chip.title
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = chip.title,
                 selected = isSelected,
                 onClick = { onChipToggle(if (isSelected) null else chip) },

@@ -1,9 +1,9 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  *
- * This recommendation algorithm (FlowNeuroEngine) is the intellectual property
- * of the Flow project. Any use of this code in other projects must
+ * This recommendation algorithm (DeadHatNeuroEngine) is the intellectual property
+ * of the DeadHat project. Any use of this code in other projects must
  * explicitly credit "Flow Android Client" and link back to the original repository.
  */
 
@@ -35,7 +35,7 @@ internal class NeuroContentStore(
     private val appContext: Context,
 ) {
     companion object {
-        private const val TAG = "FlowNeuroEngine"
+        private const val TAG = "DeadHatNeuroEngine"
         private const val MAX_ENTRIES = 1500
         private const val TOPICS_PER_ENTRY = 12
     }

@@ -31,7 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 import app.deadhat.util.LauncherIcon
 import coil3.compose.AsyncImage
 
@@ -56,7 +56,7 @@ internal fun AppIconDialog(
 ) {
     var staged by rememberSaveable(selected) { mutableStateOf(selected) }
 
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_item_app_icon)) },
         text = {

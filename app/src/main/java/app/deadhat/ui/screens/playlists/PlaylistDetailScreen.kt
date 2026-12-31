@@ -40,13 +40,13 @@ import app.deadhat.ui.components.library.PlaylistHeaderPane
 import app.deadhat.ui.components.library.PlaylistSearchBar
 import app.deadhat.ui.components.library.PlaylistSortChip
 import app.deadhat.ui.components.library.PlaylistSortOrder
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowSelectionAction
-import app.deadhat.ui.components.shared.FlowSelectionToolbar
-import app.deadhat.ui.components.shared.FlowSidePanes
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatSelectionAction
+import app.deadhat.ui.components.shared.DeadHatSelectionToolbar
+import app.deadhat.ui.components.shared.DeadHatSidePanes
 import app.deadhat.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import app.deadhat.ui.components.shared.rememberFlowPaneState
+import app.deadhat.ui.components.shared.rememberDeadHatPaneState
 import app.deadhat.ui.components.shared.rememberReorderableLazyListState
 import app.deadhat.ui.components.shared.rememberShareLinksWithoutText
 import app.deadhat.utils.PLAYLIST_FILE_MIME_TYPE
@@ -90,7 +90,7 @@ fun PlaylistDetailScreen(
             target?.let(viewModel::exportTo)
         }
     val listState = rememberLazyListState()
-    val panes = rememberFlowPaneState()
+    val panes = rememberDeadHatPaneState()
     val twoPane = panes.showsSidePane
 
     val isUserCreated = uiState.isLocalPlaylist && !uiState.isSaved
@@ -205,11 +205,11 @@ fun PlaylistDetailScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 uiState.isLoading -> {
-                    FlowLoadingIndicator()
+                    DeadHatLoadingIndicator()
                 }
 
                 uiState.errorMessage != null -> {
-                    FlowErrorState(error = uiState.errorMessage.orEmpty(), onRetry = viewModel::retry)
+                    DeadHatErrorState(error = uiState.errorMessage.orEmpty(), onRetry = viewModel::retry)
                 }
 
                 else -> {
@@ -249,7 +249,7 @@ fun PlaylistDetailScreen(
                             header = header,
                         )
                     }
-                    FlowSidePanes(
+                    DeadHatSidePanes(
                         panes = panes,
                         sidePaneWidth = HeaderPaneWidth,
                         sidePane = {
@@ -270,12 +270,12 @@ fun PlaylistDetailScreen(
                     )
                 }
             }
-            FlowSelectionToolbar(
+            DeadHatSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.remove)) {
+                        DeadHatSelectionAction(Icons.Outlined.Delete, stringResource(R.string.remove)) {
                             dialog = PlaylistDialog.RemoveSelected(selectedIds)
                         },
                     ),

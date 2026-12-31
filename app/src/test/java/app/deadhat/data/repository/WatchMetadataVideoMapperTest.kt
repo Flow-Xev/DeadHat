@@ -68,7 +68,7 @@ class WatchMetadataVideoMapperTest {
                 runs =
                     listOf(
                         WatchMetadataResponse.Runs.Run(
-                            text = "Flow Channel",
+                            text = "DeadHat Channel",
                             navigationEndpoint =
                                 WatchMetadataResponse.NavEndpoint(
                                     browseEndpoint =

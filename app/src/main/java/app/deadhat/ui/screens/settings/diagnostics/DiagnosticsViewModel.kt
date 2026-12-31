@@ -5,8 +5,8 @@ import androidx.lifecycle.viewModelScope
 import app.deadhat.player.stream.ClientGateTracker
 import app.deadhat.ui.screens.settings.SettingsViewModel
 import app.deadhat.utils.DeviceInfo
-import app.deadhat.utils.FlowDiagnostics
-import app.deadhat.utils.FlowLogger
+import app.deadhat.utils.DeadHatDiagnostics
+import app.deadhat.utils.DeadHatLogger
 import app.deadhat.utils.HomeFeedLog
 import app.deadhat.utils.cipher.CipherDeobfuscator
 import app.deadhat.utils.cipher.PlayerJsFetcher
@@ -35,7 +35,7 @@ class DiagnosticsViewModel
     constructor(
         @ApplicationContext private val context: Context,
     ) : SettingsViewModel() {
-        val device: DeviceInfo by lazy { FlowDiagnostics.deviceInfo(context) }
+        val device: DeviceInfo by lazy { DeadHatDiagnostics.deviceInfo(context) }
 
         private val _session = MutableStateFlow<LogState>(LogState.Loading)
         private val _crashes = MutableStateFlow<LogState>(LogState.Loading)
@@ -62,7 +62,7 @@ class DiagnosticsViewModel
          */
         @OptIn(FlowPreview::class)
         val fullLog: StateFlow<LogState> =
-            combine(FlowLogger.ticks.sample(LIVE_REFRESH_MS), _filter, _paused) { _, filter, paused ->
+            combine(DeadHatLogger.ticks.sample(LIVE_REFRESH_MS), _filter, _paused) { _, filter, paused ->
                 if (!paused) pullNewLines()
                 liveLogState(window, filter)
             }.flowOn(Dispatchers.Default)
@@ -83,14 +83,14 @@ class DiagnosticsViewModel
 
         init {
             viewModelScope.launch(Dispatchers.IO) {
-                sessionText = FlowDiagnostics.readSessionLogs()
+                sessionText = DeadHatDiagnostics.readSessionLogs()
                 _session.value = parseLog(sessionText, ::logcatLevel)
-                _crashes.value = parseLog(FlowDiagnostics.crashLogsOrNull(context), ::crashLevel)
+                _crashes.value = parseLog(DeadHatDiagnostics.crashLogsOrNull(context), ::crashLevel)
             }
         }
 
         private fun pullNewLines() {
-            val batch = FlowLogger.linesSince(nextLine)
+            val batch = DeadHatLogger.linesSince(nextLine)
             if (batch.epoch != epoch) {
                 window.clear()
                 epoch = batch.epoch
@@ -100,10 +100,10 @@ class DiagnosticsViewModel
             nextLine = batch.next
         }
 
-        /** Whether full logging is on; see [FlowLogger.setEnabled]. */
-        val fullLoggingEnabled: StateFlow<Boolean> = FlowLogger.enabledState
+        /** Whether full logging is on; see [DeadHatLogger.setEnabled]. */
+        val fullLoggingEnabled: StateFlow<Boolean> = DeadHatLogger.enabledState
 
-        fun setFullLogging(on: Boolean) = FlowLogger.setEnabled(on)
+        fun setFullLogging(on: Boolean) = DeadHatLogger.setEnabled(on)
 
         fun setFilter(value: LogFilter) {
             _filter.value = value
@@ -115,20 +115,20 @@ class DiagnosticsViewModel
 
         suspend fun report(): String =
             withContext(Dispatchers.IO) {
-                FlowDiagnostics.buildFullReport(context, sessionText, FlowDiagnostics.readFullLog())
+                DeadHatDiagnostics.buildFullReport(context, sessionText, DeadHatDiagnostics.readFullLog())
             }
 
         /** The whole log as a file to hand to another app, or null when nothing has been recorded. */
-        suspend fun exportFullLog(): File? = withContext(Dispatchers.IO) { FlowDiagnostics.exportFullLog(context) }
+        suspend fun exportFullLog(): File? = withContext(Dispatchers.IO) { DeadHatDiagnostics.exportFullLog(context) }
 
         fun clearFullLog() =
             write {
-                withContext(Dispatchers.IO) { FlowDiagnostics.clearFullLog() }
+                withContext(Dispatchers.IO) { DeadHatDiagnostics.clearFullLog() }
             }
 
         fun clearCrashes() =
             write {
-                withContext(Dispatchers.IO) { FlowDiagnostics.clearCrashLogs(context) }
+                withContext(Dispatchers.IO) { DeadHatDiagnostics.clearCrashLogs(context) }
                 _crashes.value = LogState.Empty
             }
 

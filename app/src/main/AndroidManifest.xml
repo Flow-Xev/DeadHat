@@ -63,16 +63,16 @@
     </queries>
 
     <application
-        android:name=".FlowApplication"
+        android:name=".DeadHatApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:banner="@drawable/tv_banner"
-        android:icon="@mipmap/ic_launcher_flow_play_dark"
+        android:icon="@mipmap/ic_launcher_deadhat_play_dark"
         android:label="@string/app_launcher_name"
-        android:roundIcon="@mipmap/ic_launcher_flow_play_dark_round"
+        android:roundIcon="@mipmap/ic_launcher_deadhat_play_dark_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Flow"
+        android:theme="@style/Theme.DeadHat"
         android:usesCleartextTraffic="true"
         android:resizeableActivity="true"
         android:requestLegacyExternalStorage="true"
@@ -107,7 +107,7 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:screenOrientation="landscape"
-            android:theme="@style/Theme.Flow.Starting">
+            android:theme="@style/Theme.DeadHat.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -123,7 +123,7 @@
             android:launchMode="singleTask"
             android:resizeableActivity="true"
             android:supportsPictureInPicture="true"
-            android:theme="@style/Theme.Flow.Starting"
+            android:theme="@style/Theme.DeadHat.Starting"
             android:windowSoftInputMode="adjustResize"
             android:windowLayoutInDisplayCutoutMode="shortEdges">
 
@@ -197,7 +197,7 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
-            <!-- A playlist file shared from Flow opens here and is imported. -->
+            <!-- A playlist file shared from DeadHat opens here and is imported. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.intent.action.SEND" />
@@ -287,7 +287,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.Flow">
+            android:theme="@style/Theme.DeadHat">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
@@ -393,7 +393,7 @@
         </receiver>
 
         <!-- App Icon Variants (via activity-alias)                          -->
-        <!-- Flow Red (the F logo); no longer the default, the picker still offers it -->
+        <!-- DeadHat Red (the F logo); no longer the default, the picker still offers it -->
         <activity-alias
             android:name=".IconFlowRed"
             android:enabled="false"
@@ -407,13 +407,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Light -->
+        <!-- DeadHat Light -->
         <activity-alias
             android:name=".IconFlowLight"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_light"
-            android:roundIcon="@mipmap/ic_launcher_flow_light_round"
+            android:icon="@mipmap/ic_launcher_deadhat_light"
+            android:roundIcon="@mipmap/ic_launcher_deadhat_light_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -421,13 +421,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Play (white background, red video frame + play mark) -->
+        <!-- DeadHat Play (white background, red video frame + play mark) -->
         <activity-alias
             android:name=".IconFlowPlay"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_play"
-            android:roundIcon="@mipmap/ic_launcher_flow_play_round"
+            android:icon="@mipmap/ic_launcher_deadhat_play"
+            android:roundIcon="@mipmap/ic_launcher_deadhat_play_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -435,13 +435,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Play Dark (black background, red video frame + play mark). Default. -->
+        <!-- DeadHat Play Dark (black background, red video frame + play mark). Default. -->
         <activity-alias
             android:name=".IconFlowPlayDark"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_play_dark"
-            android:roundIcon="@mipmap/ic_launcher_flow_play_dark_round"
+            android:icon="@mipmap/ic_launcher_deadhat_play_dark"
+            android:roundIcon="@mipmap/ic_launcher_deadhat_play_dark_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -646,7 +646,7 @@
         </activity-alias>
 
 
-        <!-- Files Flow hands to other apps: recap cards and playlist files, only from their cache folders. -->
+        <!-- Files DeadHat hands to other apps: recap cards and playlist files, only from their cache folders. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

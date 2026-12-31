@@ -47,7 +47,7 @@ import coil3.compose.AsyncImage
 private enum class AboutDialog { CHANGELOG, DEVICE }
 
 private const val WEBSITE_URL = "https://flow.aedev.me"
-private const val REDDIT_URL = "https://www.reddit.com/r/Flow_Official/"
+private const val REDDIT_URL = "https://www.reddit.com/r/DeadHat_Official/"
 
 private val LogoSize = 72.dp
 private val HeaderPadding = 24.dp
@@ -65,7 +65,7 @@ internal fun AboutScreen(
     val open = { url: String -> runCatching { uriHandler.openUri(url) } }
 
     SettingsPage(
-        title = stringResource(R.string.settings_item_about_flow),
+        title = stringResource(R.string.settings_item_about_deadhat),
         onBack = onBack,
         highlight = highlight,
     ) {

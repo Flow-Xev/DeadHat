@@ -20,8 +20,8 @@ import app.deadhat.ui.components.PlaylistCard
 import app.deadhat.ui.components.PlaylistCardLayout
 import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.shared.FeedGridSkeleton
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
 import app.deadhat.ui.screens.home.HomeFeedGrid
 import app.deadhat.ui.screens.home.HomeUiState
 
@@ -56,7 +56,7 @@ internal fun HomeChipContent(
 
         is ChipFeed.Videos -> {
             HomeFeedGrid(
-                uiState = HomeUiState(videos = feed.videos, hasMorePages = false, isFlowFeed = true),
+                uiState = HomeUiState(videos = feed.videos, hasMorePages = false, isDeadHatFeed = true),
                 feedLayout = feedLayout,
                 isListView = isListView,
                 gridState = gridState,
@@ -78,7 +78,7 @@ internal fun HomeChipContent(
         }
 
         ChipFeed.Empty -> {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 title = stringResource(R.string.home_chip_empty_title),
                 subtitle = stringResource(R.string.home_chip_empty_body),
                 icon = Icons.Outlined.VideoLibrary,
@@ -87,7 +87,7 @@ internal fun HomeChipContent(
         }
 
         ChipFeed.Failed -> {
-            FlowErrorState(
+            DeadHatErrorState(
                 error = stringResource(R.string.home_chip_failed),
                 onRetry = onRefresh,
                 modifier = modifier,

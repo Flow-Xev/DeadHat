@@ -52,7 +52,7 @@ class DeviceIdentity
 
         private fun defaultDeviceName(): String {
             val model = Build.MODEL?.trim().orEmpty()
-            return if (model.isEmpty()) "Flow (Android)" else "Flow ($model)"
+            return if (model.isEmpty()) "DeadHat (Android)" else "DeadHat ($model)"
         }
 
         companion object {

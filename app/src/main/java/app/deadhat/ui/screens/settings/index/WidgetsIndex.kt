@@ -3,11 +3,11 @@ package app.deadhat.ui.screens.settings.index
 import app.deadhat.R
 import app.deadhat.ui.components.settings.SettingEntry
 import app.deadhat.ui.components.settings.SettingsDestination
-import app.deadhat.widget.core.FlowWidgetEntry
-import app.deadhat.widget.core.FlowWidgets
+import app.deadhat.widget.core.DeadHatWidgetEntry
+import app.deadhat.widget.core.DeadHatWidgets
 
 internal object WidgetsIndex {
-    fun entryFor(widget: FlowWidgetEntry) =
+    fun entryFor(widget: DeadHatWidgetEntry) =
         SettingEntry(
             key = "widgets.${widget.id}",
             title = widget.label,
@@ -17,5 +17,5 @@ internal object WidgetsIndex {
             destination = SettingsDestination.WIDGETS,
         )
 
-    val all = FlowWidgets.catalog.map(::entryFor)
+    val all = DeadHatWidgets.catalog.map(::entryFor)
 }

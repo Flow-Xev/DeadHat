@@ -32,9 +32,9 @@ import app.deadhat.notification.BackgroundWorkPolicy
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowNavRow
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatNavRow
 import app.deadhat.ui.screens.settings.index.NotificationsIndex
 
 private val IntervalOptions =
@@ -49,7 +49,7 @@ private val IntervalOptions =
         1440 to R.string.notif_interval_24h,
     )
 
-/** The background feed check, which kinds of alert Flow may post, and the system channel settings. */
+/** The background feed check, which kinds of alert DeadHat may post, and the system channel settings. */
 @Composable
 internal fun NotificationSettingsScreen(
     onBack: (() -> Unit)?,
@@ -99,7 +99,7 @@ internal fun NotificationSettingsScreen(
             )
             if (enabled && !systemAllowed) {
                 row("notifications.blocked") { shape ->
-                    FlowNavRow(
+                    DeadHatNavRow(
                         title = stringResource(R.string.notif_system_blocked_title),
                         supportingText = stringResource(R.string.notif_system_blocked_subtitle),
                         leadingIcon = Icons.Outlined.NotificationsOff,
@@ -117,7 +117,7 @@ internal fun NotificationSettingsScreen(
             }
             if (enabled && !backgroundAllowed) {
                 row("notifications.restricted") { shape ->
-                    FlowNavRow(
+                    DeadHatNavRow(
                         title = restrictedTitle,
                         supportingText = restrictedBody,
                         leadingIcon = Icons.Outlined.BatteryAlert,
@@ -197,10 +197,10 @@ internal fun NotificationSettingsScreen(
     }
 
     if (showIntervalDialog) {
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.notif_check_interval_dialog_title),
             description = stringResource(R.string.notif_check_interval_dialog_body),
-            options = IntervalOptions.map { (minutes, label) -> FlowChoice(minutes, stringResource(label)) },
+            options = IntervalOptions.map { (minutes, label) -> DeadHatChoice(minutes, stringResource(label)) },
             selected = interval,
             onSelect = viewModel::setInterval,
             onDismiss = { showIntervalDialog = false },

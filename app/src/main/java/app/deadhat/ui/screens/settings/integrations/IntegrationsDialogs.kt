@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.ai.AiProvider
 import app.deadhat.data.ai.AiProviderConfig
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 import app.deadhat.ui.theme.SponsorBlockSegmentPresets
 import app.deadhat.utils.sponsorCategoryLabelRes
 
@@ -70,19 +70,19 @@ internal fun IntegrationsDialogs(
             // Never prefilled: the saved key is not shown again, only replaced or removed.
             var input by rememberSaveable { mutableStateOf("") }
             val keyProvider = viewModel.aiProvider.collectAsState().value.provider
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
-                title = { Text(stringResource(R.string.flow_ai_key_title_provider, keyProvider.label)) },
+                title = { Text(stringResource(R.string.deadhat_ai_key_title_provider, keyProvider.label)) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(PresetSpacing)) {
                         Text(
-                            stringResource(R.string.flow_ai_key_dialog_body, keyProvider.label, keyProvider.keySource),
+                            stringResource(R.string.deadhat_ai_key_dialog_body, keyProvider.label, keyProvider.keySource),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it },
-                            label = { Text(stringResource(R.string.flow_ai_key_hint)) },
+                            label = { Text(stringResource(R.string.deadhat_ai_key_hint)) },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                         )
@@ -103,7 +103,7 @@ internal fun IntegrationsDialogs(
                             TextButton(onClick = {
                                 viewModel.setGeminiKey("")
                                 onDismiss()
-                            }) { Text(stringResource(R.string.flow_ai_key_remove)) }
+                            }) { Text(stringResource(R.string.deadhat_ai_key_remove)) }
                         }
                         TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
                     }
@@ -114,7 +114,7 @@ internal fun IntegrationsDialogs(
         IntegrationsDialog.GIF_FORMAT -> {
             var input by rememberSaveable { mutableStateOf(gifTemplate) }
             val valid = app.deadhat.data.gif.GifSendFormat.isValid(input)
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.gif_format_title)) },
                 text = {
@@ -155,7 +155,7 @@ internal fun IntegrationsDialogs(
 
         IntegrationsDialog.GIPHY_KEY -> {
             var input by rememberSaveable { mutableStateOf("") }
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.gif_key_title)) },
                 text = {
@@ -164,7 +164,7 @@ internal fun IntegrationsDialogs(
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it },
-                            label = { Text(stringResource(R.string.flow_ai_key_hint)) },
+                            label = { Text(stringResource(R.string.deadhat_ai_key_hint)) },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                         )
@@ -185,7 +185,7 @@ internal fun IntegrationsDialogs(
                             TextButton(onClick = {
                                 viewModel.setGiphyKey("")
                                 onDismiss()
-                            }) { Text(stringResource(R.string.flow_ai_key_remove)) }
+                            }) { Text(stringResource(R.string.deadhat_ai_key_remove)) }
                         }
                         TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
                     }
@@ -195,16 +195,16 @@ internal fun IntegrationsDialogs(
 
         IntegrationsDialog.INSPECTOR_KEY -> {
             var input by rememberSaveable { mutableStateOf("") }
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
-                title = { Text(stringResource(R.string.flow_ai_inspector_key_title)) },
+                title = { Text(stringResource(R.string.deadhat_ai_inspector_key_title)) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(PresetSpacing)) {
-                        Text(stringResource(R.string.flow_ai_inspector_key_dialog_body), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.deadhat_ai_inspector_key_dialog_body), style = MaterialTheme.typography.bodyMedium)
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it },
-                            label = { Text(stringResource(R.string.flow_ai_key_hint)) },
+                            label = { Text(stringResource(R.string.deadhat_ai_key_hint)) },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                         )
@@ -225,7 +225,7 @@ internal fun IntegrationsDialogs(
                             TextButton(onClick = {
                                 viewModel.setInspectorKey("")
                                 onDismiss()
-                            }) { Text(stringResource(R.string.flow_ai_key_remove)) }
+                            }) { Text(stringResource(R.string.deadhat_ai_key_remove)) }
                         }
                         TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
                     }
@@ -241,9 +241,9 @@ internal fun IntegrationsDialogs(
             var noStore by rememberSaveable { mutableStateOf(saved.noDataStorage) }
             var fallbacks by rememberSaveable { mutableStateOf(saved.fallbacks) }
             var input by rememberSaveable { mutableStateOf(geminiModel) }
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
-                title = { Text(stringResource(R.string.flow_ai_model_title)) },
+                title = { Text(stringResource(R.string.deadhat_ai_model_title)) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(PresetSpacing)) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(PresetSpacing)) {
@@ -273,12 +273,12 @@ internal fun IntegrationsDialogs(
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it },
-                            label = { Text(stringResource(R.string.flow_ai_model_hint)) },
+                            label = { Text(stringResource(R.string.deadhat_ai_model_hint)) },
                             singleLine = true,
                         )
                         if (provider.defaultModel.isNotBlank()) {
                             Text(
-                                stringResource(R.string.flow_ai_model_dialog_body, provider.label, provider.defaultModel),
+                                stringResource(R.string.deadhat_ai_model_dialog_body, provider.label, provider.defaultModel),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -301,13 +301,13 @@ internal fun IntegrationsDialogs(
                         if (provider == AiProvider.OPENROUTER || provider == AiProvider.GEMINI) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(stringResource(R.string.flow_ai_web_search_title))
+                                    Text(stringResource(R.string.deadhat_ai_web_search_title))
                                     Text(
                                         stringResource(
                                             if (provider == AiProvider.GEMINI) {
-                                                R.string.flow_ai_web_search_gemini
+                                                R.string.deadhat_ai_web_search_gemini
                                             } else {
-                                                R.string.flow_ai_web_search_openrouter
+                                                R.string.deadhat_ai_web_search_openrouter
                                             },
                                         ),
                                         style = MaterialTheme.typography.bodySmall,
@@ -336,7 +336,7 @@ internal fun IntegrationsDialogs(
 
         IntegrationsDialog.USER_ID -> {
             var input by rememberSaveable { mutableStateOf(userId.orEmpty()) }
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.sb_user_id_dialog_title)) },
                 text = {
@@ -361,7 +361,7 @@ internal fun IntegrationsDialogs(
         }
 
         IntegrationsDialog.DISCORD_RISK -> {
-            FlowAlertDialog(
+            DeadHatAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.discord_presence_risk_dialog_title)) },
                 text = { Text(stringResource(R.string.discord_presence_risk_dialog_body)) },
@@ -390,7 +390,7 @@ internal fun SegmentColourDialog(
     onDismiss: () -> Unit,
 ) {
     val label = sponsorCategoryLabelRes(category)?.let { stringResource(it) } ?: category
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sb_color_picker_title)) },
         text = {

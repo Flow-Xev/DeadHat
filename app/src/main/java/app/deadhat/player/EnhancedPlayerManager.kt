@@ -319,7 +319,7 @@ class EnhancedPlayerManager private constructor() {
                     pm
                         .newWakeLock(
                             PowerManager.PARTIAL_WAKE_LOCK,
-                            "Flow:AutoAdvanceWakeLock",
+                            "DeadHat:AutoAdvanceWakeLock",
                         ).apply { setReferenceCounted(false) }
             }
             if (advanceWakeLock?.isHeld != true) {

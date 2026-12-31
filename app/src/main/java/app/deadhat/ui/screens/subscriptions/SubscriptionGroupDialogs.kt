@@ -44,8 +44,8 @@ import app.deadhat.R
 import app.deadhat.data.model.Channel
 import app.deadhat.data.model.SubscriptionGroup
 import app.deadhat.ui.components.shared.ChannelAvatarImage
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowSearchField
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatSearchField
 import app.deadhat.ui.components.shared.ReorderHandle
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -67,7 +67,7 @@ internal fun SubscriptionGroupsManagerDialog(
     onDelete: (SubscriptionGroup) -> Unit,
     onReorder: (Int, Int) -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.manage_groups)) },
         text = {
@@ -184,7 +184,7 @@ internal fun SubscriptionCreateEditGroupDialog(
             }
         }
 
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -200,7 +200,7 @@ internal fun SubscriptionCreateEditGroupDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                FlowSearchField(
+                DeadHatSearchField(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
                     placeholder = stringResource(R.string.search_channels_hint),

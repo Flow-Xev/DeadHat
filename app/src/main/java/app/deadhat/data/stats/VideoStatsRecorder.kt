@@ -5,7 +5,7 @@ import android.util.Log
 import app.deadhat.data.local.PrivacyGate
 import app.deadhat.data.local.dao.WatchHistoryDao
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +60,7 @@ class VideoStatsRecorder
         ) = record(RecapEntry.VIEW) {
             val topics =
                 if (event.counted && video != null) {
-                    runCatching { FlowNeuroEngine.topTopicsFor(video, VideoStatsParams.TOPICS_PER_VIEW) }.getOrDefault(emptyList())
+                    runCatching { DeadHatNeuroEngine.topTopicsFor(video, VideoStatsParams.TOPICS_PER_VIEW) }.getOrDefault(emptyList())
                 } else {
                     emptyList()
                 }

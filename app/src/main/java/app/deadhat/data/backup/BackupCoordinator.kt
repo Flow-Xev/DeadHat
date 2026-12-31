@@ -8,7 +8,7 @@ import app.deadhat.account.AccountManager
 import app.deadhat.data.local.BackupRepository
 import app.deadhat.data.local.LocalDataManager
 import app.deadhat.data.local.NO_LIKES
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.music.FavouriteArtistsStore
 import app.deadhat.data.recommendation.music.MusicBrainEngine
 import app.deadhat.data.stats.RecapBackup
@@ -101,7 +101,7 @@ class BackupCoordinator
 
         fun exportEngine(uri: Uri) =
             exportTo(uri, R.string.export_engine_success, R.string.export_engine_failed) {
-                writeStream(uri) { out -> FlowNeuroEngine.exportBrainToStream(out) }
+                writeStream(uri) { out -> DeadHatNeuroEngine.exportBrainToStream(out) }
             }
 
         fun exportMusicBrain(uri: Uri) =
@@ -171,11 +171,11 @@ class BackupCoordinator
             return result.isSuccess
         }
 
-        fun importFlowBackup(uri: Uri) =
-            run(context.getString(R.string.import_flow_backup_item_title)) {
+        fun importDeadHatBackup(uri: Uri) =
+            run(context.getString(R.string.import_deadhat_backup_item_title)) {
                 repository.importData(uri).fold(
-                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_flow_backup_success)) },
-                    onFailure = { failed(R.string.import_flow_backup_failed_template, it) },
+                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_deadhat_backup_success)) },
+                    onFailure = { failed(R.string.import_deadhat_backup_failed_template, it) },
                 )
             }
 
@@ -237,7 +237,7 @@ class BackupCoordinator
 
         fun importEngine(uri: Uri) =
             run(context.getString(R.string.import_engine_data)) {
-                val ok = readStream(uri) { input -> FlowNeuroEngine.importBrainFromStream(context, input) } == true
+                val ok = readStream(uri) { input -> DeadHatNeuroEngine.importBrainFromStream(context, input) } == true
                 if (ok) {
                     BackupOperation.Succeeded(context.getString(R.string.import_engine_success))
                 } else {

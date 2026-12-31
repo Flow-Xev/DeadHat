@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/banners/flow-android-dark.svg">
-    <img alt="Flow. Privacy-first YouTube and YouTube Music for Android, with recommendations that stay on your phone." src="https://assets.flow-tube.org/v1/banners/flow-android-light.svg" width="100%">
+    <img alt="DeadHat. Privacy-first YouTube and YouTube Music for Android, with recommendations that stay on your phone." src="https://assets.flow-tube.org/v1/banners/flow-android-light.svg" width="100%">
   </picture>
 
   <h3>A privacy-respecting YouTube and YouTube Music client for Android with a local recommendation engine.</h3>
@@ -10,7 +10,7 @@
   <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-github-dark.svg"><img alt="Get it on GitHub" src="https://assets.flow-tube.org/v1/badges/pill/get-github-light.svg" height="60"></picture></a>
   <a href="https://apt.izzysoft.de/packages/app.deadhat"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-dark.svg"><img alt="Get it on IzzyOnDroid" src="https://assets.flow-tube.org/v1/badges/pill/get-izzyondroid-light.svg" height="60"></picture></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-dark.svg"><img alt="Get it on Obtainium" src="https://assets.flow-tube.org/v1/badges/pill/get-obtainium-light.svg" height="60"></picture></a>
-  <a href="https://nightly.link/A-EDev/Flow/workflows/build/main/flow-nightly-apk.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
+  <a href="https://nightly.link/A-EDev/DeadHat/workflows/build/main/flow-nightly-apk.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
   </p>
   <p>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/split/android-dark.svg"><img alt="Android 8.0+" src="https://assets.flow-tube.org/v1/badges/split/android-light.svg" height="32"></picture>
@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    Flow is a YouTube client built with Jetpack Compose and Material 3.<br>
+    DeadHat is a YouTube client built with Jetpack Compose and Material 3.<br>
     It includes FlowNeuro, a recommendation engine that runs entirely on your device — no accounts, no tracking, no data leaves your phone.
   </p>
   
@@ -36,11 +36,11 @@
 
 ---
 
-## Why Flow?
+## Why DeadHat?
 
 Most open-source YouTube clients give you playback but no way to discover new content. You either use the official app and get tracked, or you use an alternative and lose recommendations entirely.
 
-Flow gives you both. The recommendation engine learns what you like by analyzing your watch behavior locally. It never leaves your devices. You can inspect everything it knows about you, adjust it, or wipe it at any time.
+DeadHat gives you both. The recommendation engine learns what you like by analyzing your watch behavior locally. It never leaves your devices. You can inspect everything it knows about you, adjust it, or wipe it at any time.
 
 ---
 
@@ -157,7 +157,7 @@ Each release has six APKs: three device types, each in a GitHub build and a FOSS
 ### Nightly Build
 > ⚠️ Nightly builds are unstable and may contain bugs. Use at your own risk.
 
-Flow Nightly is built from every commit to `main`. It installs next to the stable app as a separate app called **Flow Nightly**, keeps its own data, and updates itself to each new nightly from inside the app.
+DeadHat Nightly is built from every commit to `main`. It installs next to the stable app as a separate app called **DeadHat Nightly**, keeps its own data, and updates itself to each new nightly from inside the app.
 
 <div align="center">
   <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/get-nightly-dark.svg"><img alt="Try the Nightly build" src="https://assets.flow-tube.org/v1/badges/pill/get-nightly-light.svg" height="60"></picture></a>
@@ -177,11 +177,11 @@ To ensure the authenticity of the APK and verify it has not been tampered with, 
 <a id="support--donations"></a>
 ## 💰 Support Development
 
-Flow is a free and open-source project. As an independent developer without traditional banking access, keeping this project alive relies entirely on community support. 
+DeadHat is a free and open-source project. As an independent developer without traditional banking access, keeping this project alive relies entirely on community support. 
 
 **You can now easily support the project using a Credit Card, Apple Pay, or PayPal via Patreon!** (You can choose to support monthly, or just leave a simple one-time tip in the shop).
 
-<a href="https://patreon.com/A_EDev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-patreon-dark.svg"><img alt="Support Flow on Patreon" src="https://assets.flow-tube.org/v1/badges/pill/support-patreon-light.svg" height="60"></picture></a>
+<a href="https://patreon.com/A_EDev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/support-patreon-dark.svg"><img alt="Support DeadHat on Patreon" src="https://assets.flow-tube.org/v1/badges/pill/support-patreon-light.svg" height="60"></picture></a>
 
 <br>
 
@@ -202,9 +202,9 @@ If you already use crypto, you can send it directly to my wallets below:
 
 ## 🙏 Acknowledgments
 
-Flow stands on the shoulders of giants. Special thanks to:
+DeadHat stands on the shoulders of giants. Special thanks to:
 
-*   **[PipePipe](https://codeberg.org/NullPointerException/PipePipe):** For their SABR and InnerTube playback implementation, which guided Flow's YouTube streaming pipeline.
+*   **[PipePipe](https://codeberg.org/NullPointerException/PipePipe):** For their SABR and InnerTube playback implementation, which guided DeadHat's YouTube streaming pipeline.
 *   **[Jetpack Compose](https://developer.android.com/jetpack/compose):** For enabling the beautiful, modern UI.
 *   **[Material Design 3](https://m3.material.io/):** For the design system and guidelines.
 
@@ -214,7 +214,7 @@ Flow stands on the shoulders of giants. Special thanks to:
 
 <a id="translate"></a>
 ## Translations
-Help translate Flow into your language! 
+Help translate DeadHat into your language! 
 
 <a href="https://hosted.weblate.org/engage/flow/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/translate-dark.svg"><img alt="Help translate on Weblate" src="https://assets.flow-tube.org/v1/badges/pill/translate-light.svg" height="60"></picture></a>
 
@@ -225,13 +225,13 @@ Help translate Flow into your language!
 
 ## 📄 License & Copyright
 
-**Flow** is Free Software: You can use, study, share, and improve it at your will.
+**DeadHat** is Free Software: You can use, study, share, and improve it at your will.
 It is distributed under the **GNU General Public License v3 (GPLv3)**.
 
 **Copyright © 2025-2026 A-EDev**
 
 > 🚨 **For Developers:**
-> This license requires that any project using Flow's source code (including the `FlowNeuroEngine` algorithm) must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.
+> This license requires that any project using DeadHat's source code (including the `FlowNeuroEngine` algorithm) must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.
 
 ---
 
@@ -240,14 +240,14 @@ It is distributed under the **GNU General Public License v3 (GPLv3)**.
 <a href="">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/stars/stars-flow-android-dark.svg">
-    <img alt="Star history of Flow for Android" src="https://assets.flow-tube.org/v1/stars/stars-flow-android-light.svg" width="100%">
+    <img alt="Star history of DeadHat for Android" src="https://assets.flow-tube.org/v1/stars/stars-flow-android-light.svg" width="100%">
   </picture>
 </a>
 
 ---
 
 <div align="center">
-  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-dark.svg"><img alt="Part of the Flow ecosystem" src="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-light.svg" height="60"></picture></a>
+  <a href=""><picture><source media="(prefers-color-scheme: dark)" srcset="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-dark.svg"><img alt="Part of the DeadHat ecosystem" src="https://assets.flow-tube.org/v1/badges/pill/part-of-flow-light.svg" height="60"></picture></a>
   <br><br>
   <sub>Made with ❤️ by A-EDev</sub>
 </div>

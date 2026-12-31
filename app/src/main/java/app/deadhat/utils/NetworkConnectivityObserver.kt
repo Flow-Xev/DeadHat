@@ -117,7 +117,7 @@ class NetworkConnectivityObserver(
     }
 
     /**
-     * Get network connectivity as a Flow for reactive observation.
+     * Get network connectivity as a DeadHat for reactive observation.
      */
     fun observeConnectivity(): Flow<Boolean> =
         callbackFlow {

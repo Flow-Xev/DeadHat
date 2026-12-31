@@ -57,7 +57,7 @@ IMPROVEMENTS
 - Improve Shorts filtring #285
 - Engine calibration, improved watch signal for new topics and feed balancing #281
 - Improve Engine performace
-- Add togglable Flow logo icon to top bar
+- Add togglable DeadHat logo icon to top bar
 - Improve mini player handling and smoother animation
 - Improve video watch progress tracking #300
 - Add new permission section in download settings #279

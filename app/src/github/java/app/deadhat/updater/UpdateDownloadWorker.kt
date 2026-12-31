@@ -37,7 +37,7 @@ private const val PERCENT = 100
 
 /**
  * Downloads one release APK in the foreground, hashing it as it arrives. The file is kept only if
- * its SHA-256 matches the digest GitHub published and it is a Flow package; anything else is
+ * its SHA-256 matches the digest GitHub published and it is a DeadHat package; anything else is
  * deleted and reported as a failure.
  */
 class UpdateDownloadWorker(
@@ -62,7 +62,7 @@ class UpdateDownloadWorker(
                 ) {
                     return@withContext fail(UpdateFailure.CHECKSUM, part)
                 }
-                if (!isFlowPackage(part)) return@withContext fail(UpdateFailure.PACKAGE, part)
+                if (!isDeadHatPackage(part)) return@withContext fail(UpdateFailure.PACKAGE, part)
                 if (!part.renameTo(UpdateFiles.apkFile(applicationContext, version))) return@withContext fail(UpdateFailure.STORAGE, part)
                 notifyReady()
                 Result.success()
@@ -114,7 +114,7 @@ class UpdateDownloadWorker(
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun isFlowPackage(apk: File): Boolean =
+    private fun isDeadHatPackage(apk: File): Boolean =
         applicationContext.packageManager.getPackageArchiveInfo(apk.path, 0)?.packageName == applicationContext.packageName
 
     private fun fail(

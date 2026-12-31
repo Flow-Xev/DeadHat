@@ -3,7 +3,7 @@ package app.deadhat.ui.screens.settings.integrations
 import androidx.compose.runtime.Immutable
 import app.deadhat.data.ai.AiProviderConfig
 import app.deadhat.data.ai.GeminiSettingsStore
-import app.deadhat.ai.FlowAiController
+import app.deadhat.ai.DeadHatAiController
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.data.local.SponsorBlockAction
 import app.deadhat.data.model.SponsorBlockCategories
@@ -34,7 +34,7 @@ class IntegrationsViewModel
         private val preferences: PlayerPreferences,
         private val discord: DiscordPresenceController,
         private val gemini: GeminiSettingsStore,
-        private val aiController: FlowAiController,
+        private val aiController: DeadHatAiController,
         @ApplicationContext private val appContext: Context,
     ) : SettingsViewModel() {
         val sponsorBlock = preferences.sponsorBlockEnabled.asState(false)

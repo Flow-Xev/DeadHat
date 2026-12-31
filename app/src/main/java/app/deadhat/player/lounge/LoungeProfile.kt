@@ -7,7 +7,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 
-/** The identity Flow presents to the TV's YouTube app on the Lounge channel. */
+/** The identity DeadHat presents to the TV's YouTube app on the Lounge channel. */
 internal data class LoungeProfile(
     val app: String,
     val mdx: String,

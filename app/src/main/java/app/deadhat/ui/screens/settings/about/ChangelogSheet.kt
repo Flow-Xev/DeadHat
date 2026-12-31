@@ -55,12 +55,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.deadhat.BuildConfig
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowSegmentedGap
-import app.deadhat.ui.components.shared.FlowSheetHeader
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
 import app.deadhat.ui.components.shared.flowSegmentShape
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.format.DateTimeFormatter
@@ -101,24 +101,24 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberDeadHatSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        DeadHatSheetHeader(
             title = stringResource(R.string.about_changelog),
-            subtitle = stringResource(R.string.whats_new_in_flow),
+            subtitle = stringResource(R.string.whats_new_in_deadhat),
             onClose = onDismiss,
             showDragHandle = false,
         )
         val loaded = releases
         when {
             loaded == null -> {
-                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { DeadHatLoadingIndicator() }
             }
 
             loaded.isEmpty() -> {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(R.string.no_changelog_found_message))
+                    DeadHatEmptyState(title = stringResource(R.string.no_changelog_found_message))
                 }
             }
 
@@ -175,7 +175,7 @@ private fun LazyListScope.releaseItems(
             expanded = expanded,
             shape = if (expanded) shape.withoutBottomCorners() else shape,
             onToggle = onToggle,
-            modifier = Modifier.animateItem().padding(top = if (first) 0.dp else FlowSegmentedGap),
+            modifier = Modifier.animateItem().padding(top = if (first) 0.dp else DeadHatSegmentedGap),
         )
     }
     if (!expanded) return

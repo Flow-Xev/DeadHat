@@ -389,8 +389,8 @@ class GeminiClient
                     .apply {
                         if (apiKey.isNotBlank()) header("Authorization", "Bearer $apiKey")
                         if (openRouter) {
-                            header("X-Title", "Flow")
-                            header("HTTP-Referer", "https://github.com/Flow-Xev/Flow")
+                            header("X-Title", "DeadHat")
+                            header("HTTP-Referer", "https://github.com/DeadHat-Xev/DeadHat")
                         }
                     }.post(body.toString().toRequestBody(JSON_MEDIA_TYPE))
                     .build()

@@ -6,8 +6,8 @@ import org.junit.Test
 class DiscordPresenceMapperTest {
     private val mapper =
         DiscordPresenceMapper(
-            appName = "Flow",
-            playingFallback = "Playing in Flow",
+            appName = "DeadHat",
+            playingFallback = "Playing in DeadHat",
             creatorLabel = { creator -> "by $creator" },
         )
 
@@ -52,7 +52,7 @@ class DiscordPresenceMapperTest {
                     PlaybackSnapshot(
                         kind = PlaybackKind.VIDEO,
                         mediaId = "video-1",
-                        title = "Building Flow",
+                        title = "Building DeadHat",
                         subtitle = "A-E Dev",
                         artworkUrl = "https://i.ytimg.com/vi/video-1/maxresdefault.jpg",
                         positionMs = 10_000L,
@@ -64,7 +64,7 @@ class DiscordPresenceMapperTest {
             )
 
         assertThat(result?.type).isEqualTo(DiscordActivityType.WATCHING)
-        assertThat(result?.details).isEqualTo("Building Flow")
+        assertThat(result?.details).isEqualTo("Building DeadHat")
         assertThat(result?.state).isEqualTo("by A-E Dev")
         assertThat(result?.startTimestampSeconds).isEqualTo(4_990L)
         assertThat(result?.endTimestampSeconds).isEqualTo(5_060L)

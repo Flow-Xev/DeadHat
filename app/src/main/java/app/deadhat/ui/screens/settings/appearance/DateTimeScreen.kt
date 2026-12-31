@@ -21,7 +21,7 @@ import app.deadhat.R
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.option
 import app.deadhat.ui.components.settings.toggleGroup
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.DateTimeIndex
 import app.deadhat.utils.DateContext
 import app.deadhat.utils.DateContextMode
@@ -36,7 +36,7 @@ private const val SAMPLE_AGE_DAYS = 215L
 private val PreviewPadding = 16.dp
 private val PreviewSpacing = 4.dp
 
-/** How upload dates read across Flow, with a live preview of each place they appear. */
+/** How upload dates read across DeadHat, with a live preview of each place they appear. */
 @Composable
 internal fun DateTimeScreen(
     onBack: (() -> Unit)?,
@@ -82,10 +82,10 @@ internal fun DateTimeScreen(
         }
     val overrideOptions =
         listOf(
-            FlowToggleOption(DateContextMode.DEFAULT, stringResource(R.string.datetime_override_default)),
-            FlowToggleOption(DateContextMode.RELATIVE, stringResource(R.string.datetime_override_relative)),
-            FlowToggleOption(DateContextMode.EXACT, stringResource(R.string.datetime_override_exact)),
-            FlowToggleOption(DateContextMode.BOTH, stringResource(R.string.datetime_override_both)),
+            DeadHatToggleOption(DateContextMode.DEFAULT, stringResource(R.string.datetime_override_default)),
+            DeadHatToggleOption(DateContextMode.RELATIVE, stringResource(R.string.datetime_override_relative)),
+            DeadHatToggleOption(DateContextMode.EXACT, stringResource(R.string.datetime_override_exact)),
+            DeadHatToggleOption(DateContextMode.BOTH, stringResource(R.string.datetime_override_both)),
         )
 
     SettingsPage(

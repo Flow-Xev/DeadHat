@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 
 @Composable
-internal fun FlowFeedFooter(
+internal fun DeadHatFeedFooter(
     videoCount: Int,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,

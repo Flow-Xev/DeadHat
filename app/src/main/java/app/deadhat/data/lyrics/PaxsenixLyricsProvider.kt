@@ -19,7 +19,7 @@ class PaxsenixLyricsProvider : LyricsProvider {
     ): Result<List<LyricsEntry>> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val context = app.deadhat.FlowApplication.appContext
+                val context = app.deadhat.DeadHatApplication.appContext
                 Paxsenix.init(context)
                 val lrc = Paxsenix.getLyrics(title, artist, duration, album).getOrThrow()
                 LyricsUtils.parseLyrics(lrc)

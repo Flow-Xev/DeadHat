@@ -45,13 +45,13 @@ import app.deadhat.data.model.Video
 import app.deadhat.data.shorts.queue.ShortsQueueSource
 import app.deadhat.player.DeepFlowManager
 import app.deadhat.ui.TabScrollEventBus
-import app.deadhat.ui.components.ai.FlowAiButton
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
-import app.deadhat.ui.components.layout.topbar.FlowTopBarDefaults
+import app.deadhat.ui.components.ai.DeadHatAiButton
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBarDefaults
 import app.deadhat.ui.components.rememberFeedGridLayout
 import app.deadhat.ui.components.shared.FeedGridSkeleton
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowPullToRefreshBox
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatPullToRefreshBox
 import app.deadhat.ui.screens.home.chips.HomeChipContent
 import app.deadhat.ui.screens.home.chips.HomeChipRow
 import app.deadhat.ui.screens.home.chips.HomeChipRowHeight
@@ -179,7 +179,7 @@ fun HomeScreen(
     }
 
     val showChipRow = homeFeedEnabled && chips.chips.size > 1
-    val headerHeight = FlowTopBarDefaults.Height + if (showChipRow) HomeChipRowHeight else 0.dp
+    val headerHeight = DeadHatTopBarDefaults.Height + if (showChipRow) HomeChipRowHeight else 0.dp
 
     Column(
         modifier =
@@ -188,7 +188,7 @@ fun HomeScreen(
                 .background(MaterialTheme.colorScheme.background),
     ) {
         HomeCollapsingHeader(state = headerState, expandedHeight = headerHeight) {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = {
                     HomeBrand(
                         showLogo = showAppLogoIcon,
@@ -199,7 +199,7 @@ fun HomeScreen(
                     )
                 },
                 actions = {
-                    FlowAiButton()
+                    DeadHatAiButton()
                     IconButton(onClick = onSearchClick) {
                         Icon(
                             Icons.Outlined.Search,
@@ -263,7 +263,7 @@ fun HomeScreen(
                     }
 
                     uiState.error != null && uiState.videos.isEmpty() -> {
-                        FlowErrorState(
+                        DeadHatErrorState(
                             error = uiState.error ?: stringResource(R.string.error_occurred),
                             onRetry = { viewModel.retry() },
                         )
@@ -335,7 +335,7 @@ private fun ResettableHomePullToRefreshBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     key(resetKey) {
-        FlowPullToRefreshBox(
+        DeadHatPullToRefreshBox(
             isRefreshing = isRefreshing,
             onRefresh = onRefresh,
             modifier = modifier,

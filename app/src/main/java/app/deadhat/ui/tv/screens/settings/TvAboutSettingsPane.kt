@@ -42,7 +42,7 @@ import app.deadhat.ui.tv.components.TvSectionHeader
 import app.deadhat.ui.tv.focus.ProvideTvColumnPivot
 
 private const val FLOW_WEBSITE_URL = "https://flow.aedev.me"
-private const val FLOW_REDDIT_URL = "https://www.reddit.com/r/Flow_Official/"
+private const val FLOW_REDDIT_URL = "https://www.reddit.com/r/DeadHat_Official/"
 private const val FLOW_DONATION_URL = "https://patreon.com/A_EDev"
 private const val FLOW_LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 

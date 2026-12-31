@@ -36,16 +36,16 @@ import app.deadhat.data.model.toVideo
 import app.deadhat.data.model.uploadDateMillis
 import app.deadhat.player.EnhancedPlayerManager
 import app.deadhat.player.state.SubtitleOption
-import app.deadhat.ui.components.shared.FlowDescriptionBottomSheet
-import app.deadhat.ui.components.shared.FlowNoteEditorDialog
+import app.deadhat.ui.components.shared.DeadHatDescriptionBottomSheet
+import app.deadhat.ui.components.shared.DeadHatNoteEditorDialog
 import app.deadhat.ui.components.shared.MediaSleepTimerSheet
 import app.deadhat.ui.components.shared.commentTimestampToMs
 import app.deadhat.ui.components.shared.quickactions.QuickActionUndo
 import app.deadhat.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import app.deadhat.ui.components.shared.rememberDateDisplaySettings
-import app.deadhat.ui.components.videoplayer.sheet.FlowChaptersBottomSheet
-import app.deadhat.ui.components.videoplayer.sheet.FlowPlaylistQueueBottomSheet
-import app.deadhat.ui.components.videoplayer.sheet.FlowTranscriptBottomSheet
+import app.deadhat.ui.components.videoplayer.sheet.DeadHatChaptersBottomSheet
+import app.deadhat.ui.components.videoplayer.sheet.DeadHatPlaylistQueueBottomSheet
+import app.deadhat.ui.components.videoplayer.sheet.DeadHatTranscriptBottomSheet
 import app.deadhat.ui.components.videoplayer.sheet.LiveChatList
 import app.deadhat.ui.components.videoplayer.sheet.PlayerCommentsPanel
 import app.deadhat.ui.components.videoplayer.sheet.TranscriptChapter
@@ -77,7 +77,7 @@ internal fun PlayerChaptersSheetHost(
     val chaptersPositionMs by remember {
         derivedStateOf { (screenState.currentPosition / 1_000L) * 1_000L }
     }
-    FlowChaptersBottomSheet(
+    DeadHatChaptersBottomSheet(
         chapters = chapters,
         currentPosition = chaptersPositionMs,
         durationMs = screenState.duration,
@@ -110,7 +110,7 @@ internal fun PlayerQueueSheetHost(
     val quickActions = sharedQuickActionsViewModel()
     val removedFromQueue = stringResource(R.string.removed_from_queue)
 
-    FlowPlaylistQueueBottomSheet(
+    DeadHatPlaylistQueueBottomSheet(
         queueVideos = queueVideos,
         currentQueueIndex = currentQueueIndex,
         playlistTitle = playerState.queueTitle,
@@ -156,7 +156,7 @@ internal fun PlayerDescriptionSheetHost(
     LaunchedEffect(video.id) {
         viewModel.loadDescription(video.id)
     }
-    FlowDescriptionBottomSheet(
+    DeadHatDescriptionBottomSheet(
         video = video,
         descriptionPage = descriptionPage,
         tags = video.tags,
@@ -178,7 +178,7 @@ internal fun PlayerDescriptionSheetHost(
 
     if (showNoteEditor && videoNotesEnabled) {
         val insertPositionMs = remember { EnhancedPlayerManager.getInstance().getCurrentPosition().takeUnless { video.isLive } }
-        FlowNoteEditorDialog(
+        DeadHatNoteEditorDialog(
             initialText = videoNote.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> viewModel.saveVideoNote(video.id, text) },
@@ -212,7 +212,7 @@ internal fun PlayerTranscriptSheetHost(
                 TranscriptChapter(startMs = chapter.startTimeSeconds.toLong() * 1000L, title = chapter.title)
             }
         }
-    FlowTranscriptBottomSheet(
+    DeadHatTranscriptBottomSheet(
         cues = transcript.cues,
         isLoading = transcript.isLoading,
         currentPositionMs = { screenState.currentPosition },

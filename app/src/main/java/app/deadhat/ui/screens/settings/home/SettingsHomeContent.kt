@@ -5,22 +5,22 @@ import androidx.compose.ui.res.stringResource
 import app.deadhat.BuildConfig
 import app.deadhat.R
 import app.deadhat.account.AccountProfile
-import app.deadhat.data.recommendation.FlowPersona
+import app.deadhat.data.recommendation.DeadHatPersona
 import app.deadhat.ui.components.settings.SettingsDestination
 import app.deadhat.ui.components.settings.SettingsGroupScope
 import app.deadhat.ui.components.settings.SettingsListScope
 import app.deadhat.ui.components.settings.SettingsTarget
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 import app.deadhat.ui.screens.settings.index.HomeIndex
 
 @Immutable
 internal data class SettingsHomeState(
     val selected: SettingsDestination?,
-    val persona: FlowPersona?,
+    val persona: DeadHatPersona?,
     val account: AccountProfile?,
     val accountCount: Int,
     val deepFlow: DeepFlowState,
@@ -72,9 +72,9 @@ internal fun SettingsListScope.homeContent(
         )
     }
 
-    group(key = "home.engine", header = R.string.settings_flow_engine_header) {
+    group(key = "home.engine", header = R.string.settings_deadhat_engine_header) {
         row(HomeIndex.deepFlow.key) { shape ->
-            FlowSwitchRow(
+            DeadHatSwitchRow(
                 title = stringResource(HomeIndex.deepFlow.title),
                 supportingText = deepFlowStatus(state.deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
                 checked = state.deepFlow.active,
@@ -84,7 +84,7 @@ internal fun SettingsListScope.homeContent(
             )
         }
         row(HomeIndex.deepFlowDuration.key) { shape ->
-            FlowNavRow(
+            DeadHatNavRow(
                 title = stringResource(HomeIndex.deepFlowDuration.title),
                 supportingText = deepFlowDurationLabel(state.deepFlow.expireHours),
                 onClick = actions.onDurationClick,

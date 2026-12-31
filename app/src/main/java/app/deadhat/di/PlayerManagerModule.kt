@@ -2,7 +2,7 @@ package app.deadhat.di
 
 import app.deadhat.data.localmedia.LocalMediaIds
 import app.deadhat.data.localmedia.LocalSubtitles
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.video.OfflineSubtitleStore
 import app.deadhat.data.video.VideoDownloadManager
 import app.deadhat.player.EnhancedPlayerManager
@@ -38,7 +38,7 @@ object PlayerManagerModule {
     @Provides
     fun provideEnhancedPlayerManager(
         videoDownloadManager: VideoDownloadManager,
-        neuroEngine: Lazy<FlowNeuroEngine>,
+        neuroEngine: Lazy<DeadHatNeuroEngine>,
         localSubtitles: Lazy<LocalSubtitles>,
         offlineSubtitleStore: Lazy<OfflineSubtitleStore>,
     ): EnhancedPlayerManager =

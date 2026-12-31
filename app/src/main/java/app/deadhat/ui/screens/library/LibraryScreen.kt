@@ -45,11 +45,11 @@ import app.deadhat.data.stats.RecapPeriod
 import app.deadhat.data.video.DownloadedVideo
 import app.deadhat.ui.OnTabReselected
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.navigation.FlowTab
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.navigation.DeadHatTab
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.library.LibraryNavigationRow
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowMaxContentWidth
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatMaxContentWidth
 import app.deadhat.ui.components.shared.MediaKind
 import app.deadhat.ui.components.stats.RecapEntryCard
 import kotlinx.coroutines.delay
@@ -99,7 +99,7 @@ fun LibraryScreen(
     val notesCount by viewModel.notesCount.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val listState = rememberLazyListState()
-    OnTabReselected(FlowTab.Library.route) { listState.animateScrollToItem(0) }
+    OnTabReselected(DeadHatTab.Library.route) { listState.animateScrollToItem(0) }
 
     if (signingIn) {
         // The sign-in page over everything; closing it (or back) returns to Library as it was.
@@ -120,7 +120,7 @@ fun LibraryScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        topBar = { FlowTopBar(title = stringResource(R.string.library)) },
+        topBar = { DeadHatTopBar(title = stringResource(R.string.library)) },
     ) { padding ->
         LazyColumn(
             state = listState,
@@ -193,7 +193,7 @@ fun LibraryScreen(
             if (shelfPreviewsEnabled && isLibraryEmpty) {
                 item(key = "library-empty", contentType = "empty") {
                     LibrarySpaced {
-                        FlowEmptyState(
+                        DeadHatEmptyState(
                             title = stringResource(R.string.library_empty_title),
                             subtitle = stringResource(R.string.library_empty_body),
                             icon = Icons.Outlined.VideoLibrary,
@@ -245,7 +245,7 @@ fun LibraryScreen(
 
             item(key = "settings-data", contentType = "navigation-section") {
                 LibrarySpaced {
-                    Column(modifier = Modifier.widthIn(max = FlowMaxContentWidth).padding(horizontal = 16.dp)) {
+                    Column(modifier = Modifier.widthIn(max = DeadHatMaxContentWidth).padding(horizontal = 16.dp)) {
                         LibrarySectionHeader(stringResource(R.string.library_settings_data_header))
                         // An empty library has no shelves, but downloads from an earlier install can still be found.
                         if (shelfPreviewsEnabled && isLibraryEmpty) {

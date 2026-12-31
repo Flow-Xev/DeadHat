@@ -59,10 +59,10 @@ fun MediaDownloadDialog(
             Column(
                 modifier =
                     Modifier.padding(
-                        start = FlowDialogDefaults.ContentPadding,
-                        top = FlowDialogDefaults.ContentPadding,
-                        end = FlowDialogDefaults.ContentPadding,
-                        bottom = FlowDialogDefaults.BottomPadding,
+                        start = DeadHatDialogDefaults.ContentPadding,
+                        top = DeadHatDialogDefaults.ContentPadding,
+                        end = DeadHatDialogDefaults.ContentPadding,
+                        bottom = DeadHatDialogDefaults.BottomPadding,
                     ),
             ) {
                 Text(
@@ -310,7 +310,7 @@ fun MediaDownloadDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(FlowDialogDefaults.ActionsSpacing))
+                Spacer(modifier = Modifier.height(DeadHatDialogDefaults.ActionsSpacing))
 
                 TextButton(
                     onClick = onDismiss,

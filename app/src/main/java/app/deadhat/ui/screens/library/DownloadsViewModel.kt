@@ -61,7 +61,7 @@ class DownloadsViewModel
         private val query = MutableStateFlow("")
         private val sort = MutableStateFlow(DownloadSort.NEWEST)
 
-        // Each pull to refresh reads the lists again, so a file deleted outside Flow drops out and
+        // Each pull to refresh reads the lists again, so a file deleted outside DeadHat drops out and
         // the free space is measured again, not only when the database changes.
         private val refreshTick = MutableStateFlow(0)
 
@@ -231,7 +231,7 @@ class DownloadsViewModel
             viewModelScope.launch { collections.remove(id, deleteFiles) }
         }
 
-        /** The system's delete prompt for files an earlier install owns, which Flow can't remove itself. */
+        /** The system's delete prompt for files an earlier install owns, which DeadHat can't remove itself. */
         val deleteConsent: Flow<IntentSender> =
             videoDownloadManager.undeletable.mapNotNull { context.deleteRequestFor(it) }.flowOn(Dispatchers.IO)
 

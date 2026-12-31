@@ -37,8 +37,8 @@ import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.music.item.MusicItemDensity
 import app.deadhat.ui.components.music.item.MusicTrackItem
 import app.deadhat.ui.components.music.section.MusicCollectionShelf
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowSegmentedGap
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatSegmentedGap
 import app.deadhat.ui.components.shared.ReorderHandle
 import app.deadhat.ui.components.shared.ReorderableLazyListState
 import app.deadhat.ui.components.shared.flowSegmentShape
@@ -94,12 +94,12 @@ internal fun MusicCollectionList(
         state = listState,
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = flowBottomContentPadding(ListEndPadding)),
-        verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+        verticalArrangement = Arrangement.spacedBy(DeadHatSegmentedGap),
     ) {
         if (header != null) item(key = "collection-header", contentType = "header") { header() }
         if (tracks.isEmpty() && mode.searchQuery.isNotBlank()) {
             item(key = "collection-no-results", contentType = "empty") {
-                FlowEmptyState(
+                DeadHatEmptyState(
                     title = stringResource(R.string.music_collection_no_matches, mode.searchQuery.trim()),
                     icon = Icons.Outlined.SearchOff,
                 )
@@ -210,7 +210,7 @@ private fun removeButton(
 private fun CollectionEmptyState(kind: MusicCollectionKind?) {
     when (kind) {
         MusicCollectionKind.LIKED -> {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 title = stringResource(R.string.liked_music_empty_title),
                 subtitle = stringResource(R.string.liked_music_empty_body),
                 icon = Icons.Outlined.FavoriteBorder,
@@ -218,7 +218,7 @@ private fun CollectionEmptyState(kind: MusicCollectionKind?) {
         }
 
         else -> {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 title = stringResource(R.string.music_playlist_empty_title),
                 subtitle = stringResource(R.string.music_playlist_empty_body),
                 icon = Icons.AutoMirrored.Outlined.QueueMusic,

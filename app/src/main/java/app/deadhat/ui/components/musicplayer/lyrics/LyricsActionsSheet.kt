@@ -46,10 +46,10 @@ import app.deadhat.R
 import app.deadhat.data.local.LYRICS_ALIGN_CENTER
 import app.deadhat.data.local.LYRICS_ALIGN_LEFT
 import app.deadhat.data.local.LYRICS_ALIGN_RIGHT
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowNavRow
-import app.deadhat.ui.components.shared.FlowSectionHeader
-import app.deadhat.ui.components.shared.FlowSwitchRow
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatNavRow
+import app.deadhat.ui.components.shared.DeadHatSectionHeader
+import app.deadhat.ui.components.shared.DeadHatSwitchRow
 import app.deadhat.ui.components.shared.quickactions.QuickActionRow
 import app.deadhat.ui.components.shared.quickactions.QuickActionsGroup
 import app.deadhat.ui.components.shared.quickactions.QuickActionsSheet
@@ -116,7 +116,7 @@ internal fun LyricsActionsSheet(
                     }
                 },
         )
-        FlowSectionHeader(stringResource(R.string.lyrics_display_header))
+        DeadHatSectionHeader(stringResource(R.string.lyrics_display_header))
         Row(
             modifier =
                 Modifier
@@ -221,7 +221,7 @@ private fun lyricsRow(
     onClick: () -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowNavRow(title = title, supportingText = supporting, leadingIcon = icon, onClick = onClick, showChevron = false, shape = shape)
+        DeadHatNavRow(title = title, supportingText = supporting, leadingIcon = icon, onClick = onClick, showChevron = false, shape = shape)
     }
 
 private fun lyricsSwitchRow(
@@ -234,7 +234,7 @@ private fun lyricsSwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowSwitchRow(
+        DeadHatSwitchRow(
             title = title,
             checked = checked,
             onCheckedChange = onCheckedChange,
@@ -291,7 +291,7 @@ internal fun LyricsEditDialog(
     onDismiss: () -> Unit,
 ) {
     var text by remember(initialText) { mutableStateOf(initialText) }
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.lyrics_edit)) },
         text = {

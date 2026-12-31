@@ -81,14 +81,14 @@ internal fun QuizCard(
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = stringResource(R.string.flow_ai_quiz_question, quiz.number),
+                    text = stringResource(R.string.deadhat_ai_quiz_question, quiz.number),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 if (score.second > 0) {
                     Text(
-                        text = stringResource(R.string.flow_ai_quiz_score, score.first, score.second),
+                        text = stringResource(R.string.deadhat_ai_quiz_score, score.first, score.second),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -188,7 +188,7 @@ private fun QuizOption(
                             imageVector = if (isCorrect) Icons.Default.Check else Icons.Default.Close,
                             contentDescription =
                                 stringResource(
-                                    if (isCorrect) R.string.flow_ai_quiz_correct else R.string.flow_ai_quiz_wrong,
+                                    if (isCorrect) R.string.deadhat_ai_quiz_correct else R.string.deadhat_ai_quiz_wrong,
                                 ),
                             modifier = Modifier.size(22.dp),
                         )

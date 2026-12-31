@@ -15,7 +15,7 @@ import app.deadhat.R
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.data.model.SponsorBlockCategories
 import app.deadhat.data.repository.SponsorBlockRepository
-import app.deadhat.ui.components.shared.FlowDialogDefaults
+import app.deadhat.ui.components.shared.DeadHatDialogDefaults
 import app.deadhat.utils.formatDurationMillis
 import app.deadhat.utils.parseTimestampMs
 import app.deadhat.utils.sponsorCategoryLabelRes
@@ -58,12 +58,12 @@ internal fun SbSubmitSegmentDialog(
                     Modifier
                         .fillMaxWidth()
                         .padding(
-                            start = FlowDialogDefaults.ContentPadding,
-                            top = FlowDialogDefaults.ContentPadding,
-                            end = FlowDialogDefaults.ContentPadding,
-                            bottom = FlowDialogDefaults.BottomPadding,
+                            start = DeadHatDialogDefaults.ContentPadding,
+                            top = DeadHatDialogDefaults.ContentPadding,
+                            end = DeadHatDialogDefaults.ContentPadding,
+                            bottom = DeadHatDialogDefaults.BottomPadding,
                         ),
-                verticalArrangement = Arrangement.spacedBy(FlowDialogDefaults.ActionsSpacing),
+                verticalArrangement = Arrangement.spacedBy(DeadHatDialogDefaults.ActionsSpacing),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     // Title

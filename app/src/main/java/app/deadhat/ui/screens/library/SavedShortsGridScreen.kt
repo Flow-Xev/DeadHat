@@ -23,9 +23,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.data.model.Video
 import app.deadhat.ui.components.layout.flowBottomContentPadding
-import app.deadhat.ui.components.layout.topbar.FlowTopBar
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBar
 import app.deadhat.ui.components.rememberFeedGridLayout
-import app.deadhat.ui.components.shared.FlowEmptyState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
 import app.deadhat.ui.components.shared.MediaShortCard
 import app.deadhat.ui.components.shared.ShortCardDefaults
 import app.deadhat.ui.components.shared.animateMediaGridItem
@@ -45,7 +45,7 @@ fun SavedShortsGridScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            DeadHatTopBar(
                 title = stringResource(R.string.library_saved_shorts_label),
                 onBack = onBackClick,
             )
@@ -53,7 +53,7 @@ fun SavedShortsGridScreen(
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         if (savedShorts.isEmpty()) {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 modifier = Modifier.padding(padding),
                 title = stringResource(R.string.empty_saved_shorts),
                 icon = Icons.Default.PlayArrow,

@@ -6,7 +6,7 @@ import app.deadhat.innertube.models.YouTubeClient
 import app.deadhat.innertube.models.YouTubeLocale
 import app.deadhat.innertube.models.response.PlayerResponse
 import app.deadhat.player.error.PlayerDiagnostics
-import app.deadhat.utils.FlowTrace
+import app.deadhat.utils.DeadHatTrace
 import app.deadhat.utils.cipher.CipherDeobfuscator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -19,7 +19,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Every InnerTube client Flow knows how to speak, in the order a *metadata* chain should try them,
+ * Every InnerTube client DeadHat knows how to speak, in the order a *metadata* chain should try them,
  * plus the shared health bookkeeping that keeps a broken client from being asked again and again.
  *
  * Stream playback has its own, stricter ladder in [InnerTubeVideoStreamExtractor] (it has to care
@@ -218,7 +218,7 @@ object InnerTubeClientChain {
         nativeFallback: (suspend () -> T?)? = null,
     ): T? {
         val ranked = InnerTubeClientHealth.rank(clients)
-        FlowTrace.i(FlowTrace.INNERTUBE) {
+        DeadHatTrace.i(DeadHatTrace.INNERTUBE) {
             "resolve $videoId: clients ranked ${ranked.joinToString {
                 it.clientName
             }} (of ${clients.size}), nativeFallback=${nativeFallback != null}"
@@ -333,7 +333,7 @@ object InnerTubeClientChain {
         transform: suspend (Answer) -> T?,
     ): Outcome<T> {
         val askedAt = android.os.SystemClock.elapsedRealtime()
-        FlowTrace.d(FlowTrace.INNERTUBE) {
+        DeadHatTrace.d(DeadHatTrace.INNERTUBE) {
             "player $videoId via ${client.clientName} ${client.clientVersion} (sigTimestamp=${if (client.useSignatureTimestamp) signatureTimestamp else "n/a"})"
         }
         val result =
@@ -357,7 +357,7 @@ object InnerTubeClientChain {
                 attempt
             }
         if (result == null) {
-            FlowTrace.w(FlowTrace.INNERTUBE) { "${client.clientName} timed out for $videoId after ${PER_CLIENT_TIMEOUT_MS} ms" }
+            DeadHatTrace.w(DeadHatTrace.INNERTUBE) { "${client.clientName} timed out for $videoId after ${PER_CLIENT_TIMEOUT_MS} ms" }
             InnerTubeClientHealth.recordFailure(client)
             return Outcome(null, ChainFailure.TIMEOUT)
         }
@@ -366,13 +366,13 @@ object InnerTubeClientChain {
                 if (error is CancellationException) throw error
                 if (!InnerTubeClientHealth.isNetworkDown(error)) InnerTubeClientHealth.recordFailure(client)
                 Log.d(TAG, "${client.clientName} failed for $videoId: ${error.message}")
-                FlowTrace.w(FlowTrace.INNERTUBE, error) { "${client.clientName} threw for $videoId: ${error.javaClass.simpleName}" }
+                DeadHatTrace.w(DeadHatTrace.INNERTUBE, error) { "${client.clientName} threw for $videoId: ${error.javaClass.simpleName}" }
                 return Outcome(null, ChainFailure.EXCEPTION)
             }
-        FlowTrace.d(FlowTrace.INNERTUBE) {
+        DeadHatTrace.d(DeadHatTrace.INNERTUBE) {
             val streams = response.streamingData
             "${client.clientName} answered $videoId in ${android.os.SystemClock.elapsedRealtime() - askedAt} ms: " +
-                "status=${response.playabilityStatus.status} reason=${FlowTrace.clip(response.playabilityStatus.reason)} " +
+                "status=${response.playabilityStatus.status} reason=${DeadHatTrace.clip(response.playabilityStatus.reason)} " +
                 "videoDetails=${response.videoDetails != null} muxed=${streams?.formats?.size ?: 0} adaptive=${streams?.adaptiveFormats?.size ?: 0}"
         }
 
@@ -381,9 +381,9 @@ object InnerTubeClientChain {
             // UNPLAYABLE/ERROR on a client that was not the problem means the video is gone; a
             // LOGIN_REQUIRED or bot wall is about the client or the viewer and must keep walking.
             val reason = response.playabilityStatus.reason.orEmpty()
-            FlowTrace.w(
-                FlowTrace.INNERTUBE,
-            ) { "${client.clientName} not accepted for $videoId: status=$status reason=${FlowTrace.clip(reason)}" }
+            DeadHatTrace.w(
+                DeadHatTrace.INNERTUBE,
+            ) { "${client.clientName} not accepted for $videoId: status=$status reason=${DeadHatTrace.clip(reason)}" }
             val gone =
                 (status == "ERROR" || status == "UNPLAYABLE") &&
                     !PlayabilityVerdict.isBotWall(reason) &&

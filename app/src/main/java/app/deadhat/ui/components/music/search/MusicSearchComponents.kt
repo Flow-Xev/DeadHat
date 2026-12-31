@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -36,8 +36,8 @@ import app.deadhat.R
 import app.deadhat.innertube.YouTube.SearchFilter
 import app.deadhat.innertube.pages.SearchSummary
 import app.deadhat.innertube.pages.SearchSummaryKind
-import app.deadhat.ui.components.shared.FlowFilterChip
-import app.deadhat.ui.components.shared.FlowSearchField
+import app.deadhat.ui.components.shared.DeadHatFilterChip
+import app.deadhat.ui.components.shared.DeadHatSearchField
 import app.deadhat.ui.theme.Dimensions
 
 /**
@@ -70,7 +70,7 @@ fun MusicSearchBar(
                 )
             }
 
-            FlowSearchField(
+            DeadHatSearchField(
                 query = query,
                 onQueryChange = onQueryChange,
                 placeholder = stringResource(R.string.search_music_placeholder),
@@ -113,7 +113,7 @@ fun SearchFilterChips(
     ) {
         items(filters, key = { it.first }) { (label, filter) ->
             val selected = activeFilter == filter
-            FlowFilterChip(
+            DeadHatFilterChip(
                 label = label,
                 selected = selected,
                 onClick = { onFilterClick(if (selected) null else filter) },

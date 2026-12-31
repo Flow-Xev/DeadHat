@@ -19,7 +19,7 @@ import app.deadhat.data.backup.BackupInspection
 import app.deadhat.data.backup.BackupManifest
 import app.deadhat.data.backup.BackupSection
 import app.deadhat.data.backup.DamagedBackupException
-import app.deadhat.data.backup.FlowBackupReader
+import app.deadhat.data.backup.DeadHatBackupReader
 import app.deadhat.data.backup.MANIFEST_ENTRY
 import app.deadhat.data.backup.ManifestEntry
 import app.deadhat.data.backup.MasterExtras
@@ -36,7 +36,7 @@ import app.deadhat.data.local.entity.PlaylistVideoCrossRef
 import app.deadhat.data.local.entity.SubscriptionGroupEntity
 import app.deadhat.data.local.entity.VideoEntity
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.innertube.YouTube
 import app.deadhat.platform.AppIconEntryPoint
 import app.deadhat.player.audio.AudioEffectsEntryPoint
@@ -207,7 +207,7 @@ class BackupRepository(
     }
 
     private suspend fun getContentPreferencesBackup(): ContentPreferencesBackup {
-        val engine = FlowNeuroEngine.getInstance(context)
+        val engine = DeadHatNeuroEngine.getInstance(context)
         engine.initialize()
         val brain = engine.getBrainSnapshot()
         return ContentPreferencesBackup(
@@ -245,7 +245,7 @@ class BackupRepository(
     }
 
     private suspend fun exportBrainBytes(): ByteArray {
-        val engine = FlowNeuroEngine.getInstance(context)
+        val engine = DeadHatNeuroEngine.getInstance(context)
         engine.initialize()
         return ByteArrayOutputStream()
             .also { bos ->
@@ -286,7 +286,7 @@ class BackupRepository(
                 .toList()
 
         if (videos.isNotEmpty()) {
-            FlowNeuroEngine.bootstrapFromWatchHistory(context, videos)
+            DeadHatNeuroEngine.bootstrapFromWatchHistory(context, videos)
         }
     }
 
@@ -384,7 +384,7 @@ class BackupRepository(
         }
 
     /**
-     * Restores the library and settings from a Flow backup. A bare app-data file is the usual
+     * Restores the library and settings from a DeadHat backup. A bare app-data file is the usual
      * input, but a master backup ZIP picked here works too: the parts are found by what they are,
      * not by how the file is named or wrapped.
      */
@@ -512,7 +512,7 @@ class BackupRepository(
                 val channelNames = subscriptions.map { it.channelName }.filter { it.isNotEmpty() }
                 if (channelNames.isNotEmpty()) {
                     try {
-                        FlowNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
+                        DeadHatNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
                     } catch (e: Exception) {
                     }
                 }
@@ -616,7 +616,7 @@ class BackupRepository(
                 val ytChannelNames = subscriptionsWithAvatars.map { it.channelName }.filter { it.isNotEmpty() }
                 if (ytChannelNames.isNotEmpty()) {
                     try {
-                        FlowNeuroEngine.bootstrapFromSubscriptions(context, ytChannelNames)
+                        DeadHatNeuroEngine.bootstrapFromSubscriptions(context, ytChannelNames)
                     } catch (e: Exception) {
                     }
                 }
@@ -730,7 +730,7 @@ class BackupRepository(
                 }.toList()
         if (learnable.isNotEmpty()) {
             try {
-                FlowNeuroEngine.bootstrapFromWatchHistory(context, learnable)
+                DeadHatNeuroEngine.bootstrapFromWatchHistory(context, learnable)
             } catch (_: Exception) {
             }
         }
@@ -1224,7 +1224,7 @@ class BackupRepository(
                 val ltChannelNames = finalSubs.map { it.channelName }.filter { it.isNotEmpty() }
                 if (ltChannelNames.isNotEmpty()) {
                     try {
-                        FlowNeuroEngine.bootstrapFromSubscriptions(context, ltChannelNames)
+                        DeadHatNeuroEngine.bootstrapFromSubscriptions(context, ltChannelNames)
                     } catch (e: Exception) {
                     }
                 }
@@ -1324,7 +1324,7 @@ class BackupRepository(
                     var done = 0
                     onProgress?.invoke(0, total)
 
-                    // 6. Insert into Flow's database
+                    // 6. Insert into DeadHat's database
                     database.withTransaction {
                         for ((plId, plName, plThumb) in playlists) {
                             val songList = playlistSongs[plId] ?: emptyList()
@@ -1790,11 +1790,11 @@ class BackupRepository(
         }
 
     /**
-     * Opens a backup of any shape Flow can make sense of and returns its parts under the names the
+     * Opens a backup of any shape DeadHat can make sense of and returns its parts under the names the
      * current format uses. Throws [UnrecognizedBackupException] when nothing restorable is inside.
      */
     private fun readMasterEntries(uri: Uri): Map<String, ByteArray> =
-        FlowBackupReader
+        DeadHatBackupReader
             .read({ context.contentResolver.openInputStream(uri) }, File(context.cacheDir, "restore"))
             .asEntries()
 
@@ -1925,10 +1925,10 @@ class BackupRepository(
                 }
 
                 if (BackupSection.VIDEO_ENGINE in sections) {
-                    entries[MASTER_ENGINE_ENTRY]?.let { bytes -> FlowNeuroEngine.importBrainFromStream(context, bytes.inputStream()) }
+                    entries[MASTER_ENGINE_ENTRY]?.let { bytes -> DeadHatNeuroEngine.importBrainFromStream(context, bytes.inputStream()) }
                     // The topics and blocks are restored after the engine itself, which replaces them.
                     appData?.contentPreferences?.let { preferences ->
-                        FlowNeuroEngine.restoreContentPreferences(
+                        DeadHatNeuroEngine.restoreContentPreferences(
                             context = context,
                             preferredTopics = preferences.preferredTopics,
                             blockedTopics = preferences.blockedTopics,
@@ -1960,7 +1960,7 @@ class BackupRepository(
         if (restoreLibrary) importLibrary(backupData)
         if (restoreContentPreferences) {
             backupData.contentPreferences?.let { preferences ->
-                FlowNeuroEngine.restoreContentPreferences(
+                DeadHatNeuroEngine.restoreContentPreferences(
                     context = context,
                     preferredTopics = preferences.preferredTopics,
                     blockedTopics = preferences.blockedTopics,
@@ -1983,7 +1983,7 @@ class BackupRepository(
             val channelNames = subs.map { it.channelName }.filter { it.isNotEmpty() }
             if (channelNames.isNotEmpty()) {
                 try {
-                    FlowNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
+                    DeadHatNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
                 } catch (_: Exception) {
                 }
             }

@@ -25,7 +25,7 @@ import app.deadhat.R
 import app.deadhat.data.model.Comment
 import app.deadhat.ui.components.shared.CommentSortChips
 import app.deadhat.ui.components.shared.CommentSortFilter
-import app.deadhat.ui.components.shared.FlowCommentsList
+import app.deadhat.ui.components.shared.DeadHatCommentsList
 import app.deadhat.ui.components.shared.rememberMediaArtworkTint
 
 /**
@@ -104,7 +104,7 @@ fun PlayerCommentsPanel(
         androidx.compose.runtime.CompositionLocalProvider(
             app.deadhat.ui.components.shared.LocalCommentReplyState provides if (onPostComment != null) replyState else null,
         ) {
-            FlowCommentsList(
+            DeadHatCommentsList(
                 comments = comments,
                 isLoading = isLoading,
                 listState = listState,

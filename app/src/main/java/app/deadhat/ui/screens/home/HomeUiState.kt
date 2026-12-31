@@ -15,7 +15,7 @@ internal data class HomeUiState(
     val isRefreshing: Boolean = false,
     val hasMorePages: Boolean = true,
     val error: String? = null,
-    val isFlowFeed: Boolean = false,
+    val isDeadHatFeed: Boolean = false,
     val lastRefreshTime: Long = 0L,
     /** Videos the channel memory lane brought, which say so under their title. */
     val channelMemoryVideoIds: Set<String> = emptySet(),

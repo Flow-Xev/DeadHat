@@ -21,7 +21,7 @@ internal object AboutIndex {
         destination = page,
     )
 
-    val changelog = entry("changelog", R.string.about_changelog, R.string.section_app, R.string.whats_new_in_flow)
+    val changelog = entry("changelog", R.string.about_changelog, R.string.section_app, R.string.whats_new_in_deadhat)
     val website = entry("website", R.string.about_website, R.string.section_contact, R.string.about_website_address)
     val reddit = entry("reddit", R.string.about_reddit, R.string.section_contact, R.string.about_reddit_subtitle)
     val deviceInfo = entry("device_info", R.string.about_device_info, R.string.section_device)

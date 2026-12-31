@@ -60,8 +60,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
 import app.deadhat.data.stats.RecapPeriod
 import app.deadhat.data.stats.RecapSummary
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.components.shared.drawSegmentedProgress
 import app.deadhat.ui.components.stats.spentTimeLabel
 import app.deadhat.ui.screens.recap.RecapSource
@@ -96,7 +96,7 @@ internal fun RecapStoryScreen(
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
 
     if (summary == null) {
-        Box(Modifier.fillMaxSize()) { FlowLoadingIndicator() }
+        Box(Modifier.fillMaxSize()) { DeadHatLoadingIndicator() }
     } else {
         StoryPager(summary, periodLabel(period, locale), locale, onClose)
     }
@@ -126,7 +126,7 @@ private fun StoryPager(
         label = "storyChrome",
     )
     // The music mini player floats over the story; the pages and controls stay above it.
-    val chromeAboveSystem = LocalFlowBottomInsets.current.chromeAboveSystem
+    val chromeAboveSystem = LocalDeadHatBottomInsets.current.chromeAboveSystem
     val step: (
         Int,
     ) -> Unit = { delta -> scope.launch { pager.animateScrollToPage((pager.currentPage + delta).coerceIn(0, pages.lastIndex)) } }

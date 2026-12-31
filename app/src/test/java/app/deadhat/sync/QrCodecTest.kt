@@ -50,7 +50,7 @@ class QrCodecTest {
                 key,
                 "10.0.0.5",
                 8080,
-                "Flow TV",
+                "DeadHat TV",
                 1_000L,
                 sessionBound = true,
             )

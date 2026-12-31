@@ -25,7 +25,7 @@ import app.deadhat.ui.components.PlaylistCardLayout
 import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.library.MusicPlaylistLibraryCard
 import app.deadhat.ui.components.library.libraryGridLayoutFor
-import app.deadhat.ui.components.shared.FlowEmptyState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
 import app.deadhat.ui.components.shared.MediaKind
 import app.deadhat.ui.components.shared.animateMediaGridItem
 
@@ -97,12 +97,12 @@ private fun LazyGridScope.emptyPlaylists(kind: MediaKind) {
         contentType = "empty",
     ) {
         if (kind == MediaKind.Videos) {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 title = stringResource(R.string.no_playlists_found),
                 icon = Icons.AutoMirrored.Outlined.PlaylistPlay,
             )
         } else {
-            FlowEmptyState(
+            DeadHatEmptyState(
                 title = stringResource(R.string.empty_music_playlists),
                 icon = Icons.Default.MusicNote,
             )

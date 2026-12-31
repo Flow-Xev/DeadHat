@@ -25,8 +25,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.deadhat.data.model.Channel
 import app.deadhat.data.model.Video
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.components.shared.ShortWatchedIndicator
 import app.deadhat.ui.theme.extendedColors
 import app.deadhat.utils.formatSubscriberCount
@@ -78,11 +78,11 @@ internal fun ChannelRow(
             }
         }
         if (isSubscribed != null) {
-            FlowSubscribeButton(
+            DeadHatSubscribeButton(
                 isSubscribed = isSubscribed,
                 onSubscribeClick = onSubscribeClick,
                 onUnsubscribeClick = onUnsubscribeClick,
-                size = FlowSubscribeButtonSize.Compact,
+                size = DeadHatSubscribeButtonSize.Compact,
             )
         }
     }

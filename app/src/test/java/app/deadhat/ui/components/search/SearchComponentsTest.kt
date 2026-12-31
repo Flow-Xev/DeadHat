@@ -23,7 +23,7 @@ import app.deadhat.data.local.SearchFilter
 import app.deadhat.data.local.SortType
 import app.deadhat.data.model.Channel
 import app.deadhat.ui.components.shared.FeedPagingFooter
-import app.deadhat.ui.components.shared.FlowSuggestionRow
+import app.deadhat.ui.components.shared.DeadHatSuggestionRow
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -188,7 +188,7 @@ class SearchComponentsTest {
         var submitted = false
         var filled = false
         show {
-            FlowSuggestionRow(
+            DeadHatSuggestionRow(
                 text = "sam sulek bulking",
                 leadingIcon = Icons.Rounded.History,
                 onClick = { submitted = true },

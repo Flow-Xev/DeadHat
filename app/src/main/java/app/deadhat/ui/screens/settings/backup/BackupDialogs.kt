@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.data.backup.BackupInspection
 import app.deadhat.data.backup.BackupSection
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -53,7 +53,7 @@ internal fun MasterExportDialog(
 ) {
     var includeAccounts by remember { mutableStateOf(false) }
 
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.CloudUpload, contentDescription = null) },
         title = { Text(stringResource(R.string.backup_export_dialog_title)) },
@@ -112,7 +112,7 @@ internal fun RestorePreviewDialog(
     val needsPassword = inspection.accountsEncrypted && BackupSection.ACCOUNTS in selected
     val ready = selected.isNotEmpty() && (!needsPassword || password.isNotEmpty())
 
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.Restore, contentDescription = null) },
         title = { Text(stringResource(R.string.backup_restore_title)) },

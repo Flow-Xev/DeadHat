@@ -47,7 +47,7 @@ import app.deadhat.data.model.Video
 import app.deadhat.data.paging.SearchResultItem
 import app.deadhat.data.shorts.queue.ShortsQueueSource
 import app.deadhat.ui.OnTabReselected
-import app.deadhat.ui.components.layout.navigation.FlowTab
+import app.deadhat.ui.components.layout.navigation.DeadHatTab
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
 import app.deadhat.ui.components.rememberFeedGridLayout
 import app.deadhat.ui.components.search.SearchFilterBar
@@ -59,8 +59,8 @@ import app.deadhat.ui.components.search.SearchSuggestionsPanel
 import app.deadhat.ui.components.search.SearchTopBar
 import app.deadhat.ui.components.search.SearchTopBarActions
 import app.deadhat.ui.components.shared.FeedGridSkeleton
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
 import app.deadhat.ui.components.shared.quickactions.QuickActionsViewModel
 import app.deadhat.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import app.deadhat.utils.YouTubeLink
@@ -90,7 +90,7 @@ fun SearchScreen(
     val subscribedIds by quickActions.subscribedChannelIds.collectAsStateWithLifecycle()
     val pagingItems = viewModel.searchResults.collectAsLazyPagingItems()
     val gridState = rememberLazyGridState()
-    OnTabReselected(FlowTab.Search.route) { gridState.animateScrollToItem(0) }
+    OnTabReselected(DeadHatTab.Search.route) { gridState.animateScrollToItem(0) }
     var showFilters by rememberSaveable { mutableStateOf(false) }
 
     val mediaNavigator = LocalMediaNavigator.current
@@ -233,14 +233,14 @@ fun SearchScreen(
                     }
 
                     refreshState is LoadState.Error && pagingItems.itemCount == 0 -> {
-                        FlowErrorState(
+                        DeadHatErrorState(
                             error = refreshState.error.localizedMessage ?: stringResource(R.string.search_failed),
                             onRetry = pagingItems::retry,
                         )
                     }
 
                     pagingItems.itemCount == 0 -> {
-                        FlowEmptyState(
+                        DeadHatEmptyState(
                             title = stringResource(R.string.no_results_found),
                             icon = Icons.Rounded.Search,
                         )

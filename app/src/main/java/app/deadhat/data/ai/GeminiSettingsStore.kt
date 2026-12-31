@@ -20,7 +20,7 @@ import javax.inject.Singleton
 
 private val Context.aiDataStore by safePreferencesDataStore(name = "ai_assistant")
 
-/** Where Flow AI sends its requests. Everything except [GEMINI] speaks the OpenAI chat-completions protocol. */
+/** Where DeadHat AI sends its requests. Everything except [GEMINI] speaks the OpenAI chat-completions protocol. */
 enum class AiProvider(
     val label: String,
     val baseUrl: String,
@@ -102,7 +102,7 @@ class GeminiSettingsStore
         private val inspectorKeyKey = stringPreferencesKey("ai_inspector_api_key")
         private val localMusicAccessKey = booleanPreferencesKey("ai_local_music_access")
 
-        /** Off hides every Flow AI button and sheet and stops the assistant answering. */
+        /** Off hides every DeadHat AI button and sheet and stops the assistant answering. */
         val enabled: Flow<Boolean> =
             context.aiDataStore.data
                 .map { it[enabledKey] ?: true }

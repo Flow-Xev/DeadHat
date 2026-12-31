@@ -87,19 +87,19 @@ internal object IntegrationsIndex {
     val aiEnabled =
         SettingEntry(
             key = "integrations.ai.enabled",
-            title = R.string.flow_ai_enable_title,
-            summary = R.string.flow_ai_enable_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_enable_title,
+            summary = R.string.deadhat_ai_enable_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
     val geminiKey =
         SettingEntry(
             key = "integrations.ai.key",
-            title = R.string.flow_ai_key_title,
-            summary = R.string.flow_ai_key_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_key_title,
+            summary = R.string.deadhat_ai_key_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
     val giphyKey =
@@ -137,49 +137,49 @@ internal object IntegrationsIndex {
     val geminiModel =
         SettingEntry(
             key = "integrations.ai.model",
-            title = R.string.flow_ai_model_title,
-            summary = R.string.flow_ai_model_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_model_title,
+            summary = R.string.deadhat_ai_model_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
 
     val aiLocalMusicAccess =
         SettingEntry(
             key = "integrations.ai.local_music_access",
-            title = R.string.flow_ai_music_access_title,
-            summary = R.string.flow_ai_music_access_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_music_access_title,
+            summary = R.string.deadhat_ai_music_access_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
 
     val aiChapters =
         SettingEntry(
             key = "integrations.ai.chapters",
-            title = R.string.flow_ai_chapters_title,
-            summary = R.string.flow_ai_chapters_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_chapters_title,
+            summary = R.string.deadhat_ai_chapters_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
 
     val aiInspector =
         SettingEntry(
             key = "integrations.ai.inspector",
-            title = R.string.flow_ai_inspector_title,
-            summary = R.string.flow_ai_inspector_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_inspector_title,
+            summary = R.string.deadhat_ai_inspector_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
     val inspectorKey =
         SettingEntry(
             key = "integrations.ai.inspector.key",
-            title = R.string.flow_ai_inspector_key_title,
-            summary = R.string.flow_ai_inspector_key_summary,
-            keywords = R.string.settings_keywords_flow_ai,
-            section = R.string.flow_ai_settings_header,
+            title = R.string.deadhat_ai_inspector_key_title,
+            summary = R.string.deadhat_ai_inspector_key_summary,
+            keywords = R.string.settings_keywords_deadhat_ai,
+            section = R.string.deadhat_ai_settings_header,
             destination = page,
         )
 

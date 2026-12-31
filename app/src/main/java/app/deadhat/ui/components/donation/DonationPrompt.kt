@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowAlertDialog
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
 
 private val HeartSize = 64.dp
 private val HeartIconSize = 28.dp
@@ -59,7 +59,7 @@ fun DonationPromptHost(
     val methods =
         (listOf(stringResource(R.string.donation_method_patreon)) + DonationWallets.map { stringResource(it.name) })
             .joinToString(METHOD_SEPARATOR)
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = { viewModel.dismiss(dontAskAgain) },
         icon = { Heart() },
         title = { Text(stringResource(R.string.donation_prompt_title)) },

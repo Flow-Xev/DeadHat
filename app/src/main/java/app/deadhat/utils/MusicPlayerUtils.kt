@@ -1,7 +1,7 @@
 package app.deadhat.utils
 
 import android.util.Log
-import app.deadhat.FlowApplication
+import app.deadhat.DeadHatApplication
 import app.deadhat.data.local.MusicAudioQuality
 import app.deadhat.data.local.PlayerPreferences
 import app.deadhat.innertube.models.YouTubeClient
@@ -56,13 +56,13 @@ object MusicPlayerUtils {
     )
 
     private suspend fun loadAudioSelectionPreferences(): AudioSelectionPreferences {
-        val playerPreferences = PlayerPreferences(FlowApplication.appContext)
+        val playerPreferences = PlayerPreferences(DeadHatApplication.appContext)
         return AudioSelectionPreferences(
             preferredAudioLanguage = playerPreferences.preferredAudioLanguage.first(),
             musicAudioQuality =
                 playerPreferences.effectiveMusicAudioQuality
                     .first()
-                    .resolve(onWifi = NetworkState.isOnWifi(FlowApplication.appContext)),
+                    .resolve(onWifi = NetworkState.isOnWifi(DeadHatApplication.appContext)),
         )
     }
 

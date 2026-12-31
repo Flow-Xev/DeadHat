@@ -27,7 +27,7 @@ import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.notice
 import app.deadhat.ui.components.settings.option
 import app.deadhat.ui.components.settings.toggleGroup
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.BackupIndex
 
 internal fun SettingsListScope.exportPage(onExport: (ExportKind) -> Unit) {
@@ -58,7 +58,7 @@ internal class AutoBackupState(
     val noFolderLabel: String,
     val lastRun: String?,
     val running: Boolean,
-    val frequencyOptions: List<FlowToggleOption<AutoBackupFrequency>>,
+    val frequencyOptions: List<DeadHatToggleOption<AutoBackupFrequency>>,
     val typeLabels: Map<AutoBackupType, String>,
 )
 

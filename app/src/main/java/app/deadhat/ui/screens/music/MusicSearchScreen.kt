@@ -54,10 +54,10 @@ import app.deadhat.ui.components.music.section.MusicMoodsShelf
 import app.deadhat.ui.components.music.sheet.LocalMusicMenus
 import app.deadhat.ui.components.music.sheet.toCollectionActionItem
 import app.deadhat.ui.components.search.searchHistoryItems
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowErrorState
-import app.deadhat.ui.components.shared.FlowFeedProgress
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatErrorState
+import app.deadhat.ui.components.shared.DeadHatFeedProgress
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import kotlinx.coroutines.delay
 
 private const val FOCUS_DELAY_MS = 100L
@@ -270,9 +270,9 @@ fun MusicSearchScreen(
 
                 val error = uiState.error
                 if (uiState.isLoading) {
-                    FlowLoadingIndicator()
+                    DeadHatLoadingIndicator()
                 } else if (!hasResults && error != null) {
-                    FlowErrorState(
+                    DeadHatErrorState(
                         error = error,
                         onRetry = {
                             val filter = uiState.activeFilter
@@ -280,7 +280,7 @@ fun MusicSearchScreen(
                         },
                     )
                 } else if (!hasResults) {
-                    FlowEmptyState(
+                    DeadHatEmptyState(
                         title = stringResource(R.string.music_search_no_results, query),
                         icon = Icons.Rounded.SearchOff,
                     )
@@ -351,7 +351,7 @@ fun MusicSearchScreen(
                                     viewModel.loadMore()
                                 }
                                 if (uiState.isMoreLoading) {
-                                    FlowFeedProgress()
+                                    DeadHatFeedProgress()
                                 }
                             }
                         }

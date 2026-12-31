@@ -38,7 +38,7 @@ import app.deadhat.R
 import app.deadhat.data.backup.BackupOperation
 import app.deadhat.data.backup.ImportKind
 import app.deadhat.data.backup.ImportSource
-import app.deadhat.ui.components.shared.FlowProgressBanner
+import app.deadhat.ui.components.shared.DeadHatProgressBanner
 
 private val TileSpacing = 10.dp
 private val TilePadding = 16.dp
@@ -78,7 +78,7 @@ internal fun ImportStep(
             header()
             (importOperation as? BackupOperation.Running)?.let { running ->
                 item(key = "progress") {
-                    FlowProgressBanner(
+                    DeadHatProgressBanner(
                         headline = running.headline,
                         current = running.current,
                         total = running.total,

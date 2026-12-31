@@ -13,10 +13,10 @@ import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.notice
 import app.deadhat.ui.screens.settings.index.WidgetsIndex
-import app.deadhat.widget.core.FlowWidgets
+import app.deadhat.widget.core.DeadHatWidgets
 import kotlinx.coroutines.launch
 
-/** Every Flow widget, each one tap from the launcher's own add-widget dialog. */
+/** Every DeadHat widget, each one tap from the launcher's own add-widget dialog. */
 @Composable
 internal fun WidgetsSettingsScreen(
     onBack: (() -> Unit)?,
@@ -36,7 +36,7 @@ internal fun WidgetsSettingsScreen(
     ) {
         if (!canPin) notice("widgets.unsupported", text = { unsupported })
         group(key = "widgets.add", header = R.string.settings_widgets_add_header, footer = R.string.settings_widgets_footer) {
-            FlowWidgets.catalog.forEach { widget ->
+            DeadHatWidgets.catalog.forEach { widget ->
                 nav(
                     WidgetsIndex.entryFor(widget),
                     onClick = {

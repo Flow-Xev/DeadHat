@@ -33,7 +33,7 @@ import app.deadhat.ui.tv.components.TvScreenScaffold
 import app.deadhat.ui.tv.screens.settings.TvAboutSettingsPane
 import app.deadhat.ui.tv.screens.settings.TvAppearanceSettingsPane
 import app.deadhat.ui.tv.screens.settings.TvContentSettingsPane
-import app.deadhat.ui.tv.screens.settings.TvFlowEngineSettingsPane
+import app.deadhat.ui.tv.screens.settings.TvDeadHatEngineSettingsPane
 import app.deadhat.ui.tv.screens.settings.TvInterfaceSettingsPane
 import app.deadhat.ui.tv.screens.settings.TvPlaybackSettingsPane
 import app.deadhat.ui.tv.screens.settings.TvQualitySettingsPane
@@ -109,7 +109,7 @@ fun TvSettingsScreen(
 
                     TvSettingsCategory.APPEARANCE -> TvAppearanceSettingsPane(localDataManager)
 
-                    TvSettingsCategory.FLOW_ENGINE -> TvFlowEngineSettingsPane(playerPreferences)
+                    TvSettingsCategory.FLOW_ENGINE -> TvDeadHatEngineSettingsPane(playerPreferences)
 
                     TvSettingsCategory.INTERFACE -> TvInterfaceSettingsPane(modePreferences)
 

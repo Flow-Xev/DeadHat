@@ -741,7 +741,7 @@ class PlayerPreferences(
         }
     }
 
-    // Flow for reading the stored SB User ID (may be null)
+    // DeadHat for reading the stored SB User ID (may be null)
     val sbUserId: Flow<String?> =
         context.playerPreferencesDataStore.data
             .map { prefs -> prefs[Keys.SB_USER_ID]?.takeIf { it.isNotBlank() } }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -24,7 +24,7 @@ import app.deadhat.innertube.pages.MoodAndGenres
 import app.deadhat.ui.components.music.item.MusicTrackItem
 import app.deadhat.ui.components.music.sheet.MusicCollectionActionItem
 import app.deadhat.ui.components.music.sheet.toCollectionActionItem
-import app.deadhat.ui.components.shared.FlowFeedProgress
+import app.deadhat.ui.components.shared.DeadHatFeedProgress
 import app.deadhat.ui.screens.music.MusicUiState
 
 /**
@@ -89,7 +89,7 @@ fun LazyListScope.musicHomeFeed(
         if (uiState.homeContinuation != null) {
             item(key = "home_continuation") {
                 LaunchedEffect(uiState.homeContinuation) { onLoadMore() }
-                if (uiState.isMoreLoading) FlowFeedProgress() else Box(modifier = Modifier.height(0.dp))
+                if (uiState.isMoreLoading) DeadHatFeedProgress() else Box(modifier = Modifier.height(0.dp))
             }
         }
         return
@@ -110,7 +110,7 @@ fun LazyListScope.musicHomeFeed(
 
     if (uiState.selectedFilter != null) {
         if (uiState.isSearching) {
-            item(key = "filter_loading") { FlowFeedProgress() }
+            item(key = "filter_loading") { DeadHatFeedProgress() }
         } else {
             items(uiState.allSongs.distinctBy { it.videoId }, key = { "filtered:${it.videoId}" }) { track ->
                 MusicTrackItem(
@@ -354,7 +354,7 @@ fun LazyListScope.musicHomeFeed(
     if (uiState.homeContinuation != null) {
         item(key = "home_continuation") {
             LaunchedEffect(Unit) { onLoadMore() }
-            if (uiState.isMoreLoading) FlowFeedProgress() else Box(modifier = Modifier.height(0.dp))
+            if (uiState.isMoreLoading) DeadHatFeedProgress() else Box(modifier = Modifier.height(0.dp))
         }
     }
 }

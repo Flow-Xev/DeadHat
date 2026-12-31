@@ -13,7 +13,7 @@ import app.deadhat.data.local.dao.WatchHistoryDao
 import app.deadhat.data.local.entity.NoteEntity
 import app.deadhat.data.local.readHistory
 import app.deadhat.data.localmedia.LocalMediaIds
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.music.MusicBrainEngine
 import app.deadhat.data.recommendation.music.MusicBrainStorage
 import app.deadhat.sync.canonical.CanonicalBrain
@@ -72,7 +72,7 @@ class SyncDataAccess
     ) {
         private val likedVideos: LikedVideosRepository by lazy { LikedVideosRepository.getInstance(context) }
         private val playerPrefs: PlayerPreferences by lazy { PlayerPreferences(context) }
-        private val neuroEngine: FlowNeuroEngine by lazy { FlowNeuroEngine.getInstance(context) }
+        private val neuroEngine: DeadHatNeuroEngine by lazy { DeadHatNeuroEngine.getInstance(context) }
 
         // --- watch history ---
 

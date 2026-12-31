@@ -1,7 +1,7 @@
 package app.deadhat.player.lounge
 
 import android.content.Context
-import app.deadhat.FlowApplication
+import app.deadhat.DeadHatApplication
 import app.deadhat.innertube.update.ClientUpdateSettings
 import app.deadhat.innertube.update.ClientUpdater
 import kotlinx.coroutines.channels.BufferOverflow
@@ -305,7 +305,7 @@ object LoungeCastManager {
 
     /** Stops playback on the TV and ends the remote session. */
     suspend fun stop(): Result<Unit> {
-        runCatching { rememberLast(FlowApplication.appContext, null) }
+        runCatching { rememberLast(DeadHatApplication.appContext, null) }
         val result = simple("stopVideo")
         listenJob?.cancel()
         listenJob = null
@@ -348,7 +348,7 @@ object LoungeCastManager {
         arrayOf(
             "device" to "REMOTE_CONTROL",
             "id" to deviceId,
-            "name" to "Flow",
+            "name" to "DeadHat",
             "app" to activeProfile.app,
             "mdx-version" to activeProfile.mdx,
             "loungeIdToken" to tv.loungeToken,
@@ -365,7 +365,7 @@ object LoungeCastManager {
         if (found.isEmpty() || found == learned) return
         learned = found
         val array = JSONArray(found.map { JSONObject().put("app", it.app).put("mdx", it.mdx).put("ver", it.ver) })
-        FlowApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        DeadHatApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_MANIFEST, array.toString()).putInt(KEY_PROFILE, 0).apply()
         profileIndex = 0
     }
@@ -386,7 +386,7 @@ object LoungeCastManager {
                     bind(tv)
                     if (idx != profileIndex) {
                         profileIndex = idx
-                        FlowApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_PROFILE, idx).apply()
+                        DeadHatApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_PROFILE, idx).apply()
                         runCatching { ClientUpdateSettings.update { it.withLog("TV remote now uses ${activeProfile.app}/${activeProfile.mdx}") } }
                     }
                     return
@@ -451,7 +451,7 @@ object LoungeCastManager {
                     400, 404, 410 -> { sid = null; gsession = null }
                     // The token went stale: fetch a fresh one, then rebuild.
                     401, 403 -> {
-                        tv = refreshToken(FlowApplication.appContext, tv).also { _connected.value = it }
+                        tv = refreshToken(DeadHatApplication.appContext, tv).also { _connected.value = it }
                         sid = null
                         gsession = null
                     }

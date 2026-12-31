@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -11,7 +11,7 @@ import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
-/** Coverage for the feed assembly pipeline that used to be inline in `loadFlowFeed`. */
+/** Coverage for the feed assembly pipeline that used to be inline in `loadDeadHatFeed`. */
 class HomeFeedAssemblyTest {
     private val now = 1_000_000_000L
     private val hour = 60L * 60L * 1000L

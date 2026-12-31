@@ -38,8 +38,8 @@ import app.deadhat.data.model.Video
 import app.deadhat.data.shorts.queue.ShortsQueueSource
 import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.rememberFeedGridLayout
-import app.deadhat.ui.components.shared.FlowFilterChip
-import app.deadhat.ui.components.shared.FlowPullToRefreshBox
+import app.deadhat.ui.components.shared.DeadHatFilterChip
+import app.deadhat.ui.components.shared.DeadHatPullToRefreshBox
 import app.deadhat.ui.components.shared.MediaShortsShelf
 import app.deadhat.ui.components.shared.card.MediaVideoCard
 import app.deadhat.ui.components.shared.card.VideoCardLayout
@@ -84,7 +84,7 @@ internal fun SubscriptionsFeedContent(
         }
     }
 
-    FlowPullToRefreshBox(
+    DeadHatPullToRefreshBox(
         isRefreshing = state.isLoading,
         onRefresh = onRefresh,
         state = pullRefreshState,
@@ -137,13 +137,13 @@ internal fun SubscriptionsFeedContent(
                             horizontalArrangement = Arrangement.spacedBy(GroupChipSpacing),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            FlowFilterChip(
+                            DeadHatFilterChip(
                                 label = stringResource(R.string.group_all),
                                 selected = state.selectedGroupName == null,
                                 onClick = { onGroupSelected(null) },
                             )
                             state.groups.forEach { group ->
-                                FlowFilterChip(
+                                DeadHatFilterChip(
                                     label = group.name,
                                     selected = state.selectedGroupName == group.name,
                                     onClick = { onGroupSelected(group.name) },

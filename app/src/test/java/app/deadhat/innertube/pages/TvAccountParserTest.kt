@@ -19,16 +19,16 @@ class TvAccountParserTest {
                     """
                     {"contents":[{"accountSectionListRenderer":{"contents":[{"accountItemSectionRenderer":{"contents":[
                       {"accountItem":{"accountName":{"simpleText":"Other Channel"},"accountByline":{"simpleText":"Brand"},"isSelected":false}},
-                      {"accountItem":{"accountName":{"runs":[{"text":"Zaid"}]},"accountByline":{"simpleText":"zaid@example.com"},
-                        "channelHandle":{"simpleText":"@zaid"},"isSelected":true,
+                      {"accountItem":{"accountName":{"runs":[{"text":"Alex"}]},"accountByline":{"simpleText":"alex@example.com"},
+                        "channelHandle":{"simpleText":"@alex"},"isSelected":true,
                         "accountPhoto":{"thumbnails":[{"url":"https://yt3.ggpht.com/small"},{"url":"https://yt3.ggpht.com/large"}]}}}
                     ]}}]}}]}
                     """,
                 ),
             )!!
-        assertEquals("Zaid", info.name)
-        assertEquals("zaid@example.com", info.email)
-        assertEquals("@zaid", info.channelHandle)
+        assertEquals("Alex", info.name)
+        assertEquals("alex@example.com", info.email)
+        assertEquals("@alex", info.channelHandle)
         assertEquals("https://yt3.ggpht.com/large", info.thumbnailUrl)
     }
 

@@ -23,7 +23,7 @@ import javax.inject.Singleton
 
 /**
  * Saves a finished video's chosen caption track as `Title.en.srt` beside it, where other players
- * and Flow's Local media find it. The track comes from the copy Flow already stored for offline
+ * and DeadHat's Local media find it. The track comes from the copy DeadHat already stored for offline
  * playback, so only a machine translation needs the network. Never fails the download.
  */
 @Singleton

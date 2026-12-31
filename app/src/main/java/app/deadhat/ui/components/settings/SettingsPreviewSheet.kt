@@ -24,8 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import app.deadhat.ui.components.shared.FlowSheetHeader
-import app.deadhat.ui.components.shared.rememberFlowSheetState
+import app.deadhat.ui.components.shared.DeadHatSheetHeader
+import app.deadhat.ui.components.shared.rememberDeadHatSheetState
 
 private val OptionHorizontalPadding = 24.dp
 private val OptionVerticalPadding = 12.dp
@@ -50,10 +50,10 @@ fun <T> SettingsPreviewSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberDeadHatSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(title = title, subtitle = subtitle, onClose = onDismiss, showDragHandle = false)
+        DeadHatSheetHeader(title = title, subtitle = subtitle, onClose = onDismiss, showDragHandle = false)
         LazyColumn(
             contentPadding =
                 PaddingValues(

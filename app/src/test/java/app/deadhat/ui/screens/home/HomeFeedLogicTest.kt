@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -7,7 +7,7 @@ package app.deadhat.ui.screens.home
 
 import app.deadhat.data.local.VideoHistoryEntry
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowPersona
+import app.deadhat.data.recommendation.DeadHatPersona
 import app.deadhat.data.recommendation.GraphSeedInput
 import app.deadhat.data.recommendation.GraphSeedSource
 import app.deadhat.data.recommendation.UserBrain
@@ -98,7 +98,7 @@ class HomeFeedLogicTest {
         val deepDiver =
             feedTasteProfile(
                 UserBrain(totalInteractions = 200),
-                FlowPersona.DEEP_DIVER,
+                DeadHatPersona.DEEP_DIVER,
             )
         assertThat(feedFitPenalty(essay, deepDiver)).isEqualTo(0.0)
     }

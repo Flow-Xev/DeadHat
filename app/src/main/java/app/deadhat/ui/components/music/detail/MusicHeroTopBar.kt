@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  */
 
@@ -30,7 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import app.deadhat.R
-import app.deadhat.ui.components.layout.topbar.FlowTopBarDefaults
+import app.deadhat.ui.components.layout.topbar.DeadHatTopBarDefaults
 import app.deadhat.ui.theme.ArtworkScrimAffordance
 import app.deadhat.ui.theme.ArtworkScrimContent
 
@@ -65,7 +65,7 @@ fun MusicHeroTopBar(
             AnimatedVisibility(visible = showTitle, enter = fadeIn(), exit = fadeOut()) {
                 Text(
                     text = title,
-                    style = FlowTopBarDefaults.titleStyle,
+                    style = DeadHatTopBarDefaults.titleStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

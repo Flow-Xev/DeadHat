@@ -19,8 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
 import app.deadhat.innertube.pages.renderer.CommunityPost
-import app.deadhat.ui.components.shared.FlowFeedProgress
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatFeedProgress
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
 import app.deadhat.ui.screens.channel.ChannelRequestErrorState
 
 @Composable
@@ -47,7 +47,7 @@ internal fun ChannelCommunityPosts(
         when {
             isLoading && posts.isEmpty() -> {
                 item(key = "posts_loading") {
-                    FlowLoadingIndicator(modifier = Modifier.fillParentMaxSize())
+                    DeadHatLoadingIndicator(modifier = Modifier.fillParentMaxSize())
                 }
             }
 
@@ -102,7 +102,7 @@ internal fun ChannelCommunityPosts(
                     item(key = "posts_load_more") {
                         LaunchedEffect(posts.size) { onLoadMore() }
                         if (isLoadingMore) {
-                            FlowFeedProgress()
+                            DeadHatFeedProgress()
                         } else {
                             Spacer(Modifier.height(16.dp))
                         }

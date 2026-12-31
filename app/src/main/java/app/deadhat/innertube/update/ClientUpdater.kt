@@ -223,7 +223,7 @@ object ClientUpdater {
     }
 
     /**
-     * Canary: the same read-only request sent with the control (current) version and the candidate, through Flow's own
+     * Canary: the same read-only request sent with the control (current) version and the candidate, through DeadHat's own
      * InnerTube path so it carries the real session (visitor data, and the account's sign-in when signed in). FAIL only
      * when the control is healthy and the candidate is not, so a broken probe can never condemn a good version.
      */

@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.deadhat.data.recommendation.NeuroTopicCatalog
 import app.deadhat.data.recommendation.TopicCategory
-import app.deadhat.ui.components.shared.FlowPillChip
-import app.deadhat.ui.components.shared.FlowPillSection
+import app.deadhat.ui.components.shared.DeadHatPillChip
+import app.deadhat.ui.components.shared.DeadHatPillSection
 import app.deadhat.ui.components.topicCategoryIcon
 import app.deadhat.ui.components.topicCategoryNameRes
 import kotlinx.coroutines.delay
@@ -85,13 +85,13 @@ private fun InterestCategorySection(
     selectedTopics: Set<String>,
     onTopicToggle: (String) -> Unit,
 ) {
-    FlowPillSection(
+    DeadHatPillSection(
         title = stringResource(topicCategoryNameRes(category.name)),
         icon = topicCategoryIcon(category.icon),
         selectedCount = category.topics.count(selectedTopics::contains),
     ) {
         category.topics.forEach { topic ->
-            FlowPillChip(
+            DeadHatPillChip(
                 label = topic,
                 selected = selectedTopics.contains(topic),
                 onClick = { onTopicToggle(topic) },

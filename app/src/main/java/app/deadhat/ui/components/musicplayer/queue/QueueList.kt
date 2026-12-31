@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.sp
 import app.deadhat.R
 import app.deadhat.data.music.model.MusicTrack
 import app.deadhat.player.RepeatMode
-import app.deadhat.ui.components.shared.FlowSwitch
+import app.deadhat.ui.components.shared.DeadHatSwitch
 import app.deadhat.ui.components.shared.rememberReorderableLazyListState
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -210,7 +210,7 @@ internal fun QueueList(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
-                FlowSwitch(
+                DeadHatSwitch(
                     checked = endlessRadioEnabled,
                     onCheckedChange = actions.onToggleEndlessRadio,
                 )

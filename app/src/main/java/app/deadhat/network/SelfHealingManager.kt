@@ -2,7 +2,7 @@ package app.deadhat.network
 
 import android.content.Context
 import android.util.Log
-import app.deadhat.FlowApplication
+import app.deadhat.DeadHatApplication
 import app.deadhat.account.AccountIncognito
 import io.ktor.client.plugins.ResponseException
 import kotlinx.coroutines.CancellationException
@@ -163,7 +163,7 @@ object SelfHealingManager {
 
     // ---- learned order ------------------------------------------------------------------------
 
-    private fun prefs() = FlowApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private fun prefs() = DeadHatApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun lessonKey(
         operation: String,
@@ -202,7 +202,7 @@ object SelfHealingManager {
 
     // ---- last-good backup ---------------------------------------------------------------------
 
-    private fun staleDir() = File(FlowApplication.appContext.cacheDir, STALE_DIR).apply { mkdirs() }
+    private fun staleDir() = File(DeadHatApplication.appContext.cacheDir, STALE_DIR).apply { mkdirs() }
 
     private fun fileFor(key: String): File {
         val name = MessageDigest.getInstance("SHA-1").digest(key.toByteArray()).joinToString("") { "%02x".format(it) }

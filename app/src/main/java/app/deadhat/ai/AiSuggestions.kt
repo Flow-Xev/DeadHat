@@ -27,17 +27,17 @@ const val QUIZ_FINISH_PILL_ID = "quiz_finish"
 /** What the pill row offers while a quiz is running. */
 fun quizPills(): List<AiPill> =
     listOf(
-        pill("quiz_next", R.string.flow_ai_pill_quiz_next),
-        pill("quiz_easier", R.string.flow_ai_pill_quiz_easier),
-        pill("quiz_harder", R.string.flow_ai_pill_quiz_harder),
-        pill(QUIZ_FINISH_PILL_ID, R.string.flow_ai_pill_quiz_finish),
+        pill("quiz_next", R.string.deadhat_ai_pill_quiz_next),
+        pill("quiz_easier", R.string.deadhat_ai_pill_quiz_easier),
+        pill("quiz_harder", R.string.deadhat_ai_pill_quiz_harder),
+        pill(QUIZ_FINISH_PILL_ID, R.string.deadhat_ai_pill_quiz_finish),
     )
 
-private val SUMMARISE = pill("summarise", R.string.flow_ai_pill_summarise)
-private val KEY_POINTS = pill("key_points", R.string.flow_ai_pill_key_points)
-private val CHAPTERS = pill("chapters", R.string.flow_ai_pill_chapters)
-private val TLDR = pill("tldr", R.string.flow_ai_pill_tldr)
-private val RELATED = pill("related", R.string.flow_ai_pill_related)
+private val SUMMARISE = pill("summarise", R.string.deadhat_ai_pill_summarise)
+private val KEY_POINTS = pill("key_points", R.string.deadhat_ai_pill_key_points)
+private val CHAPTERS = pill("chapters", R.string.deadhat_ai_pill_chapters)
+private val TLDR = pill("tldr", R.string.deadhat_ai_pill_tldr)
+private val RELATED = pill("related", R.string.deadhat_ai_pill_related)
 
 private val EDUCATION_WORDS =
     listOf(
@@ -119,75 +119,75 @@ fun videoKindOf(video: Video?): VideoKind {
 fun pillsFor(video: Video?): List<AiPill> {
     if (video == null) {
         return listOf(
-            pill("recent", R.string.flow_ai_pill_recent),
-            pill("searches", R.string.flow_ai_pill_searches),
-            pill("find", R.string.flow_ai_pill_find),
+            pill("recent", R.string.deadhat_ai_pill_recent),
+            pill("searches", R.string.deadhat_ai_pill_searches),
+            pill("find", R.string.deadhat_ai_pill_find),
         )
     }
     val specific =
         when (videoKindOf(video)) {
             VideoKind.EDUCATION -> {
                 listOf(
-                    pill(QUIZ_PILL_ID, R.string.flow_ai_pill_quiz),
-                    pill("explain_simple", R.string.flow_ai_pill_explain_simple),
-                    pill("study_notes", R.string.flow_ai_pill_study_notes),
-                    pill("flashcards", R.string.flow_ai_pill_flashcards),
-                    pill("examples", R.string.flow_ai_pill_examples),
+                    pill(QUIZ_PILL_ID, R.string.deadhat_ai_pill_quiz),
+                    pill("explain_simple", R.string.deadhat_ai_pill_explain_simple),
+                    pill("study_notes", R.string.deadhat_ai_pill_study_notes),
+                    pill("flashcards", R.string.deadhat_ai_pill_flashcards),
+                    pill("examples", R.string.deadhat_ai_pill_examples),
                 )
             }
 
             VideoKind.MUSIC -> {
                 listOf(
-                    pill("song_about", R.string.flow_ai_pill_song_about),
-                    pill("similar_songs", R.string.flow_ai_pill_similar_songs),
-                    pill("about_artist", R.string.flow_ai_pill_about_artist),
+                    pill("song_about", R.string.deadhat_ai_pill_song_about),
+                    pill("similar_songs", R.string.deadhat_ai_pill_similar_songs),
+                    pill("about_artist", R.string.deadhat_ai_pill_about_artist),
                 )
             }
 
             VideoKind.GAMING -> {
                 listOf(
-                    pill("game_tips", R.string.flow_ai_pill_game_tips),
-                    pill("best_moments", R.string.flow_ai_pill_best_moments),
-                    pill("game_guides", R.string.flow_ai_pill_game_guides),
+                    pill("game_tips", R.string.deadhat_ai_pill_game_tips),
+                    pill("best_moments", R.string.deadhat_ai_pill_best_moments),
+                    pill("game_guides", R.string.deadhat_ai_pill_game_guides),
                 )
             }
 
             VideoKind.NEWS -> {
                 listOf(
-                    pill("key_facts", R.string.flow_ai_pill_key_facts),
-                    pill("claims", R.string.flow_ai_pill_claims),
-                    pill("perspectives", R.string.flow_ai_pill_perspectives),
+                    pill("key_facts", R.string.deadhat_ai_pill_key_facts),
+                    pill("claims", R.string.deadhat_ai_pill_claims),
+                    pill("perspectives", R.string.deadhat_ai_pill_perspectives),
                 )
             }
 
             VideoKind.PODCAST -> {
                 listOf(
-                    pill("topics", R.string.flow_ai_pill_topics),
-                    pill("best_moments", R.string.flow_ai_pill_best_moments),
-                    pill("guest", R.string.flow_ai_pill_guest),
+                    pill("topics", R.string.deadhat_ai_pill_topics),
+                    pill("best_moments", R.string.deadhat_ai_pill_best_moments),
+                    pill("guest", R.string.deadhat_ai_pill_guest),
                 )
             }
 
             VideoKind.TECH -> {
                 listOf(
-                    pill("pros_cons", R.string.flow_ai_pill_pros_cons),
-                    pill("verdict", R.string.flow_ai_pill_verdict),
-                    pill("alternatives", R.string.flow_ai_pill_alternatives),
+                    pill("pros_cons", R.string.deadhat_ai_pill_pros_cons),
+                    pill("verdict", R.string.deadhat_ai_pill_verdict),
+                    pill("alternatives", R.string.deadhat_ai_pill_alternatives),
                 )
             }
 
             VideoKind.COOKING -> {
                 listOf(
-                    pill("ingredients", R.string.flow_ai_pill_ingredients),
-                    pill("steps", R.string.flow_ai_pill_steps),
-                    pill("substitutes", R.string.flow_ai_pill_substitutes),
+                    pill("ingredients", R.string.deadhat_ai_pill_ingredients),
+                    pill("steps", R.string.deadhat_ai_pill_steps),
+                    pill("substitutes", R.string.deadhat_ai_pill_substitutes),
                 )
             }
 
             VideoKind.FITNESS -> {
                 listOf(
-                    pill("routine", R.string.flow_ai_pill_routine),
-                    pill("mistakes", R.string.flow_ai_pill_mistakes),
+                    pill("routine", R.string.deadhat_ai_pill_routine),
+                    pill("mistakes", R.string.deadhat_ai_pill_mistakes),
                     KEY_POINTS,
                 )
             }

@@ -1,12 +1,12 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  * Test-source-set only — never shipped in the APK.
  */
 
 package app.deadhat.data.recommendation.eval
 
-import app.deadhat.data.recommendation.FlowPersona
+import app.deadhat.data.recommendation.DeadHatPersona
 import app.deadhat.data.recommendation.NeuroClusters
 import app.deadhat.data.recommendation.NeuroDiscovery
 import app.deadhat.data.recommendation.NeuroMaintenance
@@ -22,7 +22,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * Offline diagnostic over a REAL exported brain (Settings → Export Data →
- * engine profile, or Flow Personality → export). Runs the production
+ * engine profile, or DeadHat Personality → export). Runs the production
  * clustering, scheduling, and discovery code on the user's actual data so
  * cluster shape, rotation state, and repetition defenses can be inspected
  * instead of guessed at.
@@ -103,7 +103,7 @@ internal object BrainDiagnostic {
         val brain = NeuroMaintenance.runIfNeeded(rawBrain, tokenizer)
         val discovery = NeuroDiscovery(NeuroTopicCatalog.TOPIC_CATEGORIES, tokenizer)
         val persona =
-            FlowPersona.entries.find { it.name == brain.lastPersona } ?: FlowPersona.EXPLORER
+            DeadHatPersona.entries.find { it.name == brain.lastPersona } ?: DeadHatPersona.EXPLORER
 
         // ── Clusters, exactly as production builds them ──
         val clusters =

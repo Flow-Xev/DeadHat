@@ -1,11 +1,11 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  *
  * The word lists below are ported from NewPipe Extractor's timeago patterns
  * org.schabi.newpipe.extractor.timeago.patterns, v0.26.5), Copyright (C) the NewPipe
  * contributors, licensed under the GNU General Public License v3, the same licence as Flow.
- * Flow's changes: lowercased, zero-width characters and embedded numerals dropped, regional
+ * DeadHat's changes: lowercased, zero-width characters and embedded numerals dropped, regional
  * variants identical to their base language folded into it, Arabic duals added as fixed
  * amounts, and English limited to whole words.
  */

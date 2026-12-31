@@ -12,7 +12,7 @@ import app.deadhat.data.local.dao.SubscriptionGroupDao
 import app.deadhat.data.model.Channel
 import app.deadhat.data.model.Video
 import app.deadhat.data.model.toUiModel
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.subscriptions.SubscriptionFeedRepository
 import app.deadhat.data.subscriptions.SubscriptionRefreshPlan
 import app.deadhat.data.subscriptions.SubscriptionWatchedVideos
@@ -53,7 +53,7 @@ class SubscriptionsViewModel
         private val playerPreferences: PlayerPreferences,
         private val subscriptionGroupDao: SubscriptionGroupDao,
         private val subscriptionWatchedVideos: SubscriptionWatchedVideos,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: DeadHatNeuroEngine,
         private val backupCoordinator: BackupCoordinator,
     ) : ViewModel() {
         companion object {
@@ -81,7 +81,7 @@ class SubscriptionsViewModel
 
         /**
          * Starts the preference/feed collectors. Deliberately not run from `init`: the TV shell
-         * hoists this ViewModel at launch (see `FlowTvApp`), so constructing it would kick off the
+         * hoists this ViewModel at launch (see `DeadHatTvApp`), so constructing it would kick off the
          * subscription RSS fetch before the user ever opens Subscriptions. Called from the screens
          * instead, so the work still begins exactly when the feed becomes visible.
          *

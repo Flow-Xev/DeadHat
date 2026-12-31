@@ -3,7 +3,7 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Monochrome Flow Play mark. Android tints notification small icons, so keep this
+    <!-- Monochrome DeadHat Play mark. Android tints notification small icons, so keep this
          as a white silhouette with a transparent play cut-out; the full dark logo remains
          the application/launcher icon and is shown by Android in app-info surfaces. -->
     <path

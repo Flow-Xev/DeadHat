@@ -19,8 +19,8 @@ import app.deadhat.R
 import app.deadhat.data.local.ShortsPreloadConstrainedMode
 import app.deadhat.data.local.ShortsPreloadSettings
 import app.deadhat.player.stream.CaptionTrackResolver
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
 import app.deadhat.utils.LanguageCatalog
 import kotlin.math.roundToInt
 
@@ -36,10 +36,10 @@ internal fun PlaybackDialogs(
     when (dialog) {
         PlaybackDialog.AUTOPLAY_COUNTDOWN -> {
             val seconds by viewModel.autoplayCountdown.collectAsStateWithLifecycle()
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_settings_autoplay_countdown_title),
                 description = stringResource(R.string.player_settings_autoplay_countdown_dialog_body),
-                options = AutoplayCountdownOptions.map { FlowChoice(it, countdownLabel(it)) },
+                options = AutoplayCountdownOptions.map { DeadHatChoice(it, countdownLabel(it)) },
                 selected = seconds,
                 onSelect = viewModel::setAutoplayCountdown,
                 onDismiss = onDismiss,
@@ -48,9 +48,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.LONG_PRESS_SPEED -> {
             val speed by viewModel.longPressSpeed.collectAsStateWithLifecycle()
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_appearance_long_press_speed_title),
-                options = LongPressSpeedOptions.map { FlowChoice(it, longPressSpeedLabel(it)) },
+                options = LongPressSpeedOptions.map { DeadHatChoice(it, longPressSpeedLabel(it)) },
                 selected = if (speed <= 0f) 0f else speed,
                 onSelect = viewModel::setLongPressSpeed,
                 onDismiss = onDismiss,
@@ -59,10 +59,10 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.DOUBLE_TAP_SEEK -> {
             val seconds by viewModel.doubleTapSeek.collectAsStateWithLifecycle()
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_settings_double_tap_seek_dialog_title),
                 description = stringResource(R.string.player_settings_double_tap_seek_dialog_body),
-                options = DoubleTapSeekOptions.map { FlowChoice(it, doubleTapSeekLabel(it)) },
+                options = DoubleTapSeekOptions.map { DeadHatChoice(it, doubleTapSeekLabel(it)) },
                 selected = seconds,
                 onSelect = viewModel::setDoubleTapSeek,
                 onDismiss = onDismiss,
@@ -82,12 +82,12 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.AUDIO_LANGUAGE -> {
             val code by viewModel.audioLanguage.collectAsStateWithLifecycle()
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_settings_audio_language_dialog_title),
                 description = stringResource(R.string.player_settings_audio_language_dialog_body),
                 options =
                     listOf(
-                        FlowChoice(
+                        DeadHatChoice(
                             PlaybackSettingsViewModel.ORIGINAL_AUDIO,
                             stringResource(R.string.player_settings_audio_original),
                             stringResource(R.string.player_settings_audio_original_desc),
@@ -101,12 +101,12 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.SUBTITLE_LANGUAGE -> {
             val code by viewModel.subtitleLanguage.collectAsStateWithLifecycle()
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.player_settings_subtitle_language_dialog_title),
                 description = stringResource(R.string.player_settings_subtitle_language_dialog_body),
                 options =
                     listOf(
-                        FlowChoice(
+                        DeadHatChoice(
                             CaptionTrackResolver.NO_PREFERRED_LANGUAGE,
                             stringResource(R.string.player_settings_subtitle_language_none),
                             stringResource(R.string.player_settings_subtitle_language_none_desc),
@@ -124,12 +124,12 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.SHORTS_PRELOAD_AHEAD -> {
             val ahead by viewModel.shortsPreloadAhead.collectAsStateWithLifecycle()
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.shorts_preload_ahead_title),
                 description = stringResource(R.string.shorts_preload_ahead_dialog_body),
                 options =
                     (ShortsPreloadSettings.MIN_AHEAD..ShortsPreloadSettings.MAX_AHEAD).map {
-                        FlowChoice(it, shortsPreloadAheadLabel(it))
+                        DeadHatChoice(it, shortsPreloadAheadLabel(it))
                     },
                 selected = ahead,
                 onSelect = viewModel::setShortsPreloadAhead,
@@ -164,13 +164,13 @@ internal fun PlaybackDialogs(
 }
 
 @Composable
-private fun languageChoices(): List<FlowChoice<String>> =
+private fun languageChoices(): List<DeadHatChoice<String>> =
     remember {
         LanguageCatalog.codes
             .map { code ->
                 val localized = LanguageCatalog.displayName(code)
                 val native = LanguageCatalog.nativeName(code)
-                FlowChoice(code, localized, native.takeIf { it != localized })
+                DeadHatChoice(code, localized, native.takeIf { it != localized })
             }.sortedBy { it.label }
     }
 
@@ -186,14 +186,14 @@ private fun ShortsModeDialog(
     val mode by viewModel.shortsPlaybackMode.collectAsStateWithLifecycle()
     val seconds by viewModel.shortsAutoScrollSeconds.collectAsStateWithLifecycle()
     var draft by remember(seconds) { mutableFloatStateOf(seconds.toFloat()) }
-    FlowChoiceDialog(
+    DeadHatChoiceDialog(
         title = stringResource(R.string.player_settings_shorts_playback_mode_dialog_title),
         description = stringResource(R.string.player_settings_shorts_playback_mode_dialog_body),
         options =
             listOf(
-                FlowChoice(ShortsPlaybackModes.LOOP, stringResource(R.string.player_settings_shorts_playback_mode_loop)),
-                FlowChoice(ShortsPlaybackModes.AUTO_NEXT, stringResource(R.string.player_settings_shorts_playback_mode_auto_next)),
-                FlowChoice(ShortsPlaybackModes.AUTO_INTERVAL, stringResource(R.string.player_settings_shorts_playback_mode_auto_interval)),
+                DeadHatChoice(ShortsPlaybackModes.LOOP, stringResource(R.string.player_settings_shorts_playback_mode_loop)),
+                DeadHatChoice(ShortsPlaybackModes.AUTO_NEXT, stringResource(R.string.player_settings_shorts_playback_mode_auto_next)),
+                DeadHatChoice(ShortsPlaybackModes.AUTO_INTERVAL, stringResource(R.string.player_settings_shorts_playback_mode_auto_interval)),
             ),
         selected = mode,
         onSelect = viewModel::setShortsPlaybackMode,
@@ -232,22 +232,22 @@ private fun ShortsPreloadModeDialog(
     onSelect: (ShortsPreloadConstrainedMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowChoiceDialog(
+    DeadHatChoiceDialog(
         title = title,
         description = stringResource(R.string.shorts_preload_constrained_dialog_body),
         options =
             listOf(
-                FlowChoice(
+                DeadHatChoice(
                     ShortsPreloadConstrainedMode.SAME,
                     stringResource(R.string.shorts_preload_mode_same),
                     stringResource(R.string.shorts_preload_mode_same_desc),
                 ),
-                FlowChoice(
+                DeadHatChoice(
                     ShortsPreloadConstrainedMode.LIGHT,
                     stringResource(R.string.shorts_preload_mode_light),
                     stringResource(R.string.shorts_preload_mode_light_desc),
                 ),
-                FlowChoice(
+                DeadHatChoice(
                     ShortsPreloadConstrainedMode.OFF,
                     stringResource(R.string.shorts_preload_mode_off),
                     stringResource(R.string.shorts_preload_mode_off_desc),

@@ -57,33 +57,33 @@ class DownloadTagsTest {
 
     @Test
     fun `field codec round trips everything except lyrics`() {
-        val fields = FlowTagFields.encode(full)
+        val fields = DeadHatTagFields.encode(full)
         assertThat(fields).doesNotContainKey("lyrics")
-        assertThat(FlowTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null))
+        assertThat(DeadHatTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null))
     }
 
     @Test
     fun `field codec omits absent values and needs id kind and title`() {
         val minimal = DownloadTags(kind = DownloadKind.MUSIC, videoId = "id", title = "t")
-        val fields = FlowTagFields.encode(minimal)
+        val fields = DeadHatTagFields.encode(minimal)
         assertThat(fields.keys).containsExactly("schema", "kind", "videoId", "title")
-        assertThat(FlowTagFields.decode(fields - "videoId")).isNull()
-        assertThat(FlowTagFields.decode(fields - "title")).isNull()
-        assertThat(FlowTagFields.decode(fields + ("kind" to "PODCAST"))).isNull()
+        assertThat(DeadHatTagFields.decode(fields - "videoId")).isNull()
+        assertThat(DeadHatTagFields.decode(fields - "title")).isNull()
+        assertThat(DeadHatTagFields.decode(fields + ("kind" to "PODCAST"))).isNull()
     }
 
     @Test
     fun `mdta keys are namespaced`() {
-        assertThat(FlowTagFields.mdtaKey("videoId")).isEqualTo("app.deadhat.videoId")
-        assertThat(FlowTagFields.fieldFromMdtaKey("app.deadhat.videoId")).isEqualTo("videoId")
-        assertThat(FlowTagFields.fieldFromMdtaKey("com.android.capture.fps")).isNull()
+        assertThat(DeadHatTagFields.mdtaKey("videoId")).isEqualTo("app.deadhat.videoId")
+        assertThat(DeadHatTagFields.fieldFromMdtaKey("app.deadhat.videoId")).isEqualTo("videoId")
+        assertThat(DeadHatTagFields.fieldFromMdtaKey("com.android.capture.fps")).isNull()
     }
 
     @Test
     fun `truncate never splits a surrogate pair`() {
         val text = "ab🎵cd"
-        assertThat(FlowTagFields.truncate(text, 3)).isEqualTo("ab")
-        assertThat(FlowTagFields.truncate(text, 4)).isEqualTo("ab🎵")
-        assertThat(FlowTagFields.truncate(text, 100)).isEqualTo(text)
+        assertThat(DeadHatTagFields.truncate(text, 3)).isEqualTo("ab")
+        assertThat(DeadHatTagFields.truncate(text, 4)).isEqualTo("ab🎵")
+        assertThat(DeadHatTagFields.truncate(text, 100)).isEqualTo(text)
     }
 }

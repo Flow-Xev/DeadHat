@@ -41,7 +41,7 @@ internal fun HomeBrand(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (showLogo) {
-            FlowHeaderLogoIcon(
+            DeadHatHeaderLogoIcon(
                 isDeepFlowActive = isDeepFlowActive,
                 iconSuffix = iconSuffix,
                 size = LogoSize,

@@ -2,7 +2,7 @@ package app.deadhat.data.engagement
 
 import android.content.Context
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.InteractionType
 import app.deadhat.data.repository.YouTubeRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -11,7 +11,7 @@ import javax.inject.Inject
 /**
  * The learning signals an engagement action feeds the recommendation engine.
  *
- * [FlowNeuroEngine] is still reached through a context-keyed global, so this is the one place that
+ * [DeadHatNeuroEngine] is still reached through a context-keyed global, so this is the one place that
  * touches it: every engagement caller injects this instead, which keeps the global access isolated
  * behind a dependency a test can replace.
  */
@@ -25,12 +25,12 @@ class VideoEngagementSignals
             channelId: String,
             channelName: String,
             subscribed: Boolean,
-        ) = FlowNeuroEngine.onChannelSubscriptionChanged(context, channelId, channelName, subscribed)
+        ) = DeadHatNeuroEngine.onChannelSubscriptionChanged(context, channelId, channelName, subscribed)
 
         suspend fun videoInteraction(
             video: Video,
             interactionType: InteractionType,
-        ) = FlowNeuroEngine.onVideoInteraction(context, video, interactionType)
+        ) = DeadHatNeuroEngine.onVideoInteraction(context, video, interactionType)
 
         /** Learns a newly subscribed channel's declared keyword tags. */
         suspend fun channelTagsLearned(channelId: String) = repository.learnChannelTags(context, channelId)

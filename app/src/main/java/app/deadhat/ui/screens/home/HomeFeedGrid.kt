@@ -24,7 +24,7 @@ import app.deadhat.ui.components.home.ContinueWatchingShelf
 import app.deadhat.ui.components.home.ContinueWatchingShelfDefaults
 import app.deadhat.ui.components.layout.flowBottomContentPadding
 import app.deadhat.ui.components.shared.FeedInlinePreviewEffect
-import app.deadhat.ui.components.shared.FlowFeedProgress
+import app.deadhat.ui.components.shared.DeadHatFeedProgress
 import app.deadhat.ui.components.shared.MediaShortsShelf
 import app.deadhat.ui.components.shared.card.InlineVideoPreviewSurface
 import app.deadhat.ui.components.shared.card.LocalInlineVideoPreviewController
@@ -191,7 +191,7 @@ internal fun HomeFeedGrid(
                 key = "loading_indicator",
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                FlowFeedProgress()
+                DeadHatFeedProgress()
             }
         }
 
@@ -200,7 +200,7 @@ internal fun HomeFeedGrid(
                 key = "feed_footer",
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                FlowFeedFooter(
+                DeadHatFeedFooter(
                     videoCount = videos.size,
                     onRefresh = onRefresh,
                 )

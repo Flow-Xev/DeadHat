@@ -34,7 +34,7 @@ fun FeedPagingFooter(
 ) {
     when {
         appendState is LoadState.Loading -> {
-            FlowFeedProgress(modifier)
+            DeadHatFeedProgress(modifier)
         }
 
         appendState is LoadState.Error -> {

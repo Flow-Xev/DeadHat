@@ -52,8 +52,8 @@ import app.deadhat.data.model.ShortVideo
 import app.deadhat.data.model.Video
 import app.deadhat.ui.components.layout.navigation.LocalMediaNavigator
 import app.deadhat.ui.components.shared.ChannelAvatarImage
-import app.deadhat.ui.components.shared.FlowSubscribeButton
-import app.deadhat.ui.components.shared.FlowSubscribeButtonSize
+import app.deadhat.ui.components.shared.DeadHatSubscribeButton
+import app.deadhat.ui.components.shared.DeadHatSubscribeButtonSize
 import app.deadhat.ui.theme.PlayerScrim
 import app.deadhat.ui.theme.PlayerScrimContent
 import app.deadhat.ui.theme.PlayerScrimPanel
@@ -142,13 +142,13 @@ internal fun ShortsMetadataOverlay(
                 ) {
                     Row {
                         Spacer(modifier = Modifier.width(SubscribeGap))
-                        FlowSubscribeButton(
+                        DeadHatSubscribeButton(
                             isSubscribed = true,
                             onSubscribeClick = {},
                             onUnsubscribeClick = onUnsubscribe,
                             isNotificationsEnabled = isNotificationsEnabled,
                             onNotificationChange = onNotificationChange,
-                            size = FlowSubscribeButtonSize.Shorts,
+                            size = DeadHatSubscribeButtonSize.Shorts,
                         )
                     }
                 }
@@ -165,11 +165,11 @@ internal fun ShortsMetadataOverlay(
                     }
 
                     ShortsSubscribeControl.Button -> {
-                        FlowSubscribeButton(
+                        DeadHatSubscribeButton(
                             isSubscribed = false,
                             onSubscribeClick = onSubscribeToggle,
                             onUnsubscribeClick = onSubscribeToggle,
-                            size = FlowSubscribeButtonSize.Shorts,
+                            size = DeadHatSubscribeButtonSize.Shorts,
                         )
                     }
                 }

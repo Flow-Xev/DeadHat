@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025-2026 Flow | A-EDev
+ * Copyright (C) 2025-2026 DeadHat | A-EDev
  *
  * Test-source-set only — never shipped in the APK.
  */
@@ -7,7 +7,7 @@
 package app.deadhat.data.recommendation.eval
 
 import app.deadhat.data.model.Video
-import app.deadhat.data.recommendation.FlowNeuroEngine
+import app.deadhat.data.recommendation.DeadHatNeuroEngine
 import app.deadhat.data.recommendation.IdfSnapshot
 import app.deadhat.data.recommendation.InteractionType
 import app.deadhat.data.recommendation.NeuroContentStore
@@ -23,7 +23,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.math.ln
 
 /**
- * Offline model of how the engine LEARNS, driving the real [FlowNeuroEngine] (learning, rejection,
+ * Offline model of how the engine LEARNS, driving the real [DeadHatNeuroEngine] (learning, rejection,
  * ranking and discovery) with storage mocked out. It answers the #907 reports in numbers:
  *  - retention: months of comedy, tech and cooking, then a Shorts binge and two guitar playalongs.
  *    Does comedy survive, and does guitar take over?
@@ -316,7 +316,7 @@ internal object NeuroLearningBenchmark {
 
     fun familyOf(id: String): Family = families.getValue(id)
 
-    fun engine(brain: UserBrain = UserBrain(schemaVersion = NeuroMaintenance.TARGET_SCHEMA_VERSION)): FlowNeuroEngine {
+    fun engine(brain: UserBrain = UserBrain(schemaVersion = NeuroMaintenance.TARGET_SCHEMA_VERSION)): DeadHatNeuroEngine {
         val storage: NeuroStorage =
             mockk(relaxed = true) {
                 coEvery { load() } returns brain
@@ -325,10 +325,10 @@ internal object NeuroLearningBenchmark {
             mockk(relaxed = true) {
                 every { topicsFor(any()) } returns null
             }
-        return FlowNeuroEngine(mockk(relaxed = true), storage, contentStore, learningPaused = { false })
+        return DeadHatNeuroEngine(mockk(relaxed = true), storage, contentStore, learningPaused = { false })
     }
 
-    suspend fun FlowNeuroEngine.watch(
+    suspend fun DeadHatNeuroEngine.watch(
         video: Video,
         percent: Float = 0.9f,
     ) {
@@ -337,7 +337,7 @@ internal object NeuroLearningBenchmark {
     }
 
     /** Months of mixed watching: comedy, tech and cooking interleaved, 40 of each. */
-    suspend fun FlowNeuroEngine.longHistory() {
+    suspend fun DeadHatNeuroEngine.longHistory() {
         for (i in 0 until 40) {
             watch(comedy(i))
             watch(tech(i))
@@ -347,12 +347,12 @@ internal object NeuroLearningBenchmark {
 
     private val profile = setOf(Family.COMEDY, Family.TECH, Family.COOKING)
 
-    suspend fun FlowNeuroEngine.shareInTop(
+    suspend fun DeadHatNeuroEngine.shareInTop(
         family: Family,
         n: Int = TOP_N,
     ): Double = shareInTop(setOf(family), n)
 
-    suspend fun FlowNeuroEngine.shareInTop(
+    suspend fun DeadHatNeuroEngine.shareInTop(
         families: Set<Family>,
         n: Int = TOP_N,
     ): Double {
@@ -437,7 +437,7 @@ internal object NeuroLearningBenchmark {
 
     private fun noveltyWeight(brain: UserBrain): Double = 0.2 + (brain.consecutiveSkips / 20.0).coerceIn(0.0, 0.5)
 
-    private suspend fun phonkWatcher(): FlowNeuroEngine {
+    private suspend fun phonkWatcher(): DeadHatNeuroEngine {
         val engine = engine()
         engine.longHistory()
         for (i in 0 until 3) engine.watch(phonk(i), percent = 0.6f)

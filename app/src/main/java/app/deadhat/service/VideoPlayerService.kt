@@ -18,7 +18,7 @@ import app.deadhat.player.EnhancedPlayerManager
 import app.deadhat.player.GlobalPlayerState
 import app.deadhat.player.PopupPlayerWindow
 import app.deadhat.player.error.PlayerDiagnostics
-import app.deadhat.utils.FlowCrashHandler
+import app.deadhat.utils.DeadHatCrashHandler
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -82,17 +82,17 @@ class VideoPlayerService : MediaSessionService() {
         setMediaNotificationProvider(notificationProvider)
         recordForegroundStartFailures("video-service")
 
-        FlowCrashHandler.recordPhase("video-service", "onCreate")
+        DeadHatCrashHandler.recordPhase("video-service", "onCreate")
         serviceLog("onCreate")
 
         try {
             val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Flow:VideoPlayerWakeLock")
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "DeadHat:VideoPlayerWakeLock")
             wakeLock?.setReferenceCounted(false)
 
             val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
             @Suppress("DEPRECATION")
-            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL, "Flow:VideoPlayerWifiLock")
+            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL, "DeadHat:VideoPlayerWifiLock")
             wifiLock?.setReferenceCounted(false)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to create locks", e)
@@ -120,7 +120,7 @@ class VideoPlayerService : MediaSessionService() {
         startId: Int,
     ): Int {
         val startResult = super.onStartCommand(intent, flags, startId)
-        FlowCrashHandler.recordPhase(
+        DeadHatCrashHandler.recordPhase(
             "video-service",
             "onStartCommand action=${intent?.action} startId=$startId",
         )

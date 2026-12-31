@@ -34,7 +34,7 @@ class ReleaseNotesTest {
         assertThat(notes.intro).hasSize(1)
         assertThat(notes.intro.single().spans)
             .containsExactly(
-                Plain("Enjoying Flow? Consider supporting it on "),
+                Plain("Enjoying DeadHat? Consider supporting it on "),
                 Link("Patreon", "https://patreon.com/A_EDev"),
                 Plain(" to keep it free."),
             ).inOrder()

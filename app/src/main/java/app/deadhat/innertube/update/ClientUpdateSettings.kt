@@ -1,7 +1,7 @@
 package app.deadhat.innertube.update
 
 import android.content.Context
-import app.deadhat.FlowApplication
+import app.deadhat.DeadHatApplication
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -66,7 +66,7 @@ object ClientUpdateSettings {
     @Volatile
     private var loaded = false
 
-    private fun prefs() = FlowApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private fun prefs() = DeadHatApplication.appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Cheap and idempotent; call before the first request so learned versions apply from the start. */
     fun ensureLoaded() {

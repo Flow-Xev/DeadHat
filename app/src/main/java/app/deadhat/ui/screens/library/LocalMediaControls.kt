@@ -8,8 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.shared.FlowFilterChip
-import app.deadhat.ui.components.shared.FlowSortChip
+import app.deadhat.ui.components.shared.DeadHatFilterChip
+import app.deadhat.ui.components.shared.DeadHatSortChip
 
 /**
  * The chips under the search field: All or Folders, then sort and the filters that apply to this
@@ -30,21 +30,21 @@ internal fun LocalMediaFilterBar(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "all") {
-            FlowFilterChip(
+            DeadHatFilterChip(
                 stringResource(R.string.local_view_all),
                 selected = view == LocalView.ALL,
                 onClick = { onViewChange(LocalView.ALL) },
             )
         }
         item(key = "folders") {
-            FlowFilterChip(
+            DeadHatFilterChip(
                 stringResource(R.string.local_view_folders),
                 selected = view == LocalView.FOLDERS,
                 onClick = { onViewChange(LocalView.FOLDERS) },
             )
         }
         item(key = "sort") {
-            FlowSortChip(
+            DeadHatSortChip(
                 options = LocalSort.entries,
                 selected = filters.sort,
                 default = LocalSort.DATE_ADDED,
@@ -53,7 +53,7 @@ internal fun LocalMediaFilterBar(
             )
         }
         item(key = "length") {
-            FlowSortChip(
+            DeadHatSortChip(
                 options = LengthFilter.entries,
                 selected = filters.length,
                 default = LengthFilter.ANY,
@@ -63,7 +63,7 @@ internal fun LocalMediaFilterBar(
         }
         if (isVideos) {
             item(key = "quality") {
-                FlowSortChip(
+                DeadHatSortChip(
                     options = QualityFilter.entries,
                     selected = filters.quality,
                     default = QualityFilter.ANY,
@@ -72,14 +72,14 @@ internal fun LocalMediaFilterBar(
                 )
             }
             item(key = "unwatched") {
-                FlowFilterChip(
+                DeadHatFilterChip(
                     stringResource(R.string.local_filter_unwatched),
                     selected = filters.unwatchedOnly,
                     onClick = { onFiltersChange { it.copy(unwatchedOnly = !it.unwatchedOnly) } },
                 )
             }
             item(key = "portrait") {
-                FlowFilterChip(
+                DeadHatFilterChip(
                     stringResource(R.string.local_filter_portrait),
                     selected = filters.portraitOnly,
                     onClick = { onFiltersChange { it.copy(portraitOnly = !it.portraitOnly) } },

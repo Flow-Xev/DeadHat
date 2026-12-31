@@ -31,8 +31,8 @@ import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.choice
 import app.deadhat.ui.components.settings.notice
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
 import app.deadhat.ui.components.stats.spentTimeLabel
 import app.deadhat.ui.screens.settings.index.WellbeingIndex
 import kotlinx.coroutines.launch
@@ -176,10 +176,10 @@ internal fun WellbeingScreen(
         }
 
         WellbeingDialog.BREAK_FREQUENCY -> {
-            FlowChoiceDialog(
+            DeadHatChoiceDialog(
                 title = stringResource(R.string.frequency_dialog_title),
                 description = stringResource(R.string.frequency_description),
-                options = BreakFrequencies.map { FlowChoice(it, pluralStringResource(R.plurals.every_minutes_template, it, it)) },
+                options = BreakFrequencies.map { DeadHatChoice(it, pluralStringResource(R.plurals.every_minutes_template, it, it)) },
                 selected = breakMinutes,
                 onSelect = viewModel::setBreakMinutes,
                 onDismiss = { dialog = null },

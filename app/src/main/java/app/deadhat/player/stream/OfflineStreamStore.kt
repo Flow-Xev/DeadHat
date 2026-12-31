@@ -5,7 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
-import app.deadhat.FlowApplication
+import app.deadhat.DeadHatApplication
 import app.deadhat.innertube.models.YouTubeClient
 import app.deadhat.innertube.models.response.PlayerResponse
 import app.deadhat.player.cache.PlayerCacheManager
@@ -50,7 +50,7 @@ internal object OfflineStreamStore {
         val usedClient: YouTubeClient,
     )
 
-    private fun dir(): File = File(FlowApplication.appContext.filesDir, DIR).also { it.mkdirs() }
+    private fun dir(): File = File(DeadHatApplication.appContext.filesDir, DIR).also { it.mkdirs() }
 
     private fun fileOf(videoId: String): File = File(dir(), videoId.filter { it.isLetterOrDigit() || it == '-' || it == '_' } + ".json")
 
@@ -84,8 +84,8 @@ internal object OfflineStreamStore {
             val cache =
                 SharedPlayerCacheProvider.existing()
                     ?: SharedPlayerCacheProvider.getOrCreate(
-                        FlowApplication.appContext,
-                        PlayerCacheManager.configuredLimits(FlowApplication.appContext).videoBytes,
+                        DeadHatApplication.appContext,
+                        PlayerCacheManager.configuredLimits(DeadHatApplication.appContext).videoBytes,
                     )
             fun cached(format: PlayerResponse.StreamingData.Format): Boolean {
                 val url = format.url ?: return false
@@ -111,7 +111,7 @@ internal object OfflineStreamStore {
         }.onFailure { Log.w(TAG, "Could not restore streams of $videoId", it) }.getOrNull()
 
     /** True when the device has a network that reaches the internet; false means every request will fail. */
-    fun isOnline(context: Context = FlowApplication.appContext): Boolean {
+    fun isOnline(context: Context = DeadHatApplication.appContext): Boolean {
         val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return true
         val capabilities = manager.getNetworkCapabilities(manager.activeNetwork ?: return false) ?: return false
         return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)

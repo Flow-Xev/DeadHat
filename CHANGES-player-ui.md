@@ -11,7 +11,7 @@ UI only. The video player, gestures, playback and stream code are untouched.
 - New string: `likes_count_short_template` (English only, other languages fall back).
 
 Files: `VideoInfoSection.kt`, `VideoActionRow.kt`, `FlowSubscribeButton.kt`, `values/strings.xml`.
-Base: Flow-main-sound-upgrade-v2 + Flow-client-updater-overlay-v4.
+Base: DeadHat-main-sound-upgrade-v2 + DeadHat-client-updater-overlay-v4.
 
 # Stage 3 — download finishing feedback
 

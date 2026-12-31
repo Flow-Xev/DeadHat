@@ -23,9 +23,9 @@ import app.deadhat.player.EnhancedPlayerManager
 import app.deadhat.player.EnhancedPlayerState
 import app.deadhat.player.SleepTimerManager
 import app.deadhat.ui.components.shared.CommentSortFilter
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowCommentsBottomSheet
-import app.deadhat.ui.components.videoplayer.sheet.FlowLiveChatBottomSheet
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatCommentsBottomSheet
+import app.deadhat.ui.components.videoplayer.sheet.DeadHatLiveChatBottomSheet
 import app.deadhat.ui.screens.player.VideoPlayerViewModel
 import app.deadhat.ui.screens.player.state.PlayerCommentsUiState
 import app.deadhat.ui.screens.player.state.PlayerScreenState
@@ -84,7 +84,7 @@ internal fun PlayerBottomSheetsContainer(
 
     // Comments Bottom Sheet
     if (screenState.activeSheet == PlayerSheet.Comments() && commentsEnabled && !hostedInSidePanel) {
-        FlowCommentsBottomSheet(
+        DeadHatCommentsBottomSheet(
             comments = visibleComments,
             isLoading = commentsUiState.isLoading,
             selectedFilter = screenState.commentSortFilter,
@@ -116,7 +116,7 @@ internal fun PlayerBottomSheetsContainer(
     }
 
     if (screenState.activeSheet == PlayerSheet.LiveChat() && uiState.isLiveChatAvailable) {
-        FlowLiveChatBottomSheet(
+        DeadHatLiveChatBottomSheet(
             messages = uiState.liveChatMessages,
             isLoading = uiState.isLiveChatLoading,
             expandedHeight = mediaSheetExpandedHeight,
@@ -217,7 +217,7 @@ private fun ShortsSuggestionDialog(
     onPlayAsShort: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.SmartDisplay, null) },
         title = {

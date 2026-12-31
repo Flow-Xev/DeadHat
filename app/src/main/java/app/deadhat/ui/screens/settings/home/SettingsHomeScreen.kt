@@ -31,10 +31,10 @@ import app.deadhat.ui.components.settings.SettingEntry
 import app.deadhat.ui.components.settings.SettingsDestination
 import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.SettingsTarget
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowChoice
-import app.deadhat.ui.components.shared.FlowChoiceDialog
-import app.deadhat.ui.components.shared.FlowSearchField
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatChoice
+import app.deadhat.ui.components.shared.DeadHatChoiceDialog
+import app.deadhat.ui.components.shared.DeadHatSearchField
 import app.deadhat.ui.screens.settings.index.DestinationIndex
 import app.deadhat.ui.screens.settings.index.HomeIndex
 import app.deadhat.ui.screens.settings.index.SettingsSearch
@@ -98,7 +98,7 @@ internal fun SettingsHomeScreen(
         highlight = highlight,
         snackbarHostState = snackbarHostState,
         header = {
-            FlowSearchField(
+            DeadHatSearchField(
                 query = query,
                 onQueryChange = { query = it },
                 placeholder = stringResource(R.string.ui_search_settings),
@@ -139,11 +139,11 @@ internal fun SettingsHomeScreen(
     }
 
     if (showDurationDialog) {
-        FlowChoiceDialog(
+        DeadHatChoiceDialog(
             title = stringResource(R.string.deep_flow_dialog_title),
             description = stringResource(R.string.deep_flow_dialog_body),
             icon = Icons.Outlined.Timer,
-            options = DeepFlowDurations.map { FlowChoice(it, deepFlowDurationLabel(it)) },
+            options = DeepFlowDurations.map { DeadHatChoice(it, deepFlowDurationLabel(it)) },
             selected = deepFlow.expireHours,
             onSelect = viewModel::setDeepFlowExpireHours,
             onDismiss = { showDurationDialog = false },
@@ -164,7 +164,7 @@ private fun UpdateCheckFeedback(
     snackbarHostState: SnackbarHostState,
     onConsumed: () -> Unit,
 ) {
-    val upToDate = stringResource(R.string.flow_is_up_to_date)
+    val upToDate = stringResource(R.string.deadhat_is_up_to_date)
     val failed = stringResource(R.string.update_check_failed)
     LaunchedEffect(state) {
         val message =

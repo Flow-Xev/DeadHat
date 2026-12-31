@@ -37,8 +37,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.deadhat.R
-import app.deadhat.ui.components.layout.LocalFlowBottomInsets
-import app.deadhat.ui.components.shared.FlowActionButton
+import app.deadhat.ui.components.layout.LocalDeadHatBottomInsets
+import app.deadhat.ui.components.shared.DeadHatActionButton
 import app.deadhat.ui.components.shared.drawSegmentedProgress
 
 /** Draws the current step's hero at the given size; the screen builds it so it can be shared between steps. */
@@ -125,7 +125,7 @@ internal fun OnboardingBottomBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(bottom = LocalFlowBottomInsets.current.contentBottom)
+                .padding(bottom = LocalDeadHatBottomInsets.current.contentBottom)
                 .padding(BottomBarPadding),
         horizontalArrangement = Arrangement.spacedBy(BarSpacing),
         verticalAlignment = Alignment.CenterVertically,
@@ -134,7 +134,7 @@ internal fun OnboardingBottomBar(
             TextButton(onClick = onRestore, modifier = Modifier.heightIn(min = ButtonDefaults.MediumContainerHeight)) {
                 Text(stringResource(R.string.onboarding_restore_backup))
             }
-            FlowActionButton(
+            DeadHatActionButton(
                 stringResource(R.string.onboarding_get_started),
                 onNext,
                 Modifier.weight(1f),
@@ -151,7 +151,7 @@ internal fun OnboardingBottomBar(
         }
         when {
             state.step == OnboardingStep.READY -> {
-                FlowActionButton(
+                DeadHatActionButton(
                     stringResource(R.string.onboarding_start_watching),
                     onNext,
                     Modifier.weight(1f),
@@ -160,7 +160,7 @@ internal fun OnboardingBottomBar(
             }
 
             !state.canAdvance -> {
-                FlowActionButton(
+                DeadHatActionButton(
                     text = pluralStringResource(R.plurals.onboarding_pick_more, state.topicsLeft, state.topicsLeft),
                     onClick = onNext,
                     modifier = Modifier.weight(1f),
@@ -169,7 +169,7 @@ internal fun OnboardingBottomBar(
             }
 
             else -> {
-                FlowActionButton(
+                DeadHatActionButton(
                     stringResource(R.string.onboarding_btn_continue),
                     onNext,
                     Modifier.weight(1f),

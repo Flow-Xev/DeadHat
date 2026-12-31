@@ -48,11 +48,11 @@ import app.deadhat.ui.components.settings.SettingsPage
 import app.deadhat.ui.components.settings.info
 import app.deadhat.ui.components.settings.nav
 import app.deadhat.ui.components.settings.switch
-import app.deadhat.ui.components.shared.FlowAlertDialog
-import app.deadhat.ui.components.shared.FlowConnectedToggleGroup
-import app.deadhat.ui.components.shared.FlowEmptyState
-import app.deadhat.ui.components.shared.FlowLoadingIndicator
-import app.deadhat.ui.components.shared.FlowToggleOption
+import app.deadhat.ui.components.shared.DeadHatAlertDialog
+import app.deadhat.ui.components.shared.DeadHatConnectedToggleGroup
+import app.deadhat.ui.components.shared.DeadHatEmptyState
+import app.deadhat.ui.components.shared.DeadHatLoadingIndicator
+import app.deadhat.ui.components.shared.DeadHatToggleOption
 import app.deadhat.ui.screens.settings.index.DiagnosticsIndex
 import app.deadhat.utils.copyPlainText
 import app.deadhat.utils.sharedFileUri
@@ -101,10 +101,10 @@ internal fun DiagnosticsScreen(
     val homeLogSubject = stringResource(R.string.diagnostics_home_feed_log_subject)
     val tabs =
         listOf(
-            FlowToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), Icons.Outlined.BugReport),
-            FlowToggleOption(DiagnosticsTab.FULL_LOG, stringResource(R.string.diagnostics_tab_full_log), Icons.Outlined.Description),
-            FlowToggleOption(DiagnosticsTab.HOME_FEED, stringResource(R.string.diagnostics_tab_home_feed), Icons.Outlined.Home),
-            FlowToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Outlined.Warning),
+            DeadHatToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), Icons.Outlined.BugReport),
+            DeadHatToggleOption(DiagnosticsTab.FULL_LOG, stringResource(R.string.diagnostics_tab_full_log), Icons.Outlined.Description),
+            DeadHatToggleOption(DiagnosticsTab.HOME_FEED, stringResource(R.string.diagnostics_tab_home_feed), Icons.Outlined.Home),
+            DeadHatToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Outlined.Warning),
         )
 
     // Dragging the list up means the reader wants to look at something, so stop chasing the end.
@@ -167,7 +167,7 @@ internal fun DiagnosticsScreen(
             )
         }
         item("diagnostics.tabs") {
-            FlowConnectedToggleGroup(options = tabs, selected = tab, onSelected = { tab = it })
+            DeadHatConnectedToggleGroup(options = tabs, selected = tab, onSelected = { tab = it })
         }
         when (tab) {
             DiagnosticsTab.SESSION -> {
@@ -319,14 +319,14 @@ private fun SettingsListScope.logSection(
     when (state) {
         LogState.Loading -> {
             item("$key.loading") {
-                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { DeadHatLoadingIndicator() }
             }
         }
 
         LogState.Empty -> {
             item("$key.empty") {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(emptyMessage), icon = Icons.Outlined.CheckCircle)
+                    DeadHatEmptyState(title = stringResource(emptyMessage), icon = Icons.Outlined.CheckCircle)
                 }
             }
         }
@@ -350,7 +350,7 @@ private fun DiagnosticsConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    DeadHatAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(body) },
