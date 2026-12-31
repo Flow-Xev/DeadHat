@@ -254,12 +254,12 @@
             android:enabled="true"
             android:exported="false">
             <intent-filter>
-                <action android:name="app.zaid.flow.action.CANCEL_DOWNLOAD" />
-                <action android:name="app.zaid.flow.action.RETRY_DOWNLOAD" />
-                <action android:name="app.zaid.flow.action.PAUSE_DOWNLOAD" />
-                <action android:name="app.zaid.flow.action.RESUME_DOWNLOAD" />
-                <action android:name="app.zaid.flow.action.DISMISS_NOTIFICATION" />
-                <action android:name="app.zaid.flow.action.WATCH_LATER" />
+                <action android:name="app.deadhat.action.CANCEL_DOWNLOAD" />
+                <action android:name="app.deadhat.action.RETRY_DOWNLOAD" />
+                <action android:name="app.deadhat.action.PAUSE_DOWNLOAD" />
+                <action android:name="app.deadhat.action.RESUME_DOWNLOAD" />
+                <action android:name="app.deadhat.action.DISMISS_NOTIFICATION" />
+                <action android:name="app.deadhat.action.WATCH_LATER" />
             </intent-filter>
         </receiver>
 

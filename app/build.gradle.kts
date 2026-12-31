@@ -32,11 +32,11 @@ fun secretValue(
         ?: ""
 
 android {
-    namespace = "app.zaid.flow"
+    namespace = "app.deadhat"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "app.zaid.flow"
+        applicationId = "app.deadhat"
         minSdk = 26
         targetSdk = 36
         versionCode = 18
@@ -50,7 +50,7 @@ android {
         // GIF picker for comments. Tenor's API closed on 30 June 2026, so this uses GIPHY; without a key the GIF button hides.
         buildConfigField("String", "GIPHY_API_KEY", "\"${secretValue("giphyApiKey", "giphy.apiKey", "GIPHY_API_KEY")}\"")
 
-        testInstrumentationRunner = "app.zaid.flow.HiltTestRunner"
+        testInstrumentationRunner = "app.deadhat.HiltTestRunner"
         vectorDrawables {
             useSupportLibrary = true
         }

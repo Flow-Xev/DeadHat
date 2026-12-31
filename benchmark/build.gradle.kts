@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.zaid.flow.benchmark"
+    namespace = "app.deadhat.benchmark"
     compileSdk = 37
 
     compileOptions {

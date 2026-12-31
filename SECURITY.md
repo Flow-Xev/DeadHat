@@ -54,5 +54,5 @@ above (lower case, without colons).
 
 Official distribution channels are the
 [GitHub Releases page]() and
-[IzzyOnDroid](https://apt.izzysoft.de/packages/app.zaid.flow). Builds
+[IzzyOnDroid](https://apt.izzysoft.de/packages/app.deadhat). Builds
 obtained anywhere else are unverified.

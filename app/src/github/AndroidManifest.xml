@@ -6,12 +6,12 @@
 
     <application>
         <activity
-            android:name="app.zaid.flow.discord.DiscordLoginActivity"
+            android:name="app.deadhat.discord.DiscordLoginActivity"
             android:exported="false"
             android:theme="@style/Theme.Flow" />
 
         <receiver
-            android:name="app.zaid.flow.updater.UpdateInstallReceiver"
+            android:name="app.deadhat.updater.UpdateInstallReceiver"
             android:exported="false" />
 
         <service

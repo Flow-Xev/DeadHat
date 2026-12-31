@@ -48,43 +48,43 @@
 }
 
 ## Keep data models and serialization structures
--keep class app.zaid.flow.data.model.** { *; }
--keep class app.zaid.flow.data.local.** { *; }
--keep class app.zaid.flow.data.lyrics.** { *; }
--keep class app.zaid.flow.innertube.models.** { *; }
+-keep class app.deadhat.data.model.** { *; }
+-keep class app.deadhat.data.local.** { *; }
+-keep class app.deadhat.data.lyrics.** { *; }
+-keep class app.deadhat.innertube.models.** { *; }
 
 ## Gson-persisted models that live OUTSIDE the packages above (issue #996): without an
 ## explicit keep, R8 may strip the generic Signature of MusicTrack.artists, and cached
 ## history/queues then deserialize artist entries as LinkedTreeMaps that crash the music
 ## feed with a ClassCastException on first access. Any new Gson-persisted model must be
 ## added here (or live in a kept package), whatever package it renders from.
--keep class app.zaid.flow.data.music.model.** { *; }
--keep class app.zaid.flow.data.music.Playlist { *; }
--keep class app.zaid.flow.data.music.DownloadedTrack { *; }
+-keep class app.deadhat.data.music.model.** { *; }
+-keep class app.deadhat.data.music.Playlist { *; }
+-keep class app.deadhat.data.music.DownloadedTrack { *; }
 
 ## Backup & restore. The manifest written into a master backup is (de)serialized by Gson through
 ## reflection, so its classes and their fields must survive shrinking; the restore reader
 ## (FlowBackupReader) is plain code, but its part enum and exceptions are matched by type and
 ## name. BackupData and the other app-data models are already kept by data.local.** above.
--keep class app.zaid.flow.data.backup.BackupManifest { *; }
--keep class app.zaid.flow.data.backup.BackupCounts { *; }
--keep class app.zaid.flow.data.backup.ManifestEntry { *; }
--keep class app.zaid.flow.data.backup.BackupSection { *; }
--keep class app.zaid.flow.data.backup.BackupPart { *; }
--keep class app.zaid.flow.data.backup.*Exception { *; }
+-keep class app.deadhat.data.backup.BackupManifest { *; }
+-keep class app.deadhat.data.backup.BackupCounts { *; }
+-keep class app.deadhat.data.backup.ManifestEntry { *; }
+-keep class app.deadhat.data.backup.BackupSection { *; }
+-keep class app.deadhat.data.backup.BackupPart { *; }
+-keep class app.deadhat.data.backup.*Exception { *; }
 
 ## Kotlin enums that Gson reads and writes by constant name
--keepclassmembers enum app.zaid.flow.data.** { <fields>; public static **[] values(); public static ** valueOf(java.lang.String); }
+-keepclassmembers enum app.deadhat.data.** { <fields>; public static **[] values(); public static ** valueOf(java.lang.String); }
 
 ## Stream-denial recovery reads the HTTP status from an exception's responseCode field by reflection
 -keepclassmembers class * extends java.lang.Throwable { int responseCode; }
 -keep class androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException { *; }
 
 ## Shazam recognition models + kotlinx serializers
--keepclasseswithmembers class app.zaid.flow.data.recognition.shazam.** {
+-keepclasseswithmembers class app.deadhat.data.recognition.shazam.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keepclassmembers class app.zaid.flow.data.recognition.shazam.** {
+-keepclassmembers class app.deadhat.data.recognition.shazam.** {
     *** Companion;
 }
 

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
 One-shot refactor for Flow:
-  1. renames the package / applicationId  io.github.aedev.flow  ->  app.zaid.flow
-  2. moves every source folder to match   (io/github/aedev/flow -> app/zaid/flow)
+  1. renames the package / applicationId  io.github.aedev.flow  ->  app.deadhat
+  2. moves every source folder to match   (io/github/aedev/flow -> app/deadhat)
   3. removes every GitHub link from text/source/docs files
 
 Run from the project root (the folder that contains settings.gradle.kts):
-    python3 rename_package.py                      # io.github.aedev.flow -> app.zaid.flow
+    python3 rename_package.py                      # io.github.aedev.flow -> app.deadhat
     python3 rename_package.py OLD.PACKAGE NEW.PACKAGE   # any other rename
 """
 import os, re, shutil, sys
 
 OLD_PKG = sys.argv[1] if len(sys.argv) > 2 else "io.github.aedev.flow"
-NEW_PKG = sys.argv[2] if len(sys.argv) > 2 else "app.zaid.flow"
+NEW_PKG = sys.argv[2] if len(sys.argv) > 2 else "app.deadhat"
 OLD_DIR = os.path.join(*OLD_PKG.split("."))
 NEW_DIR = os.path.join(*NEW_PKG.split("."))
 
