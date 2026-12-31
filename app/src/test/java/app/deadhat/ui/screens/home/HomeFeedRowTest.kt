@@ -59,6 +59,7 @@ class HomeFeedRowTest {
             is HomeFeedRow.VideoCard -> "V"
             is HomeFeedRow.Shorts -> "S"
             is HomeFeedRow.Posts -> "P"
+            is HomeFeedRow.AccountShelf -> "A"
             HomeFeedRow.ContinueWatching -> "C"
         }
 
