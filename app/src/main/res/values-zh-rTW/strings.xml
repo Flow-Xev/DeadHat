@@ -42,7 +42,7 @@
     <string name="history_no_results_body">試試其他搜尋或篩選條件</string>
     <string name="history_tab_videos">影片</string>
     <string name="history_tab_shorts">Shorts</string>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="liked">已讚好</string>
     <string name="liked_music">讚好音樂</string>
     <string name="liked_videos">讚好</string>
@@ -361,7 +361,7 @@
     <string name="settings_item_export_data_subtitle">備份您的資料</string>
     <string name="settings_item_import_data">匯入資料</string>
     <string name="settings_item_import_data_subtitle">從備份還原或從其他應用程式匯入</string>
-    <string name="settings_item_about_deadhat">關於 Flow</string>
+    <string name="settings_item_about_deadhat">關於 DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">版本、授權、貢獻者</string>
     <string name="settings_item_support">支援與捐款</string>
     <string name="settings_item_support_subtitle">協助支持 DeadHat 的開發</string>

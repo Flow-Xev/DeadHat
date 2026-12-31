@@ -71,19 +71,19 @@
     <string name="notification_badge_9_plus">9+</string>
     <string name="new_update_available">Pembaruan Baru Tersedia</string>
     <string name="update_available_template">%1$s kini tersedia</string>
-    <string name="update_deadhat">Perbarui Flow</string>
+    <string name="update_deadhat">Perbarui DeadHat</string>
     <string name="views_count_short_template">%1$s penayangan</string>
     <string name="library_settings_data_header"><![CDATA[Pengaturan &amp; Data]]></string>
     <string name="settings">Pengaturan</string>
     <string name="settings_title">Pengaturan</string>
-    <string name="settings_deadhat_engine_header">Mesin Flow</string>
+    <string name="settings_deadhat_engine_header">Mesin DeadHat</string>
     <string name="settings_header_appearance">Tampilan</string>
     <string name="settings_header_about">Tentang</string>
     <string name="settings_header_notifications">Notifikasi</string>
     <string name="settings_item_notifications">Preferensi Notifikasi</string>
     <string name="notif_type_new_videos">Video Baru</string>
     <string name="notif_settings_title">Preferensi Notifikasi</string>
-    <string name="settings_item_notifications_subtitle">Kendalikan notifikasi mana yang dapat dikirim oleh Flow</string>
+    <string name="settings_item_notifications_subtitle">Kendalikan notifikasi mana yang dapat dikirim oleh DeadHat</string>
     <string name="notif_type_downloads">Notifikasi Unduhan</string>
     <string name="notif_type_updates">Pembaruan Aplikasi</string>
     <string name="settings_header_data_management">Manajemen Data</string>
@@ -109,10 +109,10 @@
     <string name="settings_item_time_management_subtitle">Statistik penggunaan, pengingat waktu tidur</string>
     <string name="settings_item_export_data">Ekspor Data</string>
     <string name="settings_item_import_data">Impor Data</string>
-    <string name="settings_item_about_deadhat">Tentang Flow</string>
+    <string name="settings_item_about_deadhat">Tentang DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">Versi, Lisensi, Kontributor</string>
     <string name="settings_item_support">Dukungan &amp; Donasi</string>
-    <string name="settings_item_support_subtitle">Bantu dukung pengembangan Flow</string>
+    <string name="settings_item_support_subtitle">Bantu dukung pengembangan DeadHat</string>
     <string name="settings_export_success">Data berhasil diekspor</string>
     <string name="settings_export_failed">Ekspor gagal: %1$s</string>
     <string name="appearance_title">Tampilan</string>
@@ -135,7 +135,7 @@
     <string name="lyrics_provider_lrclib">LrcLib</string>
     <string name="lyrics_provider_better_lyrics">Better Lyrics</string>
     <string name="lyrics_provider_simpmusic">SimpMusic</string>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="subscriptions_search_placeholder">Mencari langganan...</string>
     <string name="top_bar_subscriptions_title">Langganan</string>
     <string name="view_all_button_label">Semua</string>
@@ -476,7 +476,7 @@
     <string name="theme_desc_sky_blue">Palet terang dan lapang dengan warna biru langit terbuka.</string>
     <string name="theme_name_cream_paper">Kertas Krem</string>
     <string name="theme_desc_cream_paper">Nuansa kertas hangat untuk membaca nyaman di siang hari.</string>
-    <string name="theme_name_classic_dark">Default Flow</string>
+    <string name="theme_name_classic_dark">Default DeadHat</string>
     <string name="theme_desc_classic_dark">Palet DeadHat asli dengan aksen merah YouTube.</string>
     <string name="theme_name_true_black">Hitam Sejati</string>
     <string name="theme_desc_true_black">OLED Murni</string>
@@ -866,7 +866,7 @@
     <string name="import_deadhat_backup_failed_template">Gagal mengimpor cadangan DeadHat: %1$s</string>
     <string name="import_newpipe_failed_template">Gagal mengimpor cadangan NewPipe: %1$s</string>
     <string name="import_youtube_failed_template">Gagal mengimpor cadangan YouTube: %1$s</string>
-    <string name="import_deadhat_backup_item_title">Impor Cadangan Flow</string>
+    <string name="import_deadhat_backup_item_title">Impor Cadangan DeadHat</string>
     <string name="import_deadhat_backup_desc">Pulihkan riwayat, pengaturan, dan langganan Anda dari file cadangan DeadHat.</string>
     <string name="import_from_newpipe">Impor dari NewPipe</string>
     <string name="import_from_newpipe_desc">Impor langganan dari file ekspor NewPipe (JSON).</string>
@@ -933,8 +933,8 @@
     <string name="location_dialog_subtitle">Pilih tempat penyimpanan file yang diunduh di perangkat Anda.</string>
     <string name="location_preset_header">Lokasi Prasetel</string>
     <string name="location_custom_header">Lokasi Kustom</string>
-    <string name="location_downloads_label">Unduhan / Flow</string>
-    <string name="location_movies_label">Film / Flow</string>
+    <string name="location_downloads_label">Unduhan / DeadHat</string>
+    <string name="location_movies_label">Film / DeadHat</string>
     <string name="location_internal_app_label">Penyimpanan Internal Aplikasi</string>
     <string name="location_internal_app_desc">Pribadi untuk DeadHat. Dihapus jika Anda menghapus instalan.</string>
     <string name="location_custom_saf_label">Jelajahi…</string>
@@ -948,7 +948,7 @@
     <string name="location_badge_active">Aktif</string>
     <string name="select_threads_count_desc">Pilih jumlah thread (1-8):</string>
     <string name="support_donations_title">Dukungan &amp; Donasi</string>
-    <string name="support_deadhat_dev_title">Dukung Pengembangan Flow</string>
+    <string name="support_deadhat_dev_title">Dukung Pengembangan DeadHat</string>
     <string name="support_deadhat_dev_desc">Jika DeadHat bermanfaat bagi Anda, Anda dapat mendukungnya melalui Patreon atau kripto di bawah ini. Terima kasih!</string>
     <string name="support_deadhat_patreon">Dukung DeadHat di Patreon</string>
     <string name="thank_you_support_message">Terima kasih atas dukungan Anda! ❤️</string>
@@ -961,7 +961,7 @@
     <string name="newpipe_extractor_subtitle">Pustaka ekstraksi inti</string>
     <string name="about_license">Lisensi</string>
     <string name="about_changelog">Catatan Perubahan</string>
-    <string name="whats_new_in_deadhat">Yang baru di Flow</string>
+    <string name="whats_new_in_deadhat">Yang baru di DeadHat</string>
     <string name="about_device_info">Info Perangkat</string>
     <string name="gnu_license_full_title">Lisensi Publik Umum GNU</string>
     <string name="loading_ellipsis">Memuat...</string>
@@ -1002,7 +1002,7 @@
     <string name="playlist_empty_desc">Tambahkan video dari pemutar video\nuntuk membangun daftar putar Anda</string>
     <string name="delete_playlist_dialog_title">Hapus daftar putar?</string>
     <string name="delete_playlist_dialog_text">Ini akan menghapus secara permanen \'%1$s\' beserta semua videonya.</string>
-    <string name="welcome_to_deadhat">Selamat Datang di Flow</string>
+    <string name="welcome_to_deadhat">Selamat Datang di DeadHat</string>
     <string name="onboarding_subtitle">Ceritakan apa yang Anda minati</string>
     <string name="onboarding_instructions">Pilih minimal 3 topik untuk mempersonalisasi pengalaman Anda</string>
     <string name="btn_skip_for_now">Lewati untuk sekarang</string>
@@ -1019,7 +1019,7 @@
     <string name="category_creative">Kreatif</string>
     <string name="category_science_nature">Sains &amp; Alam</string>
     <string name="category_news_current_events">Berita &amp; Peristiwa Terkini</string>
-    <string name="deadhat_control_center">Pusat Kontrol Flow</string>
+    <string name="deadhat_control_center">Pusat Kontrol DeadHat</string>
     <string name="action_refresh">Segarkan</string>
     <string name="loading_neural_matrix">Memuat Matriks Neural...</string>
     <string name="neural_interest_map_subtitle">Peta minat neural Anda</string>
@@ -1043,7 +1043,7 @@
     <string name="stats_topics">Topik</string>
     <string name="empty_bubble_cloud_message">Tonton beberapa video untuk mengisi nebula minat Anda!</string>
     <string name="export_profile_data">Ekspor Data Profil</string>
-    <string name="deadhat_neural_profile_export_subject">Ekspor Profil Neural Flow</string>
+    <string name="deadhat_neural_profile_export_subject">Ekspor Profil Neural DeadHat</string>
     <string name="screen_title_music_library">Pustaka Musik</string>
     <string name="header_your_collection">Koleksi Anda</string>
     <string name="subtitle_liked_music">Lagu yang Anda sukai</string>
@@ -1212,7 +1212,7 @@
     <string name="export_engine_data_subtitle">Buat cadangan kepribadian AI &amp; data pembelajaran Anda</string>
     <string name="export_engine_success">Profil mesin berhasil diekspor</string>
     <string name="export_engine_failed">Gagal mengekspor profil mesin</string>
-    <string name="import_engine_data">Impor Data Mesin Flow</string>
+    <string name="import_engine_data">Impor Data Mesin DeadHat</string>
     <string name="import_engine_data_desc">Pulihkan profil kepribadian AI Anda dari file cadangan</string>
     <string name="import_engine_success">Profil mesin berhasil dipulihkan</string>
     <string name="import_engine_failed">Gagal mengimpor profil mesin</string>
@@ -1667,7 +1667,7 @@
     <string name="no_match_found">Tidak ada kecocokan ditemukan</string>
     <string name="recognition_error">Pengenalan gagal</string>
     <string name="try_again">Coba lagi</string>
-    <string name="search_in_deadhat">Cari di Flow</string>
+    <string name="search_in_deadhat">Cari di DeadHat</string>
     <string name="recognition_search_history">Cari lagu yang dikenali</string>
     <string name="recognition_history_empty">Lagu yang dikenali akan muncul di sini</string>
     <string name="recognition_clear_history">Hapus riwayat?</string>
@@ -1837,7 +1837,7 @@
     <string name="copy_logs">Salin log</string>
     <string name="logs_copied">Log disalin</string>
     <string name="logs_copy_failed">Tidak dapat menyalin log</string>
-    <string name="channel_error_log_clip_label">Log kesalahan kanal Flow</string>
+    <string name="channel_error_log_clip_label">Log kesalahan kanal DeadHat</string>
     <string name="playlist_filter_owned">Dimiliki</string>
     <string name="playlist_creation_menu_open">Buat playlist</string>
     <string name="playlist_creation_menu_close">Tutup menu pembuatan playlist</string>
@@ -1941,7 +1941,7 @@
     <string name="discord_error_heartbeat_unacknowledged">Heartbeat Discord Gateway tidak dikonfirmasi.</string>
     <string name="discord_error_heartbeat_failed">Heartbeat Discord Gateway gagal.</string>
     <string name="discord_account_fallback">Pengguna Discord</string>
-    <string name="discord_presence_playing_fallback">Diputar di Flow</string>
+    <string name="discord_presence_playing_fallback">Diputar di DeadHat</string>
     <string name="discord_presence_by_creator">oleh %1$s</string>
     <string name="settings_item_interface_mode">Mode antarmuka</string>
     <string name="settings_item_interface_mode_subtitle">Pilih tata letak otomatis, seluler, atau TV</string>
@@ -2051,7 +2051,7 @@
     <string name="tv_theme_variant_amoled">AMOLED</string>
     <string name="tv_about_version">Versi %1$s</string>
     <string name="widget_now_playing_label">Sedang Diputar</string>
-    <string name="widget_now_playing_description">Kontrol musik yang sedang diputar di Flow</string>
+    <string name="widget_now_playing_description">Kontrol musik yang sedang diputar di DeadHat</string>
     <string name="widget_quick_actions_label">Tindakan cepat</string>
     <string name="widget_quick_actions_description">Cari DeadHat dan langsung buka unduhan, riwayat, atau pengenalan</string>
     <string name="widget_recognize_label">Kenali musik</string>
@@ -2086,7 +2086,7 @@
     <string name="ui_navigate">Navigasi</string>
     <string name="ui_options">Opsi</string>
     <string name="ui_selected">Dipilih</string>
-    <string name="ui_deadhat_logo">Logo Flow</string>
+    <string name="ui_deadhat_logo">Logo DeadHat</string>
     <string name="ui_list_view">Tampilan daftar</string>
     <string name="ui_grid_view">Tampilan kisi</string>
     <string name="ui_back">Kembali</string>
@@ -2612,7 +2612,7 @@
         <item quantity="other">%1$d dari %2$d dipilih</item>
     </plurals>
     <string name="sync_collection_music_profile_body">Hal yang telah dipelajari DeadHat tentang apa yang Anda dengarkan.</string>
-    <string name="diagnostics_report_subject">Laporan Diagnostik Flow</string>
+    <string name="diagnostics_report_subject">Laporan Diagnostik DeadHat</string>
     <plurals name="merge_playlist_success">
         <item quantity="other">Menambahkan %1$d lagu ke “%2$s”</item>
     </plurals>
@@ -2633,7 +2633,7 @@
     <plurals name="toast_downloaded_tracks">
         <item quantity="other">Mengunduh %1$d trek</item>
     </plurals>
-    <string name="notification_channel_downloads_name">Unduhan Flow</string>
+    <string name="notification_channel_downloads_name">Unduhan DeadHat</string>
     <string name="notification_download_paused">Dijeda - %1$s</string>
     <string name="notification_download_paused_hint">ketuk untuk melanjutkan</string>
     <string name="notification_download_progress">%1$d%% • %2$s / %3$s</string>
@@ -2813,7 +2813,7 @@
     <string name="nav_rail_state_expanded">Diperluas</string>
     <string name="nav_rail_state_collapsed">Diciutkan</string>
     <string name="onboarding_channels_results_header">Channel</string>
-    <string name="onboarding_import_source_deadhat">Cadangan Flow</string>
+    <string name="onboarding_import_source_deadhat">Cadangan DeadHat</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Semua di sini bersifat opsional. Pengaturan memiliki impor yang sama.</string>
     <string name="onboarding_import_done">Diimpor</string>
@@ -3012,7 +3012,7 @@
     <string name="settings_backup_tab_auto">Otomatis</string>
     <string name="settings_backup_full">Cadangan lengkap</string>
     <string name="settings_backup_individual">Ekspor individual</string>
-    <string name="settings_backup_restore_deadhat">Pulihkan dari Flow</string>
+    <string name="settings_backup_restore_deadhat">Pulihkan dari DeadHat</string>
     <string name="settings_backup_source_youtube">YouTube dan Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -3028,7 +3028,7 @@
     <string name="settings_storage_access_summary">Juga memungkinkan Media lokal mencantumkan file yang disimpan oleh aplikasi lain</string>
     <string name="settings_storage_usage">%1$s tersedia dari %2$s</string>
     <string name="settings_location_default">Default</string>
-    <string name="settings_music_folder_label">Musik / Flow</string>
+    <string name="settings_music_folder_label">Musik / DeadHat</string>
     <string name="settings_keywords_downloads">simpan offline, folder, penyimpanan, kartu SD</string>
     <string name="settings_section_notification_types">Beri tahu saya tentang</string>
     <string name="settings_keywords_notifications">pemberitahuan, push, unggahan baru, pemeriksaan latar belakang</string>
@@ -3060,7 +3060,7 @@
     <string name="settings_changelog_all_releases">Semua rilis di GitHub</string>
     <string name="settings_changelog_expand">Tampilkan perubahan</string>
     <string name="settings_changelog_collapse">Sembunyikan perubahan</string>
-    <string name="settings_creator_role">Kreator dan pengembang Flow</string>
+    <string name="settings_creator_role">Kreator dan pengembang DeadHat</string>
     <string name="device_info_section_device">Perangkat</string>
     <string name="device_info_section_system">Sistem</string>
     <string name="device_info_section_display">Tampilan</string>
@@ -3186,7 +3186,7 @@
     <string name="taste_reset_done">Profil diatur ulang</string>
     <string name="diagnostics_engine_header">Detail mesin</string>
     <string name="diagnostics_engine_queries_none">Belum ada</string>
-    <string name="recap_title">Rekap Flow</string>
+    <string name="recap_title">Rekap DeadHat</string>
     <string name="recap_summary">Yang Anda tonton dan dengarkan, bulan demi bulan</string>
     <string name="recap_keywords">wrapped, statistik, rekap, tinjauan tahunan, waktu menonton, waktu mendengarkan, paling banyak ditonton, artis teratas</string>
     <string name="recap_period_month">Bulan</string>
@@ -3195,7 +3195,7 @@
     <string name="recap_source_all">Semuanya</string>
     <string name="recap_source_video">Video</string>
     <string name="recap_source_music">Musik</string>
-    <string name="recap_total_time">Waktu di Flow</string>
+    <string name="recap_total_time">Waktu di DeadHat</string>
     <string name="recap_delta_up">%1$s lebih banyak daripada periode sebelumnya</string>
     <string name="recap_delta_down">%1$s lebih sedikit daripada periode sebelumnya</string>
     <string name="recap_delta_same">Kurang lebih sama dengan periode sebelumnya</string>
@@ -3288,7 +3288,7 @@
     <string name="recap_ready_body">Lihat yang Anda tonton dan dengarkan, lalu bagikan jika Anda mau</string>
     <string name="recap_ready_open">Buka</string>
     <string name="recap_ready_dismiss">Nanti saja</string>
-    <string name="recap_story_intro">%1$s Anda di Flow</string>
+    <string name="recap_story_intro">%1$s Anda di DeadHat</string>
     <plurals name="recap_story_intro_body">
         <item quantity="other">Tersebar selama %d hari</item>
     </plurals>
@@ -3315,7 +3315,7 @@
     <string name="recap_story_next">Berikutnya</string>
     <string name="recap_story_previous">Sebelumnya</string>
     <string name="recap_story_page">Halaman %1$d dari %2$d</string>
-    <string name="recap_story_made_with">Dibuat dengan Flow</string>
+    <string name="recap_story_made_with">Dibuat dengan DeadHat</string>
     <string name="recap_story_pause">Jeda</string>
     <string name="recap_story_play">Putar</string>
     <string name="recap_summary_top_channel">Channel teratas</string>
@@ -3443,7 +3443,7 @@
     <string name="eq_bass_boost">Peningkatan bass</string>
     <string name="eq_edit">Edit equalizer</string>
     <string name="eq_system">Equalizer sistem</string>
-    <string name="eq_system_desc">Ditambahkan ke equalizer Flow</string>
+    <string name="eq_system_desc">Ditambahkan ke equalizer DeadHat</string>
     <string name="eq_graph_description">Kurva respons, %1$d band. Seret titik untuk mengubahnya.</string>
     <string name="eq_graph_hint">Ketuk kurva untuk menambahkan band</string>
     <string name="eq_name">Nama</string>
@@ -3628,7 +3628,7 @@
     <string name="downloads_sort_largest">Terbesar</string>
     <string name="downloads_sort_title">Judul</string>
     <string name="downloads_sort_channel">Channel</string>
-    <string name="downloads_storage_used">%1$s di Flow</string>
+    <string name="downloads_storage_used">%1$s di DeadHat</string>
     <string name="downloads_storage_free">%1$s tersedia</string>
     <string name="downloads_storage_videos">Video %1$s</string>
     <string name="downloads_storage_music">Musik %1$s</string>
@@ -3673,7 +3673,7 @@
     <string name="playlist_exported">Playlist disimpan</string>
     <string name="playlist_export_failed">Tidak dapat menyimpan playlist</string>
     <string name="playlist_share_failed">Tidak dapat membagikan playlist</string>
-    <string name="playlist_import_not_a_playlist">File ini bukan playlist Flow</string>
+    <string name="playlist_import_not_a_playlist">File ini bukan playlist DeadHat</string>
     <string name="playlist_import_too_new">Playlist ini memerlukan versi DeadHat yang lebih baru</string>
     <string name="playlist_import_empty">Playlist ini tidak memiliki video untuk diimpor</string>
     <string name="playlist_import_unreadable">Tidak dapat membaca file ini</string>

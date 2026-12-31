@@ -163,15 +163,15 @@
     <string name="settings_item_export_data_subtitle">Respalda tus datos</string>
     <string name="settings_item_import_data">Importar datos</string>
     <string name="settings_item_import_data_subtitle">Restaura desde tu respaldo o importa de otras apps</string>
-    <string name="settings_item_about_deadhat">Sobre Flow</string>
+    <string name="settings_item_about_deadhat">Sobre DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">Versión, licencia y contribuyentes</string>
     <string name="settings_item_support">Apoyo y donaciones</string>
-    <string name="settings_item_support_subtitle">Ayuda a apoyar el desarrollo de Flow</string>
+    <string name="settings_item_support_subtitle">Ayuda a apoyar el desarrollo de DeadHat</string>
     <string name="settings_region_dialog_title">Seleccionar región</string>
     <string name="settings_export_success">Datos exportados con éxito</string>
     <string name="settings_export_failed">Exportación fallida:%1$s</string>
     <string name="appearance_title">Apariencia</string>
-    <string name="appearance_subtitle">Personaliza tu experiencia en Flow</string>
+    <string name="appearance_subtitle">Personaliza tu experiencia en DeadHat</string>
     <string name="appearance_current_theme">TEMA ACTUAL</string>
     <string name="appearance_category_all">Todo</string>
     <string name="appearance_category_light">Claro</string>
@@ -206,7 +206,7 @@
     <string name="artist">Artista</string>
     <string name="comments">Comentarios</string>
     <string name="filter_workout">Ejercicio</string>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="download_all">Descargar todo</string>
     <string name="saved">Guardadas</string>
     <string name="resume">Reanudar</string>
@@ -277,7 +277,7 @@
     <string name="maybe_later">Tal vez más tarde</string>
     <string name="release_notes">NOTAS DE VERSIÓN</string>
     <string name="pinned_comment">Comentario fijado</string>
-    <string name="update_deadhat">Actualizar Flow</string>
+    <string name="update_deadhat">Actualizar DeadHat</string>
     <string name="nav_home">Inicio</string>
     <string name="new_update_available">Nueva actualización disponible</string>
     <string name="nav_subs">Suscripciones</string>
@@ -361,7 +361,7 @@
     <string name="peace_and_quiet">Paz y tranquilidad</string>
     <string name="notifications_empty_body">¡Ya estás al día! Las nuevas actualizaciones de tus suscripciones aparecerán aquí.</string>
     <string name="settings_title">Ajustes</string>
-    <string name="settings_deadhat_engine_header">Motor de Flow</string>
+    <string name="settings_deadhat_engine_header">Motor de DeadHat</string>
     <string name="settings_reset_brain_title">¿Restablecer la personalidad de DeadHat?</string>
     <string name="settings_active_learning">APRENDIZAJE ACTIVO</string>
     <string name="settings_reset_everything">Restablecer todo</string>
@@ -371,7 +371,7 @@
     <string name="settings_header_data_management">Gestión de datos</string>
     <string name="settings_header_appearance">Apariencia</string>
     <string name="settings_header_about">Acerca de</string>
-    <string name="settings_item_notifications_subtitle">Controla qué notificaciones puede enviar Flow</string>
+    <string name="settings_item_notifications_subtitle">Controla qué notificaciones puede enviar DeadHat</string>
     <string name="settings_item_notifications">Preferencias de notificación</string>
     <string name="settings_header_notifications">Notificaciones</string>
     <string name="notif_settings_title">Preferencias de notificación</string>
@@ -381,7 +381,7 @@
     <string name="notif_type_downloads_subtitle">Alertas de progreso, finalización y fallos</string>
     <string name="notif_type_reminders">Recordatorios de tiempo frente a la pantalla</string>
     <string name="notif_type_reminders_subtitle">Recordatorios de hora de acostarse y descansos de Gestión del tiempo</string>
-    <string name="notif_type_updates_subtitle">Recibe una notificación cuando esté disponible una nueva versión de Flow</string>
+    <string name="notif_type_updates_subtitle">Recibe una notificación cuando esté disponible una nueva versión de DeadHat</string>
     <string name="notif_type_updates">Actualizaciones de la aplicación</string>
     <string name="notif_check_interval">Nuevo intervalo de verificación de video</string>
     <string name="notif_interval_30m">30 minutos</string>
@@ -425,7 +425,7 @@
     <string name="storage_header">Almacenamiento</string>
     <string name="reduce_data_usage_subtitle">Reducir el uso de datos</string>
     <string name="location_custom_saf_label">Navegar…</string>
-    <string name="support_deadhat_dev_title">Apoya el desarrollo de Flow</string>
+    <string name="support_deadhat_dev_title">Apoya el desarrollo de DeadHat</string>
     <string name="about_changelog">Registro de cambios</string>
     <string name="android_sdk_label">SDK de Android: %1$s</string>
     <string name="btn_copy">Copiar</string>
@@ -871,7 +871,7 @@
     <string name="period_six_months">6 meses</string>
     <string name="import_newpipe_failed_template">No se pudo importar la copia de seguridad de NewPipe: %1$s</string>
     <string name="import_youtube_failed_template">No se pudo importar la copia de seguridad de YouTube: %1$s</string>
-    <string name="import_deadhat_backup_item_title">Importar copia de seguridad de Flow</string>
+    <string name="import_deadhat_backup_item_title">Importar copia de seguridad de DeadHat</string>
     <string name="import_deadhat_backup_desc">Restaura tu historial, configuración y suscripciones desde un archivo de copia de seguridad de DeadHat.</string>
     <string name="import_from_libretube">Importar desde LibreTube</string>
     <string name="import_from_libretube_desc">Importe suscripciones desde un archivo de copia de seguridad de LibreTube (JSON).</string>
@@ -910,10 +910,10 @@
     <string name="location_dialog_subtitle">Elija dónde se guardan los archivos descargados en su dispositivo.</string>
     <string name="location_custom_header">Ubicación personalizada</string>
     <string name="location_preset_header">Ubicaciones preestablecidas</string>
-    <string name="location_downloads_label">Descargas / Flow</string>
+    <string name="location_downloads_label">Descargas / DeadHat</string>
     <string name="location_internal_app_label">Almacenamiento interno de aplicaciones</string>
     <string name="location_internal_app_desc">Privado de DeadHat. Se eliminará si desinstalas la aplicación.</string>
-    <string name="location_movies_label">Películas / Flow</string>
+    <string name="location_movies_label">Películas / DeadHat</string>
     <string name="location_custom_saf_desc">Elija cualquier carpeta usando el selector de archivos del sistema</string>
     <string name="location_custom_manual_desc">Escriba una ruta absoluta, p. /almacenamiento/emulado/0/MiCarpeta</string>
     <string name="location_manual_hint">/almacenamiento/emulado/0/…</string>
@@ -933,7 +933,7 @@
     <string name="newpipe_extractor_title">Extractor de NewPipe</string>
     <string name="newpipe_extractor_subtitle">Biblioteca de extracción central</string>
     <string name="about_website">Sitio web</string>
-    <string name="whats_new_in_deadhat">Novedades en Flow</string>
+    <string name="whats_new_in_deadhat">Novedades en DeadHat</string>
     <string name="about_device_info">Información del dispositivo</string>
     <string name="about_license">Licencia</string>
     <string name="loading_ellipsis">Cargando...</string>
@@ -988,7 +988,7 @@
     <string name="cd_expand_category">Expandir</string>
     <string name="loading_neural_matrix">Cargando matriz neuronal...</string>
     <string name="action_refresh">Refrescar</string>
-    <string name="deadhat_control_center">Centro de control de Flow</string>
+    <string name="deadhat_control_center">Centro de control de DeadHat</string>
     <string name="neural_interest_map_subtitle">Tu mapa de interés neuronal</string>
     <string name="content_dna_subtitle">Tu ADN de contenido</string>
     <string name="topic_weights">Ponderaciones de temas</string>
@@ -1006,7 +1006,7 @@
     <string name="blocked_topics_channels_subtitle">Temas y canales bloqueados</string>
     <string name="stats_topics">Temas</string>
     <string name="empty_bubble_cloud_message">¡Mira algunos videos para poblar tu nebulosa de interés!</string>
-    <string name="deadhat_neural_profile_export_subject">Exportación de perfil neuronal de Flow</string>
+    <string name="deadhat_neural_profile_export_subject">Exportación de perfil neuronal de DeadHat</string>
     <string name="export_profile_data">Exportar datos de perfil</string>
     <string name="screen_title_music_library">Biblioteca de música</string>
     <string name="stats_interactions">Interacciones</string>
@@ -1159,7 +1159,7 @@
     <string name="export_engine_data_subtitle">Haga una copia de seguridad de sus datos de aprendizaje y personalidad de IA</string>
     <string name="update_check_failed">No se pudieron buscar actualizaciones. Comprueba tu conexión.</string>
     <string name="export_engine_failed">No se pudo exportar el perfil del motor</string>
-    <string name="import_engine_data">Importar datos del motor de Flow</string>
+    <string name="import_engine_data">Importar datos del motor de DeadHat</string>
     <string name="export_engine_success">Perfil del motor exportado exitosamente</string>
     <string name="import_engine_success">Perfil del motor restaurado exitosamente</string>
     <string name="import_engine_failed">No se pudo importar el perfil del motor</string>
@@ -1848,7 +1848,7 @@
     <string name="no_match_found">No se encontraron coincidencias</string>
     <string name="recognition_error">Error en el reconocimiento</string>
     <string name="try_again">Inténtalo de nuevo</string>
-    <string name="search_in_deadhat">Buscar en Flow</string>
+    <string name="search_in_deadhat">Buscar en DeadHat</string>
     <string name="recognition_search_history">Buscar canciones reconocidas</string>
     <string name="recognition_history_empty">Las canciones reconocidas aparecerán aquí</string>
     <string name="recognition_clear_history">¿Borrar el historial?</string>
@@ -1864,7 +1864,7 @@
     <string name="appearance_role_surface_tint">Tinte de superficie</string>
     <string name="appearance_role_inverse_surface">Superficie inversa</string>
     <string name="appearance_role_inverse_on_surface">Sobre superficie inversa</string>
-    <string name="channel_error_log_clip_label">Registro de errores del canal Flow</string>
+    <string name="channel_error_log_clip_label">Registro de errores del canal DeadHat</string>
     <string name="content_settings_restored_music_mini_player_title">Mostrar mini reproductor de música restaurado</string>
     <string name="content_settings_restored_music_mini_player_subtitle">Mostrar tu última sesión de música después de restaurarla</string>
     <string name="content_settings_hide_watched_home_title">Ocultar los vídeos vistos en la pantalla de Inicio</string>
@@ -1889,7 +1889,7 @@
     <string name="desc_more">...más</string>
     <string name="close_popup_player">Cerrar reproductor flotante</string>
     <string name="widget_now_playing_label">Reproduciendo ahora</string>
-    <string name="widget_now_playing_description">Controla la música que se reproduce en Flow</string>
+    <string name="widget_now_playing_description">Controla la música que se reproduce en DeadHat</string>
     <string name="widget_quick_actions_label">Acciones rápidas</string>
     <string name="widget_quick_actions_description">Busca en DeadHat y accede a descargas, historial o reconocimiento</string>
     <string name="widget_recognize_label">Identificar música</string>
@@ -1925,7 +1925,7 @@
     <string name="ui_navigate">Navegar</string>
     <string name="ui_options">Opciones</string>
     <string name="ui_selected">Seleccionado</string>
-    <string name="ui_deadhat_logo">Logo de Flow</string>
+    <string name="ui_deadhat_logo">Logo de DeadHat</string>
     <string name="ui_list_view">Vista de lista</string>
     <string name="ui_grid_view">Vista de cuadricula</string>
     <string name="ui_back">Atrás</string>
@@ -2114,7 +2114,7 @@
     <string name="discord_error_heartbeat_unacknowledged">El \"heartbeat\" de Discord Gateway no fue reconocido.</string>
     <string name="discord_error_heartbeat_failed">Falló el \"heartbeat\" de Discord Gateway.</string>
     <string name="discord_account_fallback">Usuario de Discord</string>
-    <string name="discord_presence_playing_fallback">Reproduciendo en Flow</string>
+    <string name="discord_presence_playing_fallback">Reproduciendo en DeadHat</string>
     <string name="discord_presence_by_creator">por %1$s</string>
     <string name="settings_item_interface_mode">Modo de interfaz</string>
     <string name="settings_item_interface_mode_subtitle">Elige entre diseño automático, móvil o TV</string>
@@ -2177,7 +2177,7 @@
     <string name="tv_music_no_lyrics">No se encontraron letras</string>
     <string name="tv_music_radio">Radio</string>
     <string name="tv_settings_appearance">Apariencia</string>
-    <string name="tv_settings_deadhat_engine">Motor de Flow</string>
+    <string name="tv_settings_deadhat_engine">Motor de DeadHat</string>
     <string name="tv_settings_sync">Sincronizar dispositivos</string>
     <string name="tv_sync_qr_session_active">Este código permanece activo mientras esta pantalla está abierta.</string>
     <string name="tv_remote_guide_title">Guía de teclado y control remoto</string>
@@ -2231,7 +2231,7 @@
     <string name="download_block_failed">Bloque %1$s fallido: %2$s</string>
     <string name="import_migrate_description">Migra tus suscripciones e historial desde otras plataformas a DeadHat sin complicaciones.</string>
     <string name="import_backup_restore">Copia de seguridad y restauración</string>
-    <string name="import_manage_backups">Gestiona tus copias de seguridad de Flow</string>
+    <string name="import_manage_backups">Gestiona tus copias de seguridad de DeadHat</string>
     <string name="import_external_services">Servicios externos</string>
     <string name="import_other_youtube_clients">Importar desde otros clientes de YouTube</string>
     <string name="imported_successfully">%1$s importado correctamente</string>

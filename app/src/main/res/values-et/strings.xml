@@ -51,7 +51,7 @@
     <string name="kbps">kbps</string>
     <string name="filter_discover">Otsi ja avasta</string>
     <string name="filter_popular">Populaarsed</string>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="library_manage_data_subtitle">Kustuta puhverdatud andmed ja ajalugu</string>
     <string name="empty_description">Kirjeldust pole saadaval</string>
     <string name="clear_all">Eemalda kõik</string>
@@ -196,7 +196,7 @@
     <string name="tap_to_close">Sulgemiseks klõpsa</string>
     <string name="new_update_available">Saadaval on rakenduse uuendus</string>
     <string name="update_available_template">%1$s on nüüd saadaval</string>
-    <string name="update_deadhat">Uuenda rakendust Flow</string>
+    <string name="update_deadhat">Uuenda rakendust DeadHat</string>
     <string name="maybe_later">Võib-olla hiljem</string>
     <string name="select_artist">Vali esitaja</string>
     <string name="copy_description">Kopeeri kirjeldus</string>

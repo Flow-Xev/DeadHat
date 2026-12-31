@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="subscriptions_search_placeholder">搜索订阅...</string>
     <string name="subscriptions_sort_label">频道排序</string>
     <string name="subscriptions_sort_default">默认</string>
@@ -1174,8 +1174,8 @@
     <string name="location_dialog_subtitle">选择下载的文件在设备上的保存位置。</string>
     <string name="location_preset_header">预设位置</string>
     <string name="location_custom_header">自定义位置</string>
-    <string name="location_downloads_label">下载 / Flow</string>
-    <string name="location_movies_label">电影 / Flow</string>
+    <string name="location_downloads_label">下载 / DeadHat</string>
+    <string name="location_movies_label">电影 / DeadHat</string>
     <string name="location_internal_app_label">内部应用程序存储</string>
     <string name="location_internal_app_desc">应用程序私有 - 如果卸载，文件可能会被删除</string>
     <string name="location_custom_saf_label">浏览…</string>
@@ -1191,7 +1191,7 @@
     <string name="support_donations_title">支持与捐赠</string>
     <string name="support_deadhat_dev_title">支持Flow开发</string>
     <string name="support_deadhat_dev_desc">如果您发现 DeadHat 有用并愿意支持其开发，您可以在 Patreon 上支持它或通过下面的加密地址进行捐赠。您的支持有助于使项目保持活力！</string>
-    <string name="support_deadhat_patreon">在 Patreon 上支持 Flow</string>
+    <string name="support_deadhat_patreon">在 Patreon 上支持 DeadHat</string>
     <string name="thank_you_support_message">感谢您的支持！ ❤️</string>
     <string name="address_copied_toast">地址已复制到剪贴板</string>
     <string name="donation_address_clip_label">捐款地址</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="subscriptions_search_placeholder">Поиск в подписках...</string>
     <string name="top_bar_subscriptions_title">Подписки</string>
     <string name="view_all_button_label">Все</string>
@@ -166,7 +166,7 @@
     <string name="new_update_available">Доступно обновление</string>
     <string name="update_available_template">Версия %1$s уже доступна</string>
     <string name="release_notes">ПРИМЕЧАНИЯ К ВЫПУСКУ</string>
-    <string name="update_deadhat">Обновить Flow</string>
+    <string name="update_deadhat">Обновить DeadHat</string>
     <string name="maybe_later">Может быть, позже</string>
     <string name="nav_home">Главная</string>
     <string name="nav_shorts">Shorts</string>
@@ -269,7 +269,7 @@
     <string name="peace_and_quiet">Тишина и покой</string>
     <string name="notifications_empty_body">Вы все посмотрели! Здесь появятся новые видео из ваших подписок.</string>
     <string name="settings_title">Настройки</string>
-    <string name="settings_deadhat_engine_header">Движок Flow</string>
+    <string name="settings_deadhat_engine_header">Движок DeadHat</string>
     <string name="settings_active_learning">АКТИВНОЕ ОБУЧЕНИЕ</string>
     <string name="settings_reset_brain_title">Сбросить профиль рекомендаций DeadHat?</string>
     <string name="settings_reset_brain_body">Это действие полностью сотрет ваш профиль рекомендаций DeadHat.\n\n• Все изученные темы будут забыты.\n• Особенности вашего профиля сбросятся до нейтральных.\n• Рекомендации вернутся к значениям по умолчанию.\n\nЭто действие нельзя отменить.</string>
@@ -282,7 +282,7 @@
     <string name="settings_header_about">О приложении</string>
     <string name="settings_header_notifications">Уведомления</string>
     <string name="settings_item_notifications">Настройки уведомлений</string>
-    <string name="settings_item_notifications_subtitle">Управляйте тем, какие уведомления может присылать Flow</string>
+    <string name="settings_item_notifications_subtitle">Управляйте тем, какие уведомления может присылать DeadHat</string>
     <string name="notif_settings_title">Настройки уведомлений</string>
     <string name="notif_type_new_videos">Новые видео</string>
     <string name="notif_type_new_videos_subtitle">Уведомлять, когда на подписанных каналах выходят новые видео</string>
@@ -291,7 +291,7 @@
     <string name="notif_type_reminders">Напоминания о времени у экрана</string>
     <string name="notif_type_reminders_subtitle">Напоминания о перерывах и сне в Контроле времени</string>
     <string name="notif_type_updates">Обновления приложения</string>
-    <string name="notif_type_updates_subtitle">Узнавайте о выходе новых версий Flow</string>
+    <string name="notif_type_updates_subtitle">Узнавайте о выходе новых версий DeadHat</string>
     <string name="notif_type_general">Общие уведомления</string>
     <string name="notif_type_general_subtitle">Различные оповещения и объявления приложения</string>
     <string name="notif_system_settings">Системные настройки уведомлений</string>
@@ -333,15 +333,15 @@
     <string name="settings_item_export_data_subtitle">Создать резервную копию данных</string>
     <string name="settings_item_import_data">Импорт данных</string>
     <string name="settings_item_import_data_subtitle">Восстановление из копии или импорт из других приложений</string>
-    <string name="settings_item_about_deadhat">О Flow</string>
+    <string name="settings_item_about_deadhat">О DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">Версия, лицензия, авторы</string>
     <string name="settings_item_support">Поддержка и донаты</string>
-    <string name="settings_item_support_subtitle">Поддержите разработку Flow</string>
+    <string name="settings_item_support_subtitle">Поддержите разработку DeadHat</string>
     <string name="settings_region_dialog_title">Выберите регион</string>
     <string name="settings_export_success">Данные успешно экспортированы</string>
     <string name="settings_export_failed">Ошибка экспорта: %1$s</string>
     <string name="appearance_title">Внешний вид</string>
-    <string name="appearance_subtitle">Персонализация интерфейса Flow</string>
+    <string name="appearance_subtitle">Персонализация интерфейса DeadHat</string>
     <string name="appearance_current_theme">ТЕКУЩАЯ ТЕМА</string>
     <string name="appearance_category_all">Все</string>
     <string name="appearance_category_light">Светлые</string>
@@ -397,7 +397,7 @@
     <string name="theme_name_cream_paper">Кремовая бумага</string>
     <string name="theme_desc_cream_paper">Теплый и уютный</string>
     <string name="theme_name_classic_dark">Классическая</string>
-    <string name="theme_desc_classic_dark">Оригинальные цвета Flow</string>
+    <string name="theme_desc_classic_dark">Оригинальные цвета DeadHat</string>
     <string name="theme_name_true_black">Глубокий черный</string>
     <string name="theme_desc_true_black">Чистый OLED</string>
     <string name="theme_name_midnight">Полночь</string>
@@ -754,7 +754,7 @@
     <string name="export_engine_data_subtitle">Создать резервную копию своей ИИ личности и обучающих данных</string>
     <string name="export_engine_success">Успешно экспортирован профиль движка</string>
     <string name="export_engine_failed">Не удалось экспортировать профиль движка</string>
-    <string name="import_engine_data">Импорт данных движка Flow</string>
+    <string name="import_engine_data">Импорт данных движка DeadHat</string>
     <string name="import_engine_data_desc">Восстановите свой профиль личности ИИ из файла резервной копии</string>
     <string name="error_age_restricted">Контент с возрастными ограничениями</string>
     <string name="appearance_role_error">Ошибка</string>
@@ -1057,7 +1057,7 @@
     <string name="import_deadhat_backup_failed_template">Ошибка импорта резервной копии DeadHat: %1$s</string>
     <string name="import_newpipe_failed_template">Ошибка импорта резервной копии NewPipe: %1$s»</string>
     <string name="import_youtube_failed_template">Ошибка импорта резервной копии YouTube: %1$s»</string>
-    <string name="import_deadhat_backup_item_title">Импорт резервной копии Flow</string>
+    <string name="import_deadhat_backup_item_title">Импорт резервной копии DeadHat</string>
     <string name="import_deadhat_backup_desc">Восстановление истории, настроек и подписок из файла резервной копии DeadHat.</string>
     <string name="import_from_newpipe">Импорт из NewPipe</string>
     <string name="import_from_newpipe_desc">Импорт подписок из файла экспорта NewPipe (JSON).</string>
@@ -1130,7 +1130,7 @@
     <string name="category_creative">Творчество</string>
     <string name="category_science_nature">Наука и природа</string>
     <string name="category_news_current_events">Новости и события</string>
-    <string name="deadhat_control_center">Центр управления Flow</string>
+    <string name="deadhat_control_center">Центр управления DeadHat</string>
     <string name="loading_neural_matrix">Загрузка нейроматрицы...</string>
     <string name="neural_interest_map_subtitle">Ваша нейрокарта предпочтений</string>
     <string name="cognitive_fingerprint">Когнитивный профиль</string>
@@ -1145,7 +1145,7 @@
     <string name="stats_interactions">Взаимодействия</string>
     <string name="stats_topics">Темы</string>
     <string name="empty_bubble_cloud_message">Смотрите видео, чтобы сформировать карту предпочтений!</string>
-    <string name="deadhat_neural_profile_export_subject">Экспорт нейропрофиля Flow</string>
+    <string name="deadhat_neural_profile_export_subject">Экспорт нейропрофиля DeadHat</string>
     <string name="screen_title_music_library">Музыкальная библиотека</string>
     <string name="header_your_collection">Ваша коллекция</string>
     <string name="subtitle_liked_music">Понравившиеся треки</string>
@@ -1318,7 +1318,7 @@
     <string name="play_next_video_desc">Добавить в начало очереди</string>
     <string name="add_video_to_queue_desc">Добавить в конец очереди</string>
     <string name="support_donations_title">Поддержка и донаты</string>
-    <string name="support_deadhat_dev_title">Поддержка разработки Flow</string>
+    <string name="support_deadhat_dev_title">Поддержка разработки DeadHat</string>
     <string name="support_deadhat_dev_desc">Если вам полезен DeadHat, вы можете поддержать разработку и сделать пожертвование на Patreon или через указанные ниже криптовалютные адреса. Ваша поддержка помогает проекту оставаться в живых!</string>
     <string name="support_deadhat_patreon">Поддержать DeadHat на Patreon</string>
     <string name="thank_you_support_message">Спасибо за вашу поддержку! ❤️</string>
@@ -1423,8 +1423,8 @@
     <string name="default_video_quality_label">Качество видео по умолчанию</string>
     <string name="default_download_codec_auto_subtitle">Использует ваш последний выбор или кодек текущего видео</string>
     <string name="download_over_wifi_only">Загрузка только по Wi-Fi</string>
-    <string name="location_downloads_label">Загрузки / Flow</string>
-    <string name="location_movies_label">Фильмы / Flow</string>
+    <string name="location_downloads_label">Загрузки / DeadHat</string>
+    <string name="location_movies_label">Фильмы / DeadHat</string>
     <string name="location_internal_app_label">Внутреннее хранилище приложения</string>
     <string name="location_custom_saf_label">Просмотр…</string>
     <string name="location_internal_app_desc">Доступно только в приложении – файлы могут быть удалены при удалении приложения</string>
@@ -1463,7 +1463,7 @@
     <string name="playlist_sort_date_published_oldest">Дата публикации (сначала старые)</string>
     <string name="remove_selected_playlist_text">Они будут удалены из этого плейлиста.</string>
     <string name="remove_selected_watch_later_text">Они будут удалены из «Смотреть позже».</string>
-    <string name="welcome_to_deadhat">Добро пожаловать в Flow</string>
+    <string name="welcome_to_deadhat">Добро пожаловать в DeadHat</string>
     <string name="onboarding_subtitle">Расскажите нам о ваших предпочтениях</string>
     <string name="onboarding_instructions">Выберите как минимум 3 темы для персонализации</string>
     <string name="onboarding_interests_title">Что вам нравится?</string>
@@ -1640,7 +1640,7 @@
     <string name="newpipe_extractor_subtitle">Основная библиотека парсинга</string>
     <string name="about_license">Лицензия</string>
     <string name="about_changelog">Список изменений</string>
-    <string name="whats_new_in_deadhat">Что нового в Flow</string>
+    <string name="whats_new_in_deadhat">Что нового в DeadHat</string>
     <string name="about_device_info">Информация об устройстве</string>
     <string name="app_logo_desc">Логотип приложения</string>
     <string name="board_label">Аппаратная платформа: %1$s</string>
@@ -1835,7 +1835,7 @@
     <string name="listening">Слушаю…</string>
     <string name="processing">Обработка…</string>
     <string name="recognition_error">Не удалось распознать</string>
-    <string name="search_in_deadhat">Поиск в Flow</string>
+    <string name="search_in_deadhat">Поиск в DeadHat</string>
     <string name="close_popup_player">Закрыть всплывающий плеер</string>
     <string name="topic_score_prefix">Соответствие теме</string>
     <string name="channel_sort_latest">Новые</string>
@@ -1854,7 +1854,7 @@
     <string name="copy_logs">Скопировать отчет</string>
     <string name="logs_copied">Отчет скопирован</string>
     <string name="logs_copy_failed">Не удалось скопировать отчет</string>
-    <string name="channel_error_log_clip_label">Отчет об ошибке Flow</string>
+    <string name="channel_error_log_clip_label">Отчет об ошибке DeadHat</string>
     <string name="add_comment_placeholder">Оставьте комментарий...</string>
     <string name="search_empty_prompt">Поиск видео, музыки и не только</string>
     <string name="channel_search_failed">Не удалось выполнить поиск по каналу</string>
@@ -1884,7 +1884,7 @@
     <string name="content_settings_hide_watched_subscriptions_subtitle">Скрывать просмотренные видео из ленты подписок</string>
     <string name="desc_more">...еще</string>
     <string name="widget_now_playing_label">Сейчас играет</string>
-    <string name="widget_now_playing_description">Управление воспроизведением в Flow</string>
+    <string name="widget_now_playing_description">Управление воспроизведением в DeadHat</string>
     <string name="widget_quick_actions_label">Быстрые действия</string>
     <string name="widget_quick_actions_description">Поиск в DeadHat и быстрый переход к загрузкам, истории или распознаванию</string>
     <string name="widget_recognize_label">Распознать музыку</string>
@@ -1970,7 +1970,7 @@
     <string name="discord_error_heartbeat_unacknowledged">Шлюз Discord не ответил на запрос связи.</string>
     <string name="discord_error_heartbeat_failed">Не удалось проверить связь со шлюзом Discord.</string>
     <string name="discord_account_fallback">Пользователь Discord</string>
-    <string name="discord_presence_playing_fallback">Играет в Flow</string>
+    <string name="discord_presence_playing_fallback">Играет в DeadHat</string>
     <string name="discord_presence_by_creator">от %1$s</string>
     <string name="settings_item_interface_mode">Режим интерфейса</string>
     <string name="settings_item_interface_mode_subtitle">Мобильный, ТВ или автовыбор</string>
@@ -2034,7 +2034,7 @@
     <string name="tv_music_no_lyrics">Текст песни не найден</string>
     <string name="tv_music_radio">Радио</string>
     <string name="tv_settings_appearance">Внешний вид</string>
-    <string name="tv_settings_deadhat_engine">Движок Flow</string>
+    <string name="tv_settings_deadhat_engine">Движок DeadHat</string>
     <string name="tv_settings_sync">Синхронизация устройств</string>
     <string name="tv_sync_qr_session_active">Код действителен, пока открыт этот экран.</string>
     <string name="tv_remote_guide_title">Справка по пульту и клавиатуре</string>
@@ -2070,7 +2070,7 @@
     <string name="ui_navigate">Навигация</string>
     <string name="ui_selected">Выбрано</string>
     <string name="ui_options">Параметры</string>
-    <string name="ui_deadhat_logo">Логотип Flow</string>
+    <string name="ui_deadhat_logo">Логотип DeadHat</string>
     <string name="ui_grid_view">Сетка</string>
     <string name="ui_list_view">Список</string>
     <string name="ui_back">Назад</string>
@@ -2208,7 +2208,7 @@
     <string name="download_block_failed">Не удалось скачать часть %1$s: %2$s</string>
     <string name="import_migrate_description">Быстрый перенос подписок и истории с других платформ во DeadHat.</string>
     <string name="import_backup_restore">Резервное копирование и восстановление</string>
-    <string name="import_manage_backups">Управление резервными копиями Flow</string>
+    <string name="import_manage_backups">Управление резервными копиями DeadHat</string>
     <string name="import_external_services">Сторонние сервисы</string>
     <string name="import_other_youtube_clients">Импорт из других клиентов YouTube</string>
     <string name="imported_successfully">Успешно импортировано: %1$s</string>

@@ -75,7 +75,7 @@
     <string name="new_update_available">تحديث جديد متاح</string>
     <string name="update_available_template">الإصدار %1$s متاح الأن</string>
     <string name="release_notes">معلومات الإصدار</string>
-    <string name="update_deadhat">حدث Flow</string>
+    <string name="update_deadhat">حدث DeadHat</string>
     <string name="maybe_later">لاحقا</string>
     <string name="nav_home">المنزل</string>
     <string name="nav_subs">الإشتراكات</string>
@@ -163,7 +163,7 @@
     <string name="clear_all_notifications">مسح كل الإشعارات</string>
     <string name="delete">حذف</string>
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_deadhat_engine_header">محرك Flow</string>
+    <string name="settings_deadhat_engine_header">محرك DeadHat</string>
     <string name="settings_active_learning">التعلم النشط</string>
     <string name="settings_reset_brain_title">إعادة ضبط طابع DeadHat؟</string>
     <string name="settings_reset_brain_body">سيؤدي هذا إلى مسح ملفك الشخصي في DeadHat Brain.\n\n• سيتم نسيان المواضيع التي تعلّمها.\n• ستُعاد سمات الشخصية إلى الإعدادات الافتراضية.\n• ستعود التوصيات إلى الإعدادات الافتراضية.\n\nلا يمكن التراجع عن هذا الإجراء.</string>
@@ -176,7 +176,7 @@
     <string name="settings_header_about">عن</string>
     <string name="settings_header_notifications">الإشعارات</string>
     <string name="settings_item_notifications">تفضيلات الإشعارات</string>
-    <string name="settings_item_notifications_subtitle">تحكم في الإشعارات التي يرسلها Flow</string>
+    <string name="settings_item_notifications_subtitle">تحكم في الإشعارات التي يرسلها DeadHat</string>
     <string name="notif_settings_title">تفضيلات الإشعارات</string>
     <string name="notif_type_new_videos">فديوهات جديدة</string>
     <string name="notif_type_new_videos_subtitle">التنبيه عندما تقوم قناة مشترك بها بتحميل فيديوهات جديدة</string>
@@ -223,15 +223,15 @@
     <string name="settings_item_export_data_subtitle">قم بعمل نسخة احتياطية لبياناتك</string>
     <string name="settings_item_import_data">إسترداد البيانات</string>
     <string name="settings_item_import_data_subtitle">استعادة من نسخة احتياطية أو استيراد من تطبيقات أخرى</string>
-    <string name="settings_item_about_deadhat">عن Flow</string>
+    <string name="settings_item_about_deadhat">عن DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">الإصدار، الترخيص، المساهمون</string>
     <string name="settings_item_support">الدعم و التبرعات</string>
-    <string name="settings_item_support_subtitle">ساهم في دعم تطوير Flow</string>
+    <string name="settings_item_support_subtitle">ساهم في دعم تطوير DeadHat</string>
     <string name="settings_region_dialog_title">إختر البلد</string>
     <string name="settings_export_success">تم تصدير البيانات بنجاح</string>
     <string name="settings_export_failed">فشل التصدير: %1$s</string>
     <string name="appearance_title">المظهر</string>
-    <string name="appearance_subtitle">خصّص تجربتك مع Flow</string>
+    <string name="appearance_subtitle">خصّص تجربتك مع DeadHat</string>
     <string name="appearance_current_theme">الموضوع الحالي</string>
     <string name="appearance_category_all">الجميع</string>
     <string name="appearance_category_light">فاتح</string>
@@ -269,7 +269,7 @@
     <string name="theme_desc_sky_blue">نسق فاتح وخفيف بدرجات زرقاء مستوحاة من صفاء السماء.</string>
     <string name="theme_name_cream_paper">ورق كريمي</string>
     <string name="theme_desc_cream_paper">درجات ورقية دافئة لقراءة مريحة خلال النهار.</string>
-    <string name="theme_name_classic_dark">الإعداد الافتراضي لـ Flow</string>
+    <string name="theme_name_classic_dark">الإعداد الافتراضي لـ DeadHat</string>
     <string name="theme_desc_classic_dark">نسق DeadHat الأصلي مع لمسات حمراء مستوحاة من يوتيوب.</string>
     <string name="theme_name_true_black">أسود نقي</string>
     <string name="theme_desc_true_black">OLED نقي</string>
@@ -606,7 +606,7 @@
     <string name="import_deadhat_backup_failed_template">فشل استيراد نسخة DeadHat الاحتياطية: %1$s</string>
     <string name="import_newpipe_failed_template">فشل في استرداد نسخة NewPipe الاحتياطية: %1$s</string>
     <string name="import_youtube_failed_template">فشل في استيراد نسخة احتياطية من يوتيوب: %1$s</string>
-    <string name="import_deadhat_backup_item_title">استيراد نسخة احتياطية من Flow</string>
+    <string name="import_deadhat_backup_item_title">استيراد نسخة احتياطية من DeadHat</string>
     <string name="import_deadhat_backup_desc">استرد سجلك، إعداداتك و إشتراكاتك من ملف النسخ الاحتياطي لـ DeadHat.</string>
     <string name="import_from_newpipe">استرداد من NewPipe</string>
     <string name="import_from_newpipe_desc">إسترداد الإشتراكات من ملف استرداد NewPipe بصيغة (JSON).</string>
@@ -649,8 +649,8 @@
     <string name="location_dialog_subtitle">اختر مكان حفظ الملفات التي تم تنزيلها على جهازك.</string>
     <string name="location_preset_header">المواقع المحددة مسبقًا</string>
     <string name="location_custom_header">موقع تخزين مخصص</string>
-    <string name="location_downloads_label">Downloads / Flow</string>
-    <string name="location_movies_label">Movies / Flow</string>
+    <string name="location_downloads_label">Downloads / DeadHat</string>
+    <string name="location_movies_label">Movies / DeadHat</string>
     <string name="location_internal_app_label">التخزين الداخلي للتطبيق</string>
     <string name="location_internal_app_desc">خاص بـ DeadHat. يُحذف عند إلغاء تثبيت التطبيق</string>
     <string name="location_custom_saf_label">تصفح…</string>
@@ -664,7 +664,7 @@
     <string name="location_badge_active">نشط</string>
     <string name="select_threads_count_desc">حدد عدد التقسيمات (١-٨):</string>
     <string name="support_donations_title">الدعم والتبرعات</string>
-    <string name="support_deadhat_dev_title">إدعم تطوير Flow</string>
+    <string name="support_deadhat_dev_title">إدعم تطوير DeadHat</string>
     <string name="support_deadhat_dev_desc">إذا كان DeadHat مفيدًا لك، يمكنك دعمه عبر Patreon أو بالعملات الرقمية أدناه. شكرًا لك!</string>
     <string name="thank_you_support_message">شكراً لدعمكم! ❤️</string>
     <string name="address_copied_toast">تم نسخ العنوان إلى الحافظة</string>
@@ -676,7 +676,7 @@
     <string name="newpipe_extractor_subtitle">مكتبة الاستخراج الأساسية</string>
     <string name="about_license">رخصة</string>
     <string name="about_changelog">سجل التغييرات</string>
-    <string name="whats_new_in_deadhat">ما الجديد في Flow</string>
+    <string name="whats_new_in_deadhat">ما الجديد في DeadHat</string>
     <string name="about_device_info">معلومات الجهاز</string>
     <string name="gnu_license_full_title">رخصة GNU General Public</string>
     <string name="loading_ellipsis">تحميل…</string>
@@ -717,7 +717,7 @@
     <string name="playlist_empty_desc">أضف مقاطع الفيديو من مشغل الفيديو\nلإنشاء قائمة التشغيل الخاصة بك</string>
     <string name="delete_playlist_dialog_title">هل تريد حذف قائمة التشغيل؟</string>
     <string name="delete_playlist_dialog_text">سيؤدي هذا إلى حذف \'%1$s\' وجميع مقاطع الفيديو فيه بشكل دائم.</string>
-    <string name="welcome_to_deadhat">مرحبا بك في Flow</string>
+    <string name="welcome_to_deadhat">مرحبا بك في DeadHat</string>
     <string name="onboarding_subtitle">أخبرنا بما يثير اهتمامك</string>
     <string name="onboarding_instructions">إختر 3 مواضيع على الأقل لتخصيص تجربتك</string>
     <string name="btn_skip_for_now">تخطي الآن</string>
@@ -734,7 +734,7 @@
     <string name="category_creative">الإبداع</string>
     <string name="category_science_nature">العلوم و الطبيعة</string>
     <string name="category_news_current_events">الأخبار و الأحداث الجارية</string>
-    <string name="deadhat_control_center">مركز تحكم Flow</string>
+    <string name="deadhat_control_center">مركز تحكم DeadHat</string>
     <string name="action_refresh">إعادة التحميل</string>
     <string name="loading_neural_matrix">جار تحميل دماغ المحتوى…</string>
     <string name="neural_interest_map_subtitle">خريطة إهتماماتك العصبية</string>
@@ -911,11 +911,11 @@
     <string name="export_engine_data_subtitle">قم بعمل نسخة احتياطية من بيانات شخصية الذكاء الاصطناعي وبيانات التعلم الخاصة بك</string>
     <string name="export_engine_success">تم تصدير ملف تعريف المحرك بنجاح</string>
     <string name="export_engine_failed">فشل تصدير ملف تعريف المحرك</string>
-    <string name="import_engine_data">استيراد بيانات محرك Flow</string>
+    <string name="import_engine_data">استيراد بيانات محرك DeadHat</string>
     <string name="import_engine_data_desc">استعد ملف تعريف شخصيتك المدعوم بالذكاء الاصطناعي من ملف احتياطي</string>
     <string name="import_engine_success">تمت استعادة ملف تعريف المحرك بنجاح</string>
     <string name="import_engine_failed">فشل استيراد ملف تعريف المحرك</string>
-    <string name="import_engine_section_title">محرك Flow</string>
+    <string name="import_engine_section_title">محرك DeadHat</string>
     <string name="import_engine_section_subtitle">استعادة ملف تعريف التعلم بالذكاء الاصطناعي الخاص بك</string>
     <string name="error_age_restricted">محتوى مخصص للبالغين فقط</string>
     <string name="error_age_restricted_hint">هذا الفيديو متاح فقط للمستخدمين المسجلين الذين تم التحقق من أعمارهم.</string>
@@ -992,7 +992,7 @@
     <string name="add_all_to_playlist">أضف إلى قائمة التشغيل الخاصة بي</string>
     <string name="merge_playlist_dialog_title">أضف جميع الأغاني إلى…</string>
     <string name="merge_playlist_no_playlists">لا توجد قوائم تشغيل حتى الآن. أنشئ واحدة أولاً!</string>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="library_music_playlists_label">قوائم تشغيل الموسيقى</string>
     <string name="library_music_playlists_subtitle">مجموعات الموسيقى الخاصة بك</string>
     <string name="library_manage_data_subtitle">مسح ذاكرة التخزين المؤقت و التاريخ</string>
@@ -1066,7 +1066,7 @@
     <string name="settings_item_time_management">إدارة الوقت</string>
     <string name="settings_item_time_management_subtitle">إحصائيات الاستخدام، تذكيرات وقت النوم</string>
     <string name="app_icon_apply_toast">تم تحديث الأيقونة - سيتم تحديث مشغل التطبيقات الخاص بك</string>
-    <string name="icon_name_deadhat_red">أحمر Flow</string>
+    <string name="icon_name_deadhat_red">أحمر DeadHat</string>
     <string name="icon_name_dynamic">ألوان ديناميكية</string>
     <string name="player_nav_btn_subtitle">إظهار أزرار الفيديو التالي و السابق في المشغل المصغر</string>
     <string name="lyrics_provider_title">مُقدّم كلمات الأغاني</string>
@@ -1429,7 +1429,7 @@
     <string name="appearance_system_defaults_subtitle">إختر السمة التي سيتم استخدامها عند تبديل جهازك بين الوضع الفاتح والوضع الداكن.</string>
     <string name="appearance_system_light_theme">الوضع الفاتح</string>
     <string name="appearance_system_dark_theme">الوضع الداكن</string>
-    <string name="icon_name_deadhat_light">فاتح Flow</string>
+    <string name="icon_name_deadhat_light">فاتح DeadHat</string>
     <string name="icon_name_material_sky">سماوي Material</string>
     <string name="icon_name_material_mint">نعناع Material</string>
     <string name="theme_name_material_you">الألوان الديناميكية</string>
@@ -1661,7 +1661,7 @@
     <string name="no_match_found">لم يتم العثور على تطابق</string>
     <string name="recognition_error">فشل التعرف</string>
     <string name="try_again">إعادة المحاولة</string>
-    <string name="search_in_deadhat">ابحث في Flow</string>
+    <string name="search_in_deadhat">ابحث في DeadHat</string>
     <string name="player_appearance_controls_while_loading_title">التحكم أثناء تحميل الفيديو</string>
     <string name="content_settings_watched_threshold_title">وضع علامة تمت مشاهدته عند</string>
     <string name="content_settings_watched_threshold_dialog_body">مقدار ما يجب مشاهدته من الفيديو حتى يُحتسب كمشاهد.</string>
@@ -1858,7 +1858,7 @@
     <string name="copy_logs">نسخ السجلات</string>
     <string name="logs_copied">تم نسخ السجلات</string>
     <string name="logs_copy_failed">تعذر نسخ السجلات</string>
-    <string name="channel_error_log_clip_label">سجل أخطاء قناة Flow</string>
+    <string name="channel_error_log_clip_label">سجل أخطاء قناة DeadHat</string>
     <string name="channel_search_failed">تعذر البحث في هذه القناة</string>
     <string name="add_comment_placeholder">كتابة تعليق…</string>
     <string name="search_empty_prompt">إبحث عن مقاطع الفيديو، الموسيقى والمزيد</string>
@@ -1888,7 +1888,7 @@
     <string name="content_settings_hide_watched_subscriptions_subtitle">إخفاء الفيديوهات التي شاهدتها من الاشتراكات</string>
     <string name="desc_more">المزيد...</string>
     <string name="widget_now_playing_label">يعرض الأن</string>
-    <string name="widget_now_playing_description">تحكم في الموسيقى التي يتم تشغيلها في Flow</string>
+    <string name="widget_now_playing_description">تحكم في الموسيقى التي يتم تشغيلها في DeadHat</string>
     <string name="widget_quick_actions_label">الاجراءات السريعة</string>
     <string name="widget_recognize_label">التعرف علي الموسيقى</string>
     <string name="widget_recognize_description">تعرف على الأغنية التي تسمعها من حولك بنقرة واحدة</string>
@@ -1927,7 +1927,7 @@
     <string name="ui_in_library">في المكتبة</string>
     <string name="ui_options">الخيارات</string>
     <string name="ui_selected">محدد</string>
-    <string name="ui_deadhat_logo">شعار Flow</string>
+    <string name="ui_deadhat_logo">شعار DeadHat</string>
     <string name="ui_back">تراجع</string>
     <string name="ui_add_songs">إضافة أغاني</string>
     <string name="ui_close_search">إغلاق البحث</string>
@@ -2144,7 +2144,7 @@
     <string name="discord_error_heartbeat_unacknowledged">لم يتم تأكيد Discord Gateway heartbeat.</string>
     <string name="discord_error_heartbeat_failed">فشل Discord Gateway heartbeat.</string>
     <string name="discord_account_fallback">مستخدم Discord</string>
-    <string name="discord_presence_playing_fallback">يلعب علي Flow</string>
+    <string name="discord_presence_playing_fallback">يلعب علي DeadHat</string>
     <string name="discord_presence_by_creator">بواسطة %1$s</string>
     <string name="settings_item_interface_mode">وضع الواجهة</string>
     <string name="settings_item_interface_mode_subtitle">‎اختر تخطيط الهاتف، التلفاز أو تلقائياً</string>
@@ -2209,7 +2209,7 @@
     <string name="tv_music_no_lyrics">لم يتم العثور على كلمات</string>
     <string name="tv_music_radio">Radio</string>
     <string name="tv_settings_appearance">المظهر</string>
-    <string name="tv_settings_deadhat_engine">محرك Flow</string>
+    <string name="tv_settings_deadhat_engine">محرك DeadHat</string>
     <string name="tv_settings_sync">مزامنة الأجهزة</string>
     <string name="tv_player_queue">‪قائمة الانتظار</string>
     <string name="tv_sync_qr_session_active">يبقى هذا الرمز نشطًا طالما أن هذه الشاشة مفتوحة.</string>
@@ -2347,7 +2347,7 @@
     <string name="download_size_estimate_mb">~%1$s MB</string>
     <string name="download_size_estimate_gb">~%1$s GB</string>
     <string name="subtitle_load_failed">تعذّر تحميل %1$s من ترجمات ‏ — حاول مرة أخرى</string>
-    <string name="notification_channel_downloads_name">تنزيلات Flow</string>
+    <string name="notification_channel_downloads_name">تنزيلات DeadHat</string>
     <string name="notification_download_paused">متوقف مؤقتًا — ‏%1$s</string>
     <string name="notification_download_paused_hint">اضغط للاستئناف</string>
     <string name="notification_download_progress">%1$d%% • %2$s / %3$s</string>
@@ -2808,7 +2808,7 @@
         <item quantity="other">تم تحديد %1$d من %2$d</item>
     </plurals>
     <string name="sync_collection_music_profile_body">ما تعلّمه DeadHat عن ذوقك الموسيقي.</string>
-    <string name="diagnostics_report_subject">تقرير تشخيص Flow</string>
+    <string name="diagnostics_report_subject">تقرير تشخيص DeadHat</string>
     <plurals name="merge_playlist_success">
         <item quantity="one">تمت إضافة %1$d أغنية إلى \"%2$s\"</item>
         <item quantity="two">تمت إضافة %1$d أغنية إلى \"%2$s\"</item>
@@ -3068,7 +3068,7 @@
         <item quantity="other">ستتم إزالة %d إشعار. لا يمكنك التراجع عن ذلك.</item>
     </plurals>
     <string name="onboarding_channels_results_header">القنوات</string>
-    <string name="onboarding_import_source_deadhat">النسخ الاحتياطي لـ Flow</string>
+    <string name="onboarding_import_source_deadhat">النسخ الاحتياطي لـ DeadHat</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">كل شئ هنا اختياري. تحتوي الإعدادات على نفس خيارات الاستيراد.</string>
     <string name="onboarding_import_done">تم الاستيراد</string>
@@ -3182,7 +3182,7 @@
     <string name="settings_group_system">النظام</string>
     <string name="settings_appearance_summary">السمة وأيقونة التطبيق والتخطيط وشريط التنقل</string>
     <string name="settings_language_region_summary">لغة التطبيق ولغة المحتوى والبلد</string>
-    <string name="recap_title">ملخص Flow</string>
+    <string name="recap_title">ملخص DeadHat</string>
     <string name="recap_summary">ما قمت بمشاهدته واستمعت إليه، شهرًا بعد شهر</string>
     <string name="recap_keywords">مغلف، الإحصائيات، الإحصاءات، الملخص، مراجعة العام، وقت المشاهدة، وقت الاستماع، الأكثر مشاهدة، أفضل الفنانين</string>
     <string name="recap_period_month">الشهر</string>
@@ -3191,7 +3191,7 @@
     <string name="recap_source_all">كل شيء</string>
     <string name="recap_source_video">الفيديوهات</string>
     <string name="recap_source_music">الموسيقى</string>
-    <string name="recap_total_time">الوقت في Flow</string>
+    <string name="recap_total_time">الوقت في DeadHat</string>
     <string name="recap_delta_up">أكثر بـ %1$s من الوقت السابق</string>
     <string name="recap_delta_down">أقل بـ %1$s من الوقت السابق</string>
     <string name="recap_delta_same">تقريبًا مماثل كالوقت السابق</string>
@@ -3267,7 +3267,7 @@
     <string name="eq_unit_db">dB</string>
     <string name="eq_edit">تعديل المعادل الصوتي</string>
     <string name="eq_system">المعادل الصوتي للنظام</string>
-    <string name="eq_system_desc">يُضاف إلى المعادل الصوتي الخاص بـ Flow</string>
+    <string name="eq_system_desc">يُضاف إلى المعادل الصوتي الخاص بـ DeadHat</string>
     <string name="eq_graph_description">منحنى الاستجابة، يحتوي على %1$d نطاقات ترددية. اسحب أي نقطة لتعديلها.</string>
     <string name="eq_graph_hint">اضغط على المنحنى لإضافة نطاق ترددي</string>
     <string name="eq_name">الاسم</string>
@@ -3421,7 +3421,7 @@
     <string name="downloads_sort_largest">الأكبر</string>
     <string name="downloads_sort_title">العنوان</string>
     <string name="downloads_sort_channel">القناة</string>
-    <string name="downloads_storage_used">%1$s في Flow</string>
+    <string name="downloads_storage_used">%1$s في DeadHat</string>
     <string name="downloads_storage_free">%1$s متاح</string>
     <string name="downloads_storage_videos">فيديوهات %1$s</string>
     <string name="downloads_storage_music">موسيقى %1$s</string>
@@ -3627,7 +3627,7 @@
     <string name="settings_backup_tab_auto">تلقائي</string>
     <string name="settings_backup_full">نسخة احتياطية كاملة</string>
     <string name="settings_backup_individual">عمليات تصدير منفصلة</string>
-    <string name="settings_backup_restore_deadhat">استعادة من Flow</string>
+    <string name="settings_backup_restore_deadhat">استعادة من DeadHat</string>
     <string name="settings_backup_source_youtube">YouTube و Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -3643,7 +3643,7 @@
     <string name="settings_storage_access_summary">يتيح أيضًا لقائمة الوسائط المحلية عرض الملفات المحفوظة بواسطة التطبيقات الأخرى</string>
     <string name="settings_storage_usage">%1$s متاحة من %2$s</string>
     <string name="settings_location_default">افتراضي</string>
-    <string name="settings_music_folder_label">الموسيقى / Flow</string>
+    <string name="settings_music_folder_label">الموسيقى / DeadHat</string>
     <string name="settings_keywords_downloads">حفظ بلا إنترنت، مجلد، مساحة التخزين، بطاقة SD</string>
     <string name="settings_section_notification_types">أبلغني بشأن</string>
     <string name="settings_keywords_notifications">‎التنبيهات، الإشعارات الفورية، التحميلات الجديدة، التحقق في الخلفية</string>
@@ -3675,7 +3675,7 @@
     <string name="settings_changelog_all_releases">جميع الإصدارات على GitHub</string>
     <string name="settings_changelog_expand">عرض التغييرات</string>
     <string name="settings_changelog_collapse">إخفاء التغييرات</string>
-    <string name="settings_creator_role">منشئ ومطوّر Flow</string>
+    <string name="settings_creator_role">منشئ ومطوّر DeadHat</string>
     <string name="device_info_section_device">الجهاز</string>
     <string name="device_info_section_system">‎النظام</string>
     <string name="device_info_section_display">العرض</string>
@@ -3872,7 +3872,7 @@
     <string name="recap_ready_body">تعرّف على ما شاهدته واستمعت إليه، وشاركه إذا أحببت</string>
     <string name="recap_ready_open">فتح</string>
     <string name="recap_ready_dismiss">ليس الآن</string>
-    <string name="recap_story_intro">%1$s الخاص بك في Flow</string>
+    <string name="recap_story_intro">%1$s الخاص بك في DeadHat</string>
     <string name="recap_story_top_channel">قناتك المفضلة</string>
     <string name="recap_story_top_channel_body">%1$s، %2$s من وقت المشاهدة</string>
     <string name="recap_story_repeat">على التكرار</string>
@@ -3896,7 +3896,7 @@
     <string name="recap_story_next">التالي</string>
     <string name="recap_story_previous">السابق</string>
     <string name="recap_story_page">الصفحة %1$d من %2$d</string>
-    <string name="recap_story_made_with">صُنع باستخدام Flow</string>
+    <string name="recap_story_made_with">صُنع باستخدام DeadHat</string>
     <string name="recap_story_pause">إيقاف مؤقت</string>
     <string name="recap_story_play">تشغيل</string>
     <string name="recap_summary_top_channel">أكثر قناة مشاهدةً</string>
@@ -3910,8 +3910,8 @@
     <string name="playlist_exported">تم حفظ قائمة التشغيل</string>
     <string name="playlist_export_failed">تعذّر حفظ قائمة التشغيل</string>
     <string name="playlist_share_failed">تعذّرت مشاركة قائمة التشغيل</string>
-    <string name="playlist_import_not_a_playlist">هذا الملف ليس قائمة تشغيل لـ Flow</string>
-    <string name="playlist_import_too_new">تحتاج قائمة التشغيل هذه إلى إصدار أحدث من Flow</string>
+    <string name="playlist_import_not_a_playlist">هذا الملف ليس قائمة تشغيل لـ DeadHat</string>
+    <string name="playlist_import_too_new">تحتاج قائمة التشغيل هذه إلى إصدار أحدث من DeadHat</string>
     <string name="playlist_import_empty">لا توجد فيديوهات في قائمة التشغيل هذه لاستيرادها</string>
     <string name="playlist_import_unreadable">تعذّر قراءة هذا الملف</string>
     <string name="content_settings_remove_watched_watch_later_title">‎إزالة الفيديوهات التي شاهدتها</string>
@@ -4357,7 +4357,7 @@
     <string name="thumbnail_quality_notice">الجودة المنخفضة أو الإيقاف يوفران البيانات في جميع الخلاصات وفي Shorts. أما التنزيلات وملفات الجهاز فتحتفظ بصورها المصغرة.</string>
     <string name="settings_keywords_thumbnails">الصور المصغرة، الصور، توفير البيانات، استهلاك البيانات، إخفاء الصور المصغرة، بدون صور</string>
     <string name="settings_section_links">الروابط</string>
-    <string name="content_settings_open_links_title">فتح روابط YouTube في Flow</string>
+    <string name="content_settings_open_links_title">فتح روابط YouTube في DeadHat</string>
     <string name="content_settings_open_links_subtitle">اختر الروابط التي تُفتح هنا</string>
     <string name="content_settings_open_links_all">مفعّل لجميع روابط YouTube</string>
     <string name="content_settings_open_links_some">مفعّل لـ %1$d من أصل %2$d عنوانًا</string>
@@ -4425,7 +4425,7 @@
     <string name="cache_artwork_size_title">حجم ذاكرة تخزين الأغلفة الفنية المؤقتة</string>
     <string name="cache_size_applies_on_restart">يُطبق في المرة التالية التي يبدأ فيها DeadHat.</string>
     <string name="settings_font_title">الخط</string>
-    <string name="settings_font_summary">نوع الخط المستخدم في جميع أنحاء Flow</string>
+    <string name="settings_font_summary">نوع الخط المستخدم في جميع أنحاء DeadHat</string>
     <string name="settings_keywords_font">نوع الخط، النص، الحروف، TTF، OTF</string>
     <string name="font_system_default">الافتراضي للنظام</string>
     <string name="font_condensed">مكثّف</string>

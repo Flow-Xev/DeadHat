@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="subscriptions_search_placeholder">Aboneliklerde ara...</string>
     <string name="top_bar_subscriptions_title">Abonelikler</string>
     <string name="view_all_button_label">Tümü</string>
@@ -1031,8 +1031,8 @@
     <string name="location_dialog_subtitle">İndirilen dosyaların cihazında nereye kaydedileceğini seç.</string>
     <string name="location_preset_header">Ön Ayarlı Konumlar</string>
     <string name="location_custom_header">Özel Konum</string>
-    <string name="location_downloads_label">İndirilenler / Flow</string>
-    <string name="location_movies_label">Filmler / Flow</string>
+    <string name="location_downloads_label">İndirilenler / DeadHat</string>
+    <string name="location_movies_label">Filmler / DeadHat</string>
     <string name="location_internal_app_label">Dahili Uygulama Depolama Alanı</string>
     <string name="location_internal_app_desc">Uygulamaya özel — kaldırırsan dosyalar silinebilir</string>
     <string name="location_custom_saf_label">Göz at…</string>

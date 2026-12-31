@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Flow</string>
+    <string name="app_name">DeadHat</string>
     <string name="subscriptions_search_placeholder">Tìm kênh đã đăng ký…</string>
     <string name="subscriptions_sort_label">Sắp xếp kênh</string>
     <string name="subscriptions_sort_default">Mặc định</string>
@@ -150,7 +150,7 @@
     <string name="tab_videos">Video</string>
     <string name="tab_music">Nhạc</string>
     <string name="empty_offline_title">Ngoại tuyến %1$s</string>
-    <string name="channel_error_log_clip_label">Nhật ký lỗi kênh Flow</string>
+    <string name="channel_error_log_clip_label">Nhật ký lỗi kênh DeadHat</string>
     <string name="channel_and_more_template">%1$s và %2$d khác</string>
     <string name="local_media_permission_body">Cho phép DeadHat truy cập phương tiện để phát video và nhạc cục bộ.</string>
     <string name="playlist_filter_owned">Của bạn</string>
@@ -243,7 +243,7 @@
     <string name="new_update_available">Đã có bản cập nhật</string>
     <string name="update_available_template">%1$s đã có sẵn</string>
     <string name="release_notes">GHI CHÚ PHÁT HÀNH</string>
-    <string name="update_deadhat">Cập nhật Flow</string>
+    <string name="update_deadhat">Cập nhật DeadHat</string>
     <string name="maybe_later">Để sau</string>
     <string name="nav_home">Trang chủ</string>
     <string name="nav_shorts">Shorts</string>
@@ -382,7 +382,7 @@
     <string name="peace_and_quiet">Yên bình</string>
     <string name="notifications_empty_body">Bạn đã cập nhật! Thông báo mới sẽ xuất hiện tại đây.</string>
     <string name="settings_title">Cài đặt</string>
-    <string name="settings_deadhat_engine_header">Động cơ Flow</string>
+    <string name="settings_deadhat_engine_header">Động cơ DeadHat</string>
     <string name="settings_active_learning">HỌC TÍCH CỰC</string>
     <string name="settings_reset_brain_title">Đặt lại tính cách DeadHat?</string>
     <string name="settings_reset_brain_body">Thao tác này xóa hoàn toàn hồ sơ sở thích \'DeadHat Brain\'.\n\n• Tất cả chủ đề đã học sẽ bị xóa.\n• Đặc điểm tính cách về mặc định.\n• Gợi ý trở về trạng thái ban đầu.\n\nKhông thể hoàn tác.</string>
@@ -426,7 +426,7 @@
     <string name="notif_type_reminders">Nhắc nhở thời gian sử dụng</string>
     <string name="notif_type_reminders_subtitle">Nhắc nhở giờ ngủ và nghỉ giải lao</string>
     <string name="notif_type_updates">Cập nhật ứng dụng</string>
-    <string name="notif_type_updates_subtitle">Nhận thông báo khi có bản mới của Flow</string>
+    <string name="notif_type_updates_subtitle">Nhận thông báo khi có bản mới của DeadHat</string>
     <string name="notif_type_general">Thông báo chung</string>
     <string name="notif_type_general_subtitle">Cảnh báo và thông báo linh tinh</string>
     <string name="notif_system_settings">Cài đặt hệ thống thông báo</string>
@@ -475,17 +475,17 @@
     <string name="settings_item_export_data_subtitle">Sao lưu dữ liệu</string>
     <string name="settings_item_import_data">Nhập dữ liệu</string>
     <string name="settings_item_import_data_subtitle">Phục hồi từ bản sao lưu hoặc nhập từ ứng dụng khác</string>
-    <string name="settings_item_about_deadhat">Giới thiệu Flow</string>
+    <string name="settings_item_about_deadhat">Giới thiệu DeadHat</string>
     <string name="settings_item_about_deadhat_subtitle">Phiên bản, giấy phép, người đóng góp</string>
     <string name="settings_item_support">Hỗ trợ &amp; Quyên góp</string>
-    <string name="settings_item_support_subtitle">Giúp phát triển Flow</string>
+    <string name="settings_item_support_subtitle">Giúp phát triển DeadHat</string>
     <string name="settings_region_dialog_title">Chọn khu vực</string>
     <string name="settings_language_dialog_title">Chọn ngôn ngữ ứng dụng</string>
     <string name="settings_language_system_default">Mặc định hệ thống</string>
     <string name="settings_export_success">Xuất dữ liệu thành công</string>
     <string name="settings_export_failed">Xuất thất bại: %1$s</string>
     <string name="appearance_title">Giao diện</string>
-    <string name="appearance_subtitle">Cá nhân hóa trải nghiệm Flow</string>
+    <string name="appearance_subtitle">Cá nhân hóa trải nghiệm DeadHat</string>
     <string name="appearance_current_theme">CHỦ ĐỀ HIỆN TẠI</string>
     <string name="appearance_category_all">Tất cả</string>
     <string name="appearance_category_light">Sáng</string>
@@ -647,7 +647,7 @@
     <string name="theme_name_cream_paper">Giấy kem</string>
     <string name="theme_desc_cream_paper">Ấm cúng</string>
     <string name="theme_name_classic_dark">Cổ điển</string>
-    <string name="theme_desc_classic_dark">Bảng màu gốc của Flow</string>
+    <string name="theme_desc_classic_dark">Bảng màu gốc của DeadHat</string>
     <string name="theme_name_true_black">Đen tuyệt đối</string>
     <string name="theme_desc_true_black">OLED thuần</string>
     <string name="theme_name_monochrome">Đơn sắc</string>
@@ -1100,11 +1100,11 @@
     <string name="period_six_months">6 tháng</string>
     <string name="period_one_year">1 năm</string>
     <string name="import_data_title">Nhập dữ liệu</string>
-    <string name="import_deadhat_backup_success">Đã nhập sao lưu Flow</string>
+    <string name="import_deadhat_backup_success">Đã nhập sao lưu DeadHat</string>
     <string name="import_deadhat_backup_failed_template">Không nhập được sao lưu: %1$s</string>
     <string name="import_newpipe_failed_template">Không nhập được từ NewPipe: %1$s</string>
     <string name="import_youtube_failed_template">Không nhập được từ YouTube: %1$s</string>
-    <string name="import_deadhat_backup_item_title">Nhập sao lưu Flow</string>
+    <string name="import_deadhat_backup_item_title">Nhập sao lưu DeadHat</string>
     <string name="import_deadhat_backup_desc">Phục hồi lịch sử, cài đặt và đăng ký từ file sao lưu DeadHat.</string>
     <string name="import_from_newpipe">Nhập từ NewPipe</string>
     <string name="import_from_newpipe_desc">Nhập đăng ký từ file xuất NewPipe (JSON).</string>
@@ -1175,8 +1175,8 @@
     <string name="location_dialog_subtitle">Chọn nơi lưu tệp tải xuống.</string>
     <string name="location_preset_header">Vị trí có sẵn</string>
     <string name="location_custom_header">Vị trí tùy chỉnh</string>
-    <string name="location_downloads_label">Tải xuống / Flow</string>
-    <string name="location_movies_label">Phim / Flow</string>
+    <string name="location_downloads_label">Tải xuống / DeadHat</string>
+    <string name="location_movies_label">Phim / DeadHat</string>
     <string name="location_internal_app_label">Bộ nhớ ứng dụng</string>
     <string name="location_internal_app_desc">Riêng tư — tệp có thể bị xóa khi gỡ cài đặt</string>
     <string name="location_custom_saf_label">Duyệt…</string>
@@ -1190,7 +1190,7 @@
     <string name="location_badge_active">Đang dùng</string>
     <string name="select_threads_count_desc">Chọn số luồng (1-8):</string>
     <string name="support_donations_title">Hỗ trợ &amp; Quyên góp</string>
-    <string name="support_deadhat_dev_title">Hỗ trợ phát triển Flow</string>
+    <string name="support_deadhat_dev_title">Hỗ trợ phát triển DeadHat</string>
     <string name="support_deadhat_dev_desc">Nếu bạn thấy DeadHat hữu ích và muốn hỗ trợ phát triển, bạn có thể ủng hộ qua Patreon hoặc quyên góp qua địa chỉ tiền mã hóa bên dưới. Sự hỗ trợ của bạn giúp dự án tồn tại!</string>
     <string name="support_deadhat_patreon">Hỗ trợ DeadHat trên Patreon</string>
     <string name="thank_you_support_message">Cảm ơn bạn đã ủng hộ! ❤️</string>
@@ -1214,7 +1214,7 @@
     <string name="about_license">Giấy phép</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Nhật ký thay đổi</string>
-    <string name="whats_new_in_deadhat">Có gì mới trong Flow</string>
+    <string name="whats_new_in_deadhat">Có gì mới trong DeadHat</string>
     <string name="about_device_info">Thông tin thiết bị</string>
     <string name="gnu_license_full_title">Giấy phép GNU General Public</string>
     <string name="loading_ellipsis">Đang tải…</string>
@@ -1264,7 +1264,7 @@
     <string name="playlist_sort_date_published_oldest">Ngày đăng (cũ nhất)</string>
     <string name="remove_selected_playlist_text">Chúng sẽ bị xóa khỏi danh sách này.</string>
     <string name="remove_selected_watch_later_text">Chúng sẽ bị xóa khỏi Xem sau.</string>
-    <string name="welcome_to_deadhat">Chào mừng đến Flow</string>
+    <string name="welcome_to_deadhat">Chào mừng đến DeadHat</string>
     <string name="onboarding_subtitle">Cho chúng tôi biết bạn thích gì</string>
     <string name="onboarding_instructions">Chọn ít nhất 3 chủ đề để cá nhân hóa</string>
     <string name="onboarding_interests_title">Bạn thích gì?</string>
@@ -1301,7 +1301,7 @@
     <string name="category_creative">Sáng tạo</string>
     <string name="category_science_nature">Khoa học &amp; Tự nhiên</string>
     <string name="category_news_current_events">Tin tức &amp; Sự kiện</string>
-    <string name="deadhat_control_center">Trung tâm điều khiển Flow</string>
+    <string name="deadhat_control_center">Trung tâm điều khiển DeadHat</string>
     <string name="action_refresh">Làm mới</string>
     <string name="loading_neural_matrix">Đang tải ma trận thần kinh…</string>
     <string name="neural_interest_map_subtitle">Bản đồ sở thích thần kinh</string>
@@ -1345,7 +1345,7 @@
     <string name="stats_topics">Chủ đề</string>
     <string name="empty_bubble_cloud_message">Xem một số video để xây dựng đám mây sở thích!</string>
     <string name="export_profile_data">Xuất dữ liệu hồ sơ</string>
-    <string name="deadhat_neural_profile_export_subject">Xuất hồ sơ thần kinh Flow</string>
+    <string name="deadhat_neural_profile_export_subject">Xuất hồ sơ thần kinh DeadHat</string>
     <string name="screen_title_music_library">Thư viện nhạc</string>
     <string name="header_your_collection">Bộ sưu tập của bạn</string>
     <string name="subtitle_liked_music">Bài hát đã thích</string>
@@ -1562,7 +1562,7 @@
     <string name="export_engine_data_subtitle">Sao lưu dữ liệu trí tuệ nhân tạo &amp; học hỏi</string>
     <string name="export_engine_success">Xuất hồ sơ thành công</string>
     <string name="export_engine_failed">Xuất thất bại</string>
-    <string name="import_engine_data">Nhập dữ liệu động cơ Flow</string>
+    <string name="import_engine_data">Nhập dữ liệu động cơ DeadHat</string>
     <string name="import_engine_data_desc">Phục hồi hồ sơ trí tuệ nhân tạo từ file sao lưu</string>
     <string name="import_engine_success">Phục hồi hồ sơ thành công</string>
     <string name="import_engine_failed">Phục hồi thất bại</string>
@@ -1886,7 +1886,7 @@
     <string name="no_match_found">Không tìm thấy</string>
     <string name="recognition_error">Nhận diện thất bại</string>
     <string name="try_again">Thử lại</string>
-    <string name="search_in_deadhat">Tìm trong Flow</string>
+    <string name="search_in_deadhat">Tìm trong DeadHat</string>
     <string name="recognition_search_history">Tìm bài hát đã nhận diện</string>
     <string name="recognition_history_empty">Bài hát được nhận diện sẽ xuất hiện tại đây</string>
     <string name="recognition_clear_history">Xóa lịch sử?</string>
@@ -1938,7 +1938,7 @@
     <string name="discord_error_heartbeat_unacknowledged">Heartbeat Gateway không được xác nhận.</string>
     <string name="discord_error_heartbeat_failed">Heartbeat Gateway thất bại.</string>
     <string name="discord_account_fallback">Người dùng Discord</string>
-    <string name="discord_presence_playing_fallback">Đang phát trong Flow</string>
+    <string name="discord_presence_playing_fallback">Đang phát trong DeadHat</string>
     <string name="discord_presence_by_creator">của %1$s</string>
     <string name="settings_item_interface_mode">Chế độ giao diện</string>
     <string name="settings_item_interface_mode_subtitle">Chọn tự động, di động hoặc TV</string>
@@ -1999,7 +1999,7 @@
     <string name="tv_music_no_lyrics">Không tìm thấy lời</string>
     <string name="tv_music_radio">Radio</string>
     <string name="tv_settings_appearance">Giao diện</string>
-    <string name="tv_settings_deadhat_engine">Động cơ Flow</string>
+    <string name="tv_settings_deadhat_engine">Động cơ DeadHat</string>
     <string name="tv_settings_sync">Đồng bộ thiết bị</string>
     <string name="tv_sync_qr_session_active">Mã này hoạt động khi màn hình này đang mở.</string>
     <string name="tv_remote_guide_title">Hướng dẫn điều khiển</string>
@@ -2048,7 +2048,7 @@
     <string name="tv_theme_variant_amoled">AMOLED</string>
     <string name="tv_about_version">Phiên bản %1$s</string>
     <string name="widget_now_playing_label">Đang phát</string>
-    <string name="widget_now_playing_description">Điều khiển nhạc đang phát trong Flow</string>
+    <string name="widget_now_playing_description">Điều khiển nhạc đang phát trong DeadHat</string>
     <string name="widget_quick_actions_label">Hành động nhanh</string>
     <string name="widget_quick_actions_description">Tìm kiếm DeadHat và truy cập tải xuống, lịch sử, nhận diện</string>
     <string name="widget_recognize_label">Nhận diện nhạc</string>
@@ -2083,7 +2083,7 @@
     <string name="ui_navigate">Điều hướng</string>
     <string name="ui_options">Tùy chọn</string>
     <string name="ui_selected">Đã chọn</string>
-    <string name="ui_deadhat_logo">Logo Flow</string>
+    <string name="ui_deadhat_logo">Logo DeadHat</string>
     <string name="ui_list_view">Xem dạng danh sách</string>
     <string name="ui_grid_view">Xem dạng lưới</string>
     <string name="ui_back">Quay lại</string>
@@ -2223,7 +2223,7 @@
     <string name="download_block_failed">Block %1$s thất bại: %2$s</string>
     <string name="import_migrate_description">Di chuyển đăng ký và lịch sử từ nền tảng khác đến DeadHat liền mạch.</string>
     <string name="import_backup_restore">Sao lưu &amp; Phục hồi</string>
-    <string name="import_manage_backups">Quản lý bản sao lưu Flow</string>
+    <string name="import_manage_backups">Quản lý bản sao lưu DeadHat</string>
     <string name="import_external_services">Dịch vụ bên ngoài</string>
     <string name="import_other_youtube_clients">Nhập từ ứng dụng YouTube khác</string>
     <string name="imported_successfully">%1$s đã nhập thành công</string>
