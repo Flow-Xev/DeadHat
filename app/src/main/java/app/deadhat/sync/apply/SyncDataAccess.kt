@@ -50,7 +50,7 @@ import javax.inject.Singleton
 
 /**
  * The bridge between platform-neutral canonical records and the app's real stores (Room DAOs,
- * DataStore singletons, the FlowNeuro brain). Provides `read*` (local → canonical, for the send
+ * DataStore singletons, the DeadHatNeuro brain). Provides `read*` (local → canonical, for the send
  * side) and `write*` (merged canonical → store, for the apply side). The brain is stateful (its
  * G-Counter sidecar), so it exposes a combined read + merge-and-write.
  */

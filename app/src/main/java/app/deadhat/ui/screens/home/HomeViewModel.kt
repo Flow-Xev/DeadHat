@@ -887,7 +887,7 @@ class HomeViewModel
                                     }.associate { it.channelId to it.channelThumbnail }
                             }.getOrElse { emptyMap() }
 
-                        // Extract shorts from all sources for the shelf, ranked by FlowNeuro
+                        // Extract shorts from all sources for the shelf, ranked by DeadHatNeuro
                         val now = System.currentTimeMillis()
                         val brain = DeadHatNeuroEngine.getBrainSnapshot()
                         val taste = feedTasteProfile(brain, DeadHatNeuroEngine.getPersona(brain))
@@ -1543,7 +1543,7 @@ class HomeViewModel
                     }
                 if (!homePrefetchQueue.isCurrent(generation)) return false
 
-                // Extract shorts for shelf — rank through FlowNeuro
+                // Extract shorts for shelf — rank through DeadHatNeuro
                 val moreShorts =
                     rawVideos
                         .extractShorts()

@@ -363,7 +363,7 @@ function grab(){
     });
   }catch(e){}
   var li='';try{li=String(window.ytcfg.get('LOGGED_IN'));}catch(e){}
-  FlowBridge.onData(d,JSON.stringify(out),li);
+  DeadHatBridge.onData(d,JSON.stringify(out),li);
 }
 """
 
