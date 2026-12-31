@@ -38,7 +38,7 @@ import app.deadhat.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private val DeadHatRed = Color(0xFFC4121E)
+private val DEADHAT_RED = Color(0xFFC4121E)
 private val SplashBlack = Color(0xFF000000)
 
 /**
@@ -169,7 +169,7 @@ fun DeadHatSplashOverlay(
                 drawCircle(
                     brush =
                         Brush.radialGradient(
-                            colors = listOf(DeadHatRed.copy(alpha = 0.42f * glow.value), Color.Transparent),
+                            colors = listOf(DEADHAT_RED.copy(alpha = 0.42f * glow.value), Color.Transparent),
                         ),
                     radius = size.minDimension / 2f,
                 )
